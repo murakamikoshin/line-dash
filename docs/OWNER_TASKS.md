@@ -1,6 +1,8 @@
 # Koshin にお願いする作業（なぞってラン）
 
-上から順に進めると、TestFlight で遊べるようになります。ブラウザの操作は Claude が直前まで開けるので、ログインのところだけお願いします。
+上から順に進めると、TestFlight で遊べるようになります。
+
+**2026-11-28 時点：1 と 2 は Claude が代行して完了**（App ID・アプリ「なぞってラン」(Apple ID 6840343445)・リーダーボード2つ（今日は 2026-11-29 5:00 JST 開始、1日ごと）。残りは 3（鍵の登録）と、PR #2 のマージ。
 
 ## 1. App Store Connect でアプリを作る（約5分）
 1. https://appstoreconnect.apple.com/apps を開き、左上の「＋」→「新規 App」を押す。
@@ -40,8 +42,8 @@
    - `ASC_KEY_P8_BASE64`（.p8 ファイルを base64 にした文字列）
    - 値は Claude が読んではいけない秘密情報なので、Koshin が手で貼り付けてください。
 
-## 4. push の OK を出す
-Claude が `native-app` ブランチを GitHub に push して、Actions の「Core tests」と「TestFlight」を1本ずつ動かします。
+## 4. PR #2 をマージする
+https://github.com/murakamikoshin/line-dash/pull/2 の「Merge pull request」を押す。手動実行のワークフローは main に入っていないと動かせないため（Claude による main へのマージは安全確認で止められた）。そのあと Claude が「Core tests」と「TestFlight」を1本ずつ動かす。
 
 ## 名前について
 - 2026-11-28 に「なぞってラン」に決定(旧仮題「ラインダッシュ」は LINE やチョークダッシュDX と紛らわしいため)。以下は検討時のメモ。

@@ -18,10 +18,10 @@ body{font-family:Zen,system-ui,sans-serif;color:var(--pencil);background:#fff;po
 .vignette{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 40%,#fff0 55%,#e9eef6 100%)}
 svg.deco{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .head{position:absolute;left:0;right:0;top:calc(var(--top,46px));text-align:center;z-index:5;padding:0 18px}
-.h1{display:inline-block;white-space:nowrap;font-weight:900;font-size:var(--h1,50px);line-height:1.12;letter-spacing:.01em;transform:rotate(-3deg);
+.h1{display:inline-block;max-width:92%;text-wrap:balance;word-break:auto-phrase;font-weight:900;font-size:var(--h1,50px);line-height:1.12;letter-spacing:.01em;transform:rotate(-3deg);
   color:var(--pencil);paint-order:stroke fill;-webkit-text-stroke:9px #fff;text-shadow:5px 6px 0 var(--yellow)}
 .h1 em{font-style:normal;color:var(--red)}
-.h2{display:inline-block;white-space:nowrap;margin-top:14px;font-weight:900;font-size:var(--h2,25px);line-height:1.25;padding:4px 14px 6px;transform:rotate(-1.5deg);
+.h2{display:inline-block;max-width:94%;text-wrap:balance;word-break:auto-phrase;margin-top:14px;font-weight:900;font-size:var(--h2,25px);line-height:1.25;padding:4px 14px 6px;transform:rotate(-1.5deg);
   background:linear-gradient(transparent 18%,var(--yellow) 18%,var(--yellow) 92%,transparent 92%);border-radius:6px}
 .frame{position:absolute;overflow:hidden;border:4px solid var(--pencil);border-radius:20px;background:#fff;box-shadow:9px 10px 0 var(--pencil);z-index:3}
 .frame img{position:absolute;image-rendering:auto}
@@ -32,7 +32,7 @@ svg.deco{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .logo{position:absolute;left:0;right:0;bottom:var(--logob,40px);text-align:center;z-index:5}
 .logo b{display:inline-block;font-weight:900;font-size:var(--logo,58px);transform:rotate(-3deg);color:var(--pencil);
   paint-order:stroke fill;-webkit-text-stroke:10px #fff;text-shadow:6px 7px 0 var(--yellow)}
-.badge{position:absolute;z-index:6;width:var(--s,92px);height:var(--s,92px);border-radius:50%;background:var(--red);color:#fff;border:4px solid var(--pencil);
+.badge{position:absolute;word-break:auto-phrase;z-index:6;width:var(--s,92px);height:var(--s,92px);border-radius:50%;background:var(--red);color:#fff;border:4px solid var(--pencil);
   display:grid;place-items:center;text-align:center;font-weight:900;font-size:var(--bs,17px);line-height:1.1;transform:rotate(var(--r,10deg));box-shadow:5px 5px 0 var(--pencil)}
 .cap{position:absolute;z-index:6;font-weight:900;font-size:16px;background:#fff;border:3px solid var(--pencil);border-radius:10px;padding:3px 10px 5px;white-space:nowrap;
   transform:rotate(var(--r,-3deg));box-shadow:3px 3px 0 var(--pencil)}
@@ -42,7 +42,8 @@ svg.deco{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 <svg class="deco" id="deco"></svg>
 <div id="root"></div>
 <script>
-const Q=new URLSearchParams(location.search), SLIDE=+Q.get('slide')||1, LANG=Q.get('lang')||'ja';
+document.documentElement.lang=new URLSearchParams(location.search).get('lang')||'ja';
+const Q=new URLSearchParams(location.search), SLIDE=+Q.get('slide')||1, LANG=Q.get('lang')||'ja', HERO=Q.get('hero')==='plain'?'':'_deluxe';
 const W=innerWidth, H=innerHeight, PAD=innerWidth>600;   // PAD: iPad canvas
 const DPR_SRC={portrait:6,wide:4}, SRC_W={portrait:430,wide:932};
 let META={};
@@ -83,56 +84,74 @@ const root=document.getElementById('root');
 function build(c){
   const s=c.slides[SLIDE-1];
   if(SLIDE===1){
-    deco([splash(W*.78,H*.42,120,'#ffd400',.9,3),splash(W*.18,H*.62,95,'#8fd62a',.75,7),splash(W*.86,H*.78,70,'#ff4f8b',.55,11),
-      stroke(`M -20 ${H*.64} C ${W*.3} ${H*.6}, ${W*.55} ${H*.52}, ${W+30} ${H*.36}`,'#24242c',14,1),
-      stroke(`M -20 ${H*.64} C ${W*.3} ${H*.6}, ${W*.55} ${H*.52}, ${W+30} ${H*.36}`,'#8fd62a',30,.35),
-      spike(W*.16,H*.33,26,.3),spike(W*.88,H*.25,20,.1),bottle(W*.9,H*.5,1.6)]);
-    head(s,{'--top':'54px'});
-    frame({file:'race_5.png',x:W*.06,y:H*.28,w:W*.88,h:H*.4,k:2.3,fx:.3,fy:.55,rot:-4});
-    el('tag',s.tag1,{left:W*.55+'px',top:H*.27+'px','--r':'-10deg'});
-    el('tag',s.tag2,{left:W*.08+'px',top:H*.66+'px','--r':'6deg',color:'#2f7fe0'});
+    // Fable's key art fills the page; headline on the empty top, logo on the empty bottom
+    const bg=new Image();bg.src='art/'+(PAD?'ipad'+HERO:'hero'+HERO)+'.png'.replace('/hero_deluxe','/候補/hero_deluxe');
+    bg.src=PAD?`art/ipad${HERO}.png`:(HERO?'art/候補/hero_deluxe.png':'art/hero.png');
+    Object.assign(bg.style,{position:'absolute',left:0,top:0,width:'100%',height:'100%',objectFit:'cover',zIndex:1});root.appendChild(bg);
+    head(s,{'--top':(PAD?'44px':'60px')});
     logo(c);
   }
+  // one road runs through all six images: it leaves each image at the height where the next one picks it up
+  const ROAD=[null,[.52,.86],[.86,.42],[.42,.80],[.80,.58],[.58,.74]];
+  function road(n){const r=ROAD[n-1];if(!r)return '';const y0=r[0]*H,y1=r[1]*H;let d=`M -12 ${y0}`,s=n*97;
+    const N=14;for(let i=1;i<=N;i++){const t=i/N,e=t*t*(3-2*t);s=(s*9301+49297)%233280;const x=-12+(W+24)*t,y=y0+(y1-y0)*e+(i<N?(s/233280-.5)*10:0);d+=` L ${x.toFixed(1)} ${y.toFixed(1)}`;}
+    return stroke(d,'#8fd62a',34,.4)+stroke(d,'#24242c',11,1);}
+  // a Fable pose that leaps out of a frame edge
+  function pose(name,x,y,size,rot=0,flip=false,tint=''){const im=new Image();
+    im.src=['pogo','car','walk'].includes(name)?`art/候補/pose_${name}_game.png`:`art/pose_${name}.png`;
+    Object.assign(im.style,{position:'absolute',left:x+'px',top:y+'px',width:size+'px',zIndex:7,transform:`rotate(${rot}deg)${flip?' scaleX(-1)':''}`,
+      filter:(tint||'')+' drop-shadow(5px 6px 0 rgba(36,36,44,.18))'});root.appendChild(im);return im;}
   if(SLIDE===2){
-    deco([splash(W*.2,H*.36,110,'#ffd400',.85,5),splash(W*.82,H*.7,100,'#8fd62a',.6,9),spike(W*.9,H*.3,22,.2),bottle(W*.12,H*.86,1.4)]);
+    deco([splash(W*.82,H*.3,95,'#ffd400',.8,5),road(2)]);
     head(s);
-    frame({file:'dark_6.png',x:W*.05,y:H*.27,w:W*.62,h:H*.38,k:2.3,fx:.3,fy:.55,rot:-5});
-    frame({file:'ice_5.2.png',x:W*.38,y:H*.52,w:W*.57,h:H*.34,k:2.4,fx:.3,fy:.5,rot:5});
-    el('chip',s.c1,{left:W*.1+'px',top:H*.67+'px','--r':'-4deg'});
-    el('chip',s.c2,{left:W*.6+'px',top:H*.86+'px','--r':'3deg'});
+    frame({file:'wspikes_4.png',x:W*.06,y:H*.27,w:W*.88,h:H*.42,k:2.3,fx:.42,fy:.52,rot:-3});
+    pose('run',W*.46,H*.6,W*.54,4);
+    el('tag',s.tag1,{left:W*.08+'px',top:H*.72+'px','--r':'-7deg'});
   }
   if(SLIDE===3){
-    deco([splash(W*.5,H*.55,170,'#ffd400',.55,4)]);
+    deco([road(3)]);
     head(s);
-    const tiles=[['run_5.5.png',s.f[0]],['pogo_3.png',s.f[1]],['bike_5.png',s.f[2]],['car_6.png',s.f[3]],['heavy_4.5.png',s.f[4]],['lowg_5.png',s.f[5]]];
-    tiles.forEach(([f,t],i)=>{const col=i%2,row=i/2|0,w=W*.42,h=H*.2,x=W*.06+col*W*.47,y=H*.27+row*H*.235;
-      frame({file:f,x,y,w,h,k:2.8,fx:.45,fy:.7,rot:(i%2?3:-3)});el('cap',t,{left:x+10+'px',top:y+h-18+'px','--r':(i%2?'2deg':'-3deg')});});
+    // the five rides line up along the road, the eye follows them top-left to bottom-right
+    const P=[['walk',s.f[0]],['run',s.f[1]],['pogo',s.f[2]],['bike',s.f[3]],['car',s.f[4]]];
+    const sz=W*.44;
+    P.forEach(([n,t],i)=>{const u=i/4,x=W*(.03+.5*(i%2)),y=H*(.21+u*.53);
+      pose(n,x,y,sz,i%2?4:-4);
+      el('cap',t,{left:x+sz*.3+'px',top:y+sz*.84+'px','--r':(i%2?'3deg':'-3deg'),fontSize:'20px'});});
   }
   if(SLIDE===4){
-    deco([splash(W*.75,H*.3,120,'#ff4f8b',.45,2),splash(W*.2,H*.8,110,'#ffd400',.8,6)]);
+    deco([splash(W*.78,H*.3,100,'#ff4f8b',.4,2),road(4)]);
     head(s);
-    frame({file:'race_1.8.png',x:W*.05,y:H*.27,w:W*.9,h:H*.44,k:2.6,fx:.42,fy:.55,rot:-3});
-    el('badge',s.badge,{left:W*.66+'px',top:H*.69+'px','--s':'112px','--bs':'19px','--r':'12deg'});
-    el('tag',s.tag1,{left:W*.07+'px',top:H*.74+'px','--r':'-6deg'});
+    frame({file:'wrace_1.4.png',x:W*.04,y:H*.27,w:W*.92,h:H*.4,k:2.25,fx:.38,fy:.55,rot:-3});
+    pose('run',W*.5,H*.56,W*.5,6,false,'');
+    pose('run',W*.02,H*.6,W*.42,-4,false,'brightness(0) saturate(100%) invert(26%) sepia(90%) saturate(4000%) hue-rotate(330deg)');
+    el('badge',s.badge,{left:W*.68+'px',top:H*.8+'px','--s':'110px','--bs':'15px','--r':'12deg'});
+    el('tag',s.tag1,{left:W*.12+'px',top:H*.83+'px','--r':'-6deg'});
   }
   if(SLIDE===5){
-    deco([splash(W*.25,H*.4,120,'#8fd62a',.6,8),splash(W*.8,H*.75,110,'#ffd400',.85,12)]);
+    deco([splash(W*.2,H*.36,110,'#8fd62a',.55,8),road(5)]);
     head(s);
-    frame({file:'wendless_5.png',x:W*.04,y:H*.27,w:W*.92,h:H*.33,k:1.9,fx:.35,fy:.6,rot:3});
-    const card=el('frame','',{left:W*.12+'px',top:H*.6+'px',width:W*.76+'px',height:H*.3+'px',transform:'rotate(-3deg)',padding:'16px 18px'});
-    card.innerHTML=`<div style="font-weight:900;font-size:22px">${s.rank}</div><div style="display:flex;gap:8px;margin-top:8px">${s.tabs.map((t,i)=>`<div style="flex:1;text-align:center;font-weight:900;font-size:16px;border:3px solid #24242c;border-radius:10px;padding:6px 0;background:${i?'#fff':'#ffd400'}">${t}</div>`).join('')}</div>`
-      +s.rows.slice(0,4).map((r,i)=>`<div style="display:flex;justify-content:space-between;font-weight:${i==2?900:500};font-size:17px;margin-top:9px;color:${i==2?'#e3342f':'#24242c'}"><span>${i+1}. ${r[0]}</span><span style="font-weight:900">${r[1]} m</span></div>`).join('');
+    frame({file:'wendless_10.png',x:W*.06,y:H*.26,w:W*.88,h:H*.3,k:1.9,fx:.35,fy:.6,rot:3});
+    const card=el('frame','',{left:W*.1+'px',top:H*.58+'px',width:W*.8+'px',height:H*.31+'px',transform:'rotate(-2deg)',padding:'18px 20px',zIndex:8});
+    card.innerHTML=`<div style="font-weight:900;font-size:24px">${s.rank}</div><div style="display:flex;gap:8px;margin-top:10px">${s.tabs.map((t,i)=>`<div style="flex:1;text-align:center;font-weight:900;font-size:17px;border:3px solid #24242c;border-radius:10px;padding:7px 0;background:${i?'#fff':'#ffd400'}">${t}</div>`).join('')}</div>`
+      +s.rows.slice(0,4).map((r,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;font-weight:${i==2?900:500};font-size:18px;margin-top:11px;color:${i==2?'#e3342f':'#24242c'}"><span>${i+1}. ${r[0]}</span><span style="font-weight:900">${r[1]} m</span></div>`).join('');
+    pose('pogo',W*.62,H*.47,W*.36,6);
   }
   if(SLIDE===6){
-    deco([splash(W*.5,H*.52,160,'#ffd400',.5,13),spike(W*.12,H*.3,22,.4),spike(W*.88,H*.46,18,.2)]);
+    deco([road(6)]);
     head(s);
-    frame({file:'wspikes_4.png',x:W*.05,y:H*.3,w:W*.9,h:H*.3,k:1.05,hud:true,rot:-4});
-    frame({file:'wice_6.png',x:W*.05,y:H*.6,w:W*.9,h:H*.3,k:1.05,hud:true,rot:3});
-    el('badge',s.badge,{left:W*.7+'px',top:H*.53+'px','--s':'104px','--bs':'17px','--r':'-10deg',background:'#2f7fe0'});
+    el('h1','80',{position:'absolute',left:0,right:0,top:H*.2+'px',textAlign:'center',fontSize:'150px',lineHeight:'1',zIndex:4,color:'#e3342f'});
+    el('h2',s.unit,{position:'absolute',left:0,right:0,top:H*.37+'px',textAlign:'center',zIndex:4,background:'none'});
+    const tiles=[['dark_6.png',s.g[0]],['ice_5.2.png',s.g[1]],['heavy_4.5.png',s.g[2]],['lowg_5.png',s.g[3]]];
+    tiles.forEach(([f,t],i)=>{const col=i%2,row=i/2|0,w=W*.43,h=H*.2,x=W*.05+col*W*.47,y=H*.46+row*H*.25;
+      frame({file:f,x,y,w,h,k:2.6,fx:.42,fy:.68,rot:(i%2?3:-3)});el('cap',t,{left:x+12+'px',top:y+h-16+'px','--r':(i%2?'2deg':'-3deg')});});
+    el('badge',s.badge,{left:W*.7+'px',top:H*.21+'px','--s':'108px','--bs':'14px','--r':'-10deg',background:'#2f7fe0'});
   }
 }
 // shrink headline lines that are too wide for the canvas (long languages)
-function fit(){for(const sel of['.h1','.h2','.logo b','.tag','.chip','.cap']){for(const e of document.querySelectorAll(sel)){
+function fit(){
+  for(const sel of['.head .h1','.head .h2']){for(const e of document.querySelectorAll(sel)){let fs=parseFloat(getComputedStyle(e).fontSize);
+    const lh=fs*1.25,maxH=sel.endsWith('h1')?lh*2.05:lh*2.1;while(e.getBoundingClientRect().height>maxH&&fs>14){fs-=1;e.style.fontSize=fs+'px';}}}
+  for(const sel of['.logo b','.tag','.chip','.cap']){for(const e of document.querySelectorAll(sel)){
   const max=(sel==='.cap'||sel==='.chip')?W*.42:W-30;let fs=parseFloat(getComputedStyle(e).fontSize);
   while(e.getBoundingClientRect().width>max&&fs>10){fs-=1;e.style.fontSize=fs+'px';}}}}
 load();

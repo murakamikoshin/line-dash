@@ -7,7 +7,10 @@ const W=+(process.env.W||430),H=+(process.env.H||932),OUT=process.env.OUT||path.
 const shots=JSON.parse(process.argv[2]||'[]');  // [{name,stage|endless,secs:[..],bot,seed}]
 const b=await chromium.launch({channel:'chrome',headless:true});
 const pg=await b.newPage({viewport:{width:W,height:H},deviceScaleFactor:+(process.env.DPR||3)});
-await pg.addInitScript("localStorage.setItem('ld3-cleared',JSON.stringify(Object.fromEntries([...Array(80).keys()].map(i=>[i,30]))));localStorage.setItem('ld3-sound','false');window.__LD_TEST={pen:null};");
+await pg.addInitScript("localStorage.setItem('ld3-cleared',JSON.stringify(Object.fromEntries([...Array(80).keys()].map(i=>[i,30]))));localStorage.setItem('ld3-sound','false');window.__LD_TEST={pen:null};"+
+ // store shots are shared by every language: drop Japanese words drawn in the world and hide the HUD bar
+ "const _ft=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(t,...a){if(/[\\u3040-\\u30ff\\u4e00-\\u9fff]/.test(String(t)))return;return _ft.call(this,t,...a);};"+
+ "addEventListener('DOMContentLoaded',()=>{const st=document.createElement('style');st.textContent='.hud,.hint{display:none!important}';document.head.appendChild(st);});");
 await pg.goto(PAGE);await pg.waitForTimeout(800);
 for(const s of shots){
  await pg.evaluate(([k,seed])=>{let bot=null,gg=null;window.__LD_TEST.pen=(g)=>{if(g!==gg){gg=g;bot=makeBot(ARCH[k],LD.rng(seed));}return botFrame(bot,g);};},[s.bot||'expert',s.seed||3]);

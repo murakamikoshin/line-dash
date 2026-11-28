@@ -1,0 +1,79 @@
+{
+ "title": "Nazotte Run",
+ "slides": [
+  {
+   "h1": "Draw the <em>road</em>!",
+   "h2": "Guide a non-stop stick figure to the goal",
+   "tag1": "Draw as you run!",
+   "tag2": "Ink refilled!"
+  },
+  {
+   "h1": "Draw and run <em>at once</em>!",
+   "h2": "Thread the road through the spikes",
+   "tag1": "Close one!"
+  },
+  {
+   "h1": "<em>5</em> ways to run",
+   "h2": "Each stage changes your ride",
+   "f": [
+    "Walk",
+    "Run",
+    "Pogo",
+    "Bike",
+    "Car"
+   ]
+  },
+  {
+   "h1": "<em>Race</em> the red runner!",
+   "h2": "Overtake your rival in EX stages",
+   "badge": "20<br>EX stages",
+   "tag1": "Pass it!"
+  },
+  {
+   "h1": "A new <em>course</em> daily",
+   "h2": "Climb the world ranking in Endless",
+   "rank": "World ranking",
+   "tabs": [
+    "Today",
+    "All time"
+   ],
+   "rows": [
+    [
+     "Player A",
+     2840
+    ],
+    [
+     "Player B",
+     2512
+    ],
+    [
+     "You",
+     2290
+    ],
+    [
+     "Player C",
+     1975
+    ]
+   ]
+  },
+  {
+   "h1": "<em>10</em> gimmicks",
+   "h2": "Darkness, ice, fading lines, low gravity…",
+   "badge": "+ daily<br>Endless",
+   "g": [
+    "Darkness",
+    "Ice lines",
+    "Heavy gravity",
+    "Low gravity"
+   ],
+   "unit": "stages"
+  }
+ ],
+ "meta": {
+  "name": "Nazotte Run",
+  "subtitle": "Draw the road. Never stop.",
+  "promo": "The stick figure never stops: the line you draw is its road. Darkness, ice, fading lines… beat 80 stages and climb the world ranking with a new Endless course daily.",
+  "description": "A stick figure keeps running to the right. You keep drawing the road under its feet with your finger.\nDrawing and running happen at the same time — a fresh kind of runner game.\n\nHOW TO PLAY\n• Trace on the screen and your line becomes the runner's road\n• Drawing uses ink. Grab ink bottles on the road to refill\n• Spikes, pits and walls that are too steep end the run\n\n5 WAYS TO RUN\nWalk, run, pogo stick, bike and car. Each stage changes the speed and the feel.\n\n10 GIMMICKS\nFading lines, darkness, icy lines, low gravity, strong gravity, moving spikes, less ink, big jumps, narrow tunnels and speed-ups, combined in ever-new ways.\n\n80 STAGES\n60 main stages plus 20 EX stages, including races against a red stick figure.\n\nENDLESS & WORLD RANKING\nThe Endless course changes every day at 5:00 (Japan time) and is the same for everyone that day. Compete on the Game Center “Today” and “All time” leaderboards.\n\nALSO\n• Play in portrait or landscape (iPhone / iPad)\n• Pick your runner's color from 6\n• No sign-up needed",
+  "keywords": "draw,line,stick figure,runner,doodle,pencil,finger,endless,casual,arcade,puzzle,path,ink,dash"
+ }
+}

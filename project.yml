@@ -43,7 +43,7 @@ targets:
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
         CFBundleDisplayName: なぞってラン
-        CFBundleLocalizations: [ja, en]
+        CFBundleLocalizations: [ja, ar, bn, ca, cs, da, de, el, en, en-AU, en-GB, es, es-419, fi, fr, fr-CA, gu, he, hi, hr, hu, id, it, kn, ko, ml, mr, ms, nb, nl, or, pa, pl, pt-BR, pt-PT, ro, ru, sk, sl, sv, ta, te, th, tr, uk, ur, vi, zh-Hans, zh-Hant]
         CFBundleDevelopmentRegion: ja
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)

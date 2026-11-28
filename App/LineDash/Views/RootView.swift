@@ -12,6 +12,7 @@ struct RootView: View {
             let landscape = geo.size.width > geo.size.height && geo.size.height < 520
             ZStack {
                 GameCanvas(session: model.session).ignoresSafeArea()
+                    .environment(\.layoutDirection, .leftToRight)   // the runner always goes right, even in Arabic / Hebrew
                 // the HUD stays under the result card (only its quit button hides), and keeps clear of the notch
                 if model.screen == .playing || model.screen == .result {
                     TimelineView(.animation(minimumInterval: 1.0 / 60)) { tl in

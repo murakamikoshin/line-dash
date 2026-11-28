@@ -38,8 +38,29 @@ T = {
     "くろ": "Black", "あお": "Blue", "みどり": "Green", "むらさき": "Purple", "オレンジ": "Orange", "ピンク": "Pink",
 }
 
-out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "App", "LineDash", "Localizable.xcstrings")
-strings = {k: {"localizations": {"en": {"stringUnit": {"state": "translated", "value": v}}}} for k, v in sorted(T.items())}
-with open(out, "w", encoding="utf-8") as f:
+here = os.path.dirname(os.path.abspath(__file__))
+app = os.path.join(here, "..", "App", "LineDash")
+# other languages: tools/i18n/<lang>.json (key -> text), checked by tools/i18n/check.py
+langs = {"en": T}
+for fn in sorted(os.listdir(os.path.join(here, "i18n"))):
+    if fn.endswith(".json") and fn != "source.json":
+        langs[fn[:-5]] = json.load(open(os.path.join(here, "i18n", fn), encoding="utf-8"))
+strings = {}
+for k in sorted(T):
+    loc = {}
+    for lang, tr in langs.items():
+        if k in tr:
+            loc[lang] = {"stringUnit": {"state": "translated", "value": tr[k]}}
+    strings[k] = {"localizations": loc}
+with open(os.path.join(app, "Localizable.xcstrings"), "w", encoding="utf-8") as f:
     json.dump({"sourceLanguage": "ja", "strings": strings, "version": "1.0"}, f, ensure_ascii=False, indent=2)
-print("wrote", len(T), "strings")
+# home-screen name: Japanese original, otherwise the translated title (usually "Nazotte Run")
+names = {"ja": "なぞってラン"}
+for lang, tr in langs.items():
+    names[lang] = tr.get("なぞってラン", "Nazotte Run")
+info = {"CFBundleDisplayName": {"localizations": {l: {"stringUnit": {"state": "translated", "value": v}} for l, v in sorted(names.items())}}}
+with open(os.path.join(app, "InfoPlist.xcstrings"), "w", encoding="utf-8") as f:
+    json.dump({"sourceLanguage": "ja", "strings": info, "version": "1.0"}, f, ensure_ascii=False, indent=2)
+with open(os.path.join(here, "i18n", "languages.txt"), "w") as f:
+    f.write("\n".join(["ja"] + sorted(langs)) + "\n")
+print("wrote", len(T), "strings x", len(langs) + 1, "languages")

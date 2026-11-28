@@ -51,6 +51,8 @@ struct PencilButtonStyle: ButtonStyle {
         let fg: Color = kind == .dark ? .white : Theme.pencil
         return configuration.label
             .font(Theme.font(fontSize))
+            .lineLimit(1).minimumScaleFactor(0.55)   // long translations shrink instead of wrapping
+            .padding(.horizontal, 6)
             .foregroundStyle(fg)
             .frame(maxWidth: .infinity, minHeight: height)
             .background(Group { if shadow > 0 { RoundedRectangle(cornerRadius: 12).fill(Theme.pencil).offset(x: shadow, y: shadow) } })

@@ -325,6 +325,8 @@ public final class Game {
         let y = Game.guideAt(c.guide, x)
         let sg = Seg(line: x - 60, y, x + 120, y, born: t)
         over = nil
+        // the lines that led to the death are wiped from the restart spot on, so the run is never stuck on them
+        segs = segs.filter { JS.max($0.ax, $0.bx) < x - 60 }
         segs.append(sg)
         let ph = R.ph
         R = Runner(x: x, y: y, sp: f.minS)

@@ -42,7 +42,7 @@ public struct PitSpec {
 
 public struct CourseSpec {
     public var form: String, gim: String?, len: Double, regen: Double, diff: Diff, pits: [PitSpec]
-    public var no: Int = 0, key: Int = 0, rival: Rival? = nil, ex: Bool = false
+    public var no: Int = 0, key: Int? = nil, rival: Rival? = nil, ex: Bool = false
     func has(_ g: Gimmick) -> Bool { gim?.split(separator: "+").contains(Substring(g.rawValue)) ?? false }
 }
 
@@ -147,7 +147,7 @@ public enum Stages {
         s.dark = has(.dark) ? 160 + 28 * v : 0
         s.inkMul = has(.ink) ? Gimmick.inkMul : 1
         s.gMul = gMulRaw ?? 1
-        s.no = spec.no; s.key = spec.key; s.rival = spec.rival; s.ex = spec.ex
+        s.no = spec.no; s.key = spec.key ?? 0; s.rival = spec.rival; s.ex = spec.ex
         return s
     }
 }
@@ -212,8 +212,8 @@ public enum Builder {
 
     public static func buildCourse(_ cfg: GameConfig) -> Course {
         let st = cfg.stage
-        let sp0: CourseSpec? = cfg.courseSpec ?? (cfg.endless ? nil : Stages.courses[st])
-        let key = sp0 != nil ? sp0!.key : Stages.legacyKey(st)
+        let sp0: CourseSpec? = cfg.courseSpec ?? (cfg.endless || st < 0 || st >= Stages.courses.count ? nil : Stages.courses[st])
+        let key = sp0?.key ?? Stages.legacyKey(st)   // JS: sp0&&sp0.key!=null ? sp0.key : legacyKey(st)
         let r = RNG(cfg.seed + Double(key) * 7919)
         var spikes: [Spike] = [], coins: [Pt] = [], cps: [Pt] = [], pits: [Pit] = [], guide: [Pt] = []
         var gy = 0.0
@@ -233,7 +233,7 @@ public enum Builder {
             cps.append(Pt(x: x0, y: gy)); guide.append(Pt(x: x0, y: gy))
             let ms = DMath.tan(f.planSteep) * (f.tight ? 0.15 : 0.3)
             struct PP { var at: Double, w: Double, dp: Double, big: Bool, done: Bool }
-            var pp = f.pits.map { PP(at: x0 + f.len * $0.fr, w: $0.w * cfg.pitMul, dp: $0.dp ?? cfg.pitDepth, big: $0.big, done: false) }
+            var pp = f.pits.map { PP(at: x0 + f.len * $0.fr, w: $0.w * JS.or(cfg.pitMul, 1), dp: $0.dp ?? cfg.pitDepth, big: $0.big, done: false) }
             let fv = f.hop != nil ? 5 : (f.minS + f.minS2) / 2
             var x = x0 + (z == 0 ? 520 : JS.max(420, 100 * fv))
             var lastCoin = x0

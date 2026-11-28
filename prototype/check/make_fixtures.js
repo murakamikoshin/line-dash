@@ -21,6 +21,8 @@ function courseHash(c){let h=2166136261;const add=v=>{h=H(h,v);};
  return [c.spikes.length,c.coins.length,c.pits.length,c.guide.length,c.abyss.length,hex(c.end),h.toString(16)].join(' ');}
 {const L=[];for(let i=0;i<LD.SECTIONS.length;i++)L.push('stage'+i+' '+courseHash(LD.buildCourse(Object.assign({},LD.DEF,{stage:i}))));
  for(const sd of [20261128,20270101])L.push('endless'+sd+' '+courseHash(LD.buildCourse(Object.assign({},LD.DEF,{endless:true,seed:sd}))));
+ // a custom spec (no key) on stage 7 uses legacyKey(7); pitMul 0 falls back to 1
+ L.push('custom7 '+courseHash(LD.buildCourse(Object.assign({},LD.DEF,{stage:7,pitMul:0,courseSpec:LD.courseSpec('car','jump+ice',8,2)}))));
  fs.writeFileSync(path.join(OUT,'courses.txt'),L.join('\n')+'\n');}
 // traces
 function trace(cfg,k,seed){const a=S.ARCH[k],r=LD.rng(seed*7919+k.length*31);const g=LD.newGame(cfg,0),bot=S.makeBot(a,r);let h=2166136261;

@@ -26,7 +26,12 @@ final class FixtureTests: XCTestCase {
     func testCourses() throws {
         for l in try lines("courses") {
             let label = String(l[0])
-            let cfg: GameConfig = label.hasPrefix("endless") ? .endless(seed: Double(label.dropFirst(7))!) : .stage(Int(label.dropFirst(5))!)
+            var cfg: GameConfig
+            if label == "custom7" {
+                cfg = .stage(7); cfg.pitMul = 0; cfg.courseSpec = Stages.courseSpec("car", "jump+ice", 8, 2)
+            } else {
+                cfg = label.hasPrefix("endless") ? .endless(seed: Double(label.dropFirst(7))!) : .stage(Int(label.dropFirst(5))!)
+            }
             let got = FixtureHash.course(Builder.buildCourse(cfg))
             XCTAssertEqual(got, l[1...].joined(separator: " "), label)
         }
@@ -51,5 +56,10 @@ final class FixtureTests: XCTestCase {
             }
         }
         XCTAssertGreaterThan(n, 50)
+    }
+
+    func testOutOfRangeStageDoesNotCrash() {
+        let g = Game(.stage(999))
+        XCTAssertFalse(g.c.secs.isEmpty)
     }
 }

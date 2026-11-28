@@ -1,4 +1,41 @@
 var LD=(function(){
+// ---- deterministic math: only + - * / and sqrt (IEEE exact), so every JS engine and the Swift port get the same bits.
+// fdlibm coefficients; accuracy ~1ulp, which is all the game needs. Never use Math.sin/cos/tan/atan2/log/hypot in the simulation.
+const M=(function(){
+ const S1=-1.66666666666666324348e-01,S2=8.33333333332248946124e-03,S3=-1.98412698298579493134e-04,S4=2.75573137070700676789e-06,S5=-2.50507602534068634195e-08,S6=1.58969099521155010221e-10;
+ const C1=4.16666666666666019037e-02,C2=-1.38888888888741095749e-03,C3=2.48015872894767294178e-05,C4=-2.75573143513906633035e-07,C5=2.08757232129817482790e-09,C6=-1.13596475577881948265e-11;
+ const INVPIO2=6.36619772367581382433e-01,P1=1.57079632673412561417e+00,P2=6.07710050630396597660e-11,P3=2.02226624871116645580e-21;
+ function ksin(x){const z=x*x,v=z*x,r=S2+z*(S3+z*(S4+z*(S5+z*S6)));return x+v*(S1+z*r);}
+ function kcos(x){const z=x*x,r=z*(C1+z*(C2+z*(C3+z*(C4+z*(C5+z*C6))))),hz=.5*z,w=1-hz;return w+(((1-w)-hz)+z*r);}
+ function red(x){const k=Math.floor(x*INVPIO2+.5);return{k,r:((x-k*P1)-k*P2)-k*P3};}
+ function sin(x){if(x!==x||x===Infinity||x===-Infinity)return NaN;const q=red(x),n=((q.k%4)+4)%4;return n===0?ksin(q.r):n===1?kcos(q.r):n===2?-ksin(q.r):-kcos(q.r);}
+ function cos(x){if(x!==x||x===Infinity||x===-Infinity)return NaN;const q=red(x),n=((q.k%4)+4)%4;return n===0?kcos(q.r):n===1?-ksin(q.r):n===2?-kcos(q.r):ksin(q.r);}
+ function tan(x){return sin(x)/cos(x);}
+ const AH=[4.63647609000806093515e-01,7.85398163397448278999e-01,9.82793723247329054082e-01,1.57079632679489655800e+00],AL=[2.26987774529616870924e-17,3.06161699786838301793e-17,1.39033110312309984516e-17,6.12323399573676603587e-17];
+ const T0=3.33333333333329318027e-01,T1=-1.99999999998764832476e-01,T2=1.42857142725034663711e-01,T3=-1.11111104054623557880e-01,T4=9.09088713343650656196e-02,T5=-7.69187620504482999495e-02,T6=6.66107313738753120669e-02,T7=-5.83357013379057348645e-02,T8=4.97687799461593236017e-02,T9=-3.65315727442169155270e-02,T10=1.62858201153657823623e-02;
+ function atan(x0){if(x0!==x0)return NaN;const neg=x0<0;let x=neg?-x0:x0,id;
+  if(x>=7.378697629483821e19){const z=AH[3]+AL[3];return neg?-z:z;}
+  if(x<.4375){if(x<3.725290298461914e-9)return x0;id=-1;}
+  else if(x<1.1875){if(x<.6875){id=0;x=(2*x-1)/(2+x);}else{id=1;x=(x-1)/(x+1);}}
+  else if(x<2.4375){id=2;x=(x-1.5)/(1+1.5*x);}else{id=3;x=-1/x;}
+  const z=x*x,w=z*z,s1=z*(T0+w*(T2+w*(T4+w*(T6+w*(T8+w*T10))))),s2=w*(T1+w*(T3+w*(T5+w*(T7+w*T9))));
+  if(id<0){const r=x-x*(s1+s2);return neg?-r:r;}
+  const r=AH[id]-((x*(s1+s2)-AL[id])-x);return neg?-r:r;}
+ const PI=3.1415926535897931160e+00,PILO=1.2246467991473531772e-16,PIO2=1.5707963267948965580e+00;
+ function atan2(y,x){if(x!==x||y!==y)return NaN;
+  if(y===0)return x>=0?0:PI;
+  if(x===0)return y>0?PIO2:-PIO2;
+  const z=atan(Math.abs(y/x));
+  if(x>0)return y>0?z:-z;
+  return y>0?PI-(z-PILO):(z-PILO)-PI;}
+ const LN2H=6.93147180369123816490e-01,LN2L=1.90821492927058770002e-10,L1=6.666666666666735130e-01,L2=3.999999999940941908e-01,L3=2.857142874366239149e-01,L4=2.222219843214978396e-01,L5=1.818357216161805012e-01,L6=1.531383769920937332e-01,L7=1.479819860511658591e-01;
+ function log(x){if(x!==x||x<0)return NaN;if(x===0)return -Infinity;if(x===Infinity)return Infinity;
+  let k=0;while(x>=1.4142135623730951){x*=.5;k++;}while(x<.7071067811865476){x*=2;k--;}
+  const f=x-1,s=f/(2+f),z=s*s,w=z*z,t1=w*(L2+w*(L4+w*L6)),t2=z*(L1+w*(L3+w*(L5+w*L7))),R=t2+t1,hf=.5*f*f;
+  return k*LN2H-((hf-(s*(hf+R)+k*LN2L))-f);}
+ function hypot(a,b){return Math.sqrt(a*a+b*b);}
+ return{sin,cos,tan,atan,atan2,log,hypot};
+})();
 // ---- forms: only speed / way of moving ----
 const FORMS={
  walk:{name:'歩き',  minS:3.0,minS2:3.8,maxS:10,g:.5, steep:1.25,acc:.85,drag:.998},
@@ -59,7 +96,7 @@ const EX_PLAN=[['run','dark',1],['run','dark+fade'],['bike','fade',1],['bike','i
  ['car','move',1],['run','lowg+move'],['run','ice',1],['bike','dark+move'],['pogo','heavy',1],['bike','ink+fade'],['car','dark',1],['run','accel+move'],
  ['bike','jump',1],['run','jump+ice'],['car','lowg+jump'],['bike','jump+dark']];
 const TARGET=i=>i<30?1-.75*(i/29):i<NORMAL?.5-.35*((i-30)/29):.28-.18*((i-NORMAL)/(EX_PLAN.length-1));   // intended clear rate for skilled bots, falling stage by stage
-const EX=/*EX*/[{"ease":4.5,"rival":{"k":"rival","s":920,"t":18.2}},{"ease":4.5},{"ease":0.75,"rival":{"k":"expert","s":928,"t":21.98}},{"ease":11.07},{"ease":4.5,"rival":{"k":"expert","s":906,"t":20.97}},{"ease":4.5},{"ease":-2.06,"rival":{"k":"rival","s":914,"t":24.58}},{"ease":-1.13},{"ease":0.28,"rival":{"k":"expert","s":907,"t":21.6}},{"ease":-2.53},{"ease":-1.13,"rival":{"k":"rival","s":908,"t":19.97,"slow":1.19}},{"ease":-2.06},{"ease":3.33,"rival":{"k":"expert","s":901,"t":34.07}},{"ease":-2.06},{"ease":-1.83,"rival":{"k":"rival","s":903,"t":21.88}},{"ease":0.75},{"ease":-1.13,"rival":{"k":"rival","s":925,"t":21.93}},{"ease":-2.53},{"ease":4.5},{"ease":-2.06}]/*EX*/;
+const EX=/*EX*/[{"ease":4.5,"rival":{"k":"rival","s":920,"t":18.08}},{"ease":4.5},{"ease":0.75,"rival":{"k":"expert","s":928,"t":21.98}},{"ease":11.07},{"ease":4.5,"rival":{"k":"expert","s":906,"t":20.97}},{"ease":4.5},{"ease":-2.06,"rival":{"k":"rival","s":914,"t":24.58}},{"ease":-1.13},{"ease":0.28,"rival":{"k":"expert","s":907,"t":21.6}},{"ease":-2.53},{"ease":-1.13,"rival":{"k":"rival","s":908,"t":19.97,"slow":1.19}},{"ease":-2.06},{"ease":3.33,"rival":{"k":"expert","s":901,"t":34.07}},{"ease":-2.06},{"ease":-1.83,"rival":{"k":"rival","s":903,"t":21.88}},{"ease":0.75},{"ease":-1.13,"rival":{"k":"rival","s":925,"t":21.93}},{"ease":-2.53},{"ease":4.5},{"ease":-2.06}]/*EX*/;
 (ORDER?ORDER.ex:EX_PLAN.map((_,i)=>i)).forEach((o,i)=>{const x=EX[o]||{ease:0};COURSES.push(Object.assign(courseSpec(EX_PLAN[o][0],EX_PLAN[o][1],10,x.ease),{no:NORMAL+i+1,key:legacyKey(NORMAL+o),rival:(EX_PLAN[o][2]&&x.rival)||null,ex:true}));});
 // ---- story: each section = form x gimmick + layout ----
 const STORY=[
@@ -101,7 +138,7 @@ function buildCourse(cfg){
   const f=secs[z],d=f.diff,x0=f.x0,x1=x0+f.len;let water=null;
   cps.push({x:x0,y:gy});guide.push({x:x0,y:gy});
   if(f.water){water={x0,x1:z===secs.length-1?end+600:x1,surface:gy-240,floor:gy+400};waters.push(water);}
-  const ms=Math.tan(f.planSteep)*(f.tight?.15:.3);
+  const ms=M.tan(f.planSteep)*(f.tight?.15:.3);
   const pp=(f.pits||[]).map(([fr,w,dp,big])=>({at:x0+f.len*fr,w:w*(cfg.pitMul||1),dp:dp||cfg.pitDepth,big:!!big}));
   let x=x0+(z===0?520:Math.max(420,100*(f.hop?5:(f.minS+f.minS2)/2))),lastCoin=x0;const vv=(f.hop?5:(f.minS+f.minS2)/2)*60,COIN_MIN=3.2*vv,COIN_MAX=5.5*vv;   // one bottle every 3-5.5 seconds of travel
   let slot=0;
@@ -137,7 +174,7 @@ function buildCourse(cfg){
  return{secs,goal,end,spikes,coins,waters,cps,pits,guide,abyss,abyssStep:step,abyssX0:-600};
 }
 // moving spikes bob up and down; each column moves together
-function spikeY(c,s,t){const f=c.secs[zoneAt(c,s.x)];return f.move?s.y+Math.sin(t*1.3+s.x*.013)*45:s.y;}
+function spikeY(c,s,t){const f=c.secs[zoneAt(c,s.x)];return f.move?s.y+M.sin(t*1.3+s.x*.013)*45:s.y;}
 function zoneAt(c,x){const s=c.secs;let lo=0,hi=s.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(s[m].x0<=x)lo=m;else hi=m-1;}return lo;}
 function guideAt(G,x){if(x<=G[0].x)return G[0].y;for(let i=1;i<G.length;i++)if(x<=G[i].x){const p=G[i-1],q=G[i];return p.y+(q.y-p.y)*((x-p.x)/((q.x-p.x)||1));}return G[G.length-1].y;}
 function pitAt(c,x){for(const p of c.pits)if(x>=p.x0&&x<=p.x1)return p;return null;}
@@ -160,7 +197,7 @@ function ceilAt(c,x,cfg){
 function addSeg(g,x1,y1,x2,y2){
  const dy=y2-y1,dir=Math.sign(dy);
  if(x2<x1){[x1,x2]=[x2,x1];[y1,y2]=[y2,y1];}
- const a=Math.atan2(y2-y1,(x2-x1)||1e-6),f=g.c.secs[zoneAt(g.c,x1)];
+ const a=M.atan2(y2-y1,(x2-x1)||1e-6),f=g.c.secs[zoneAt(g.c,x1)];
  const s={ax:x1,ay:y1,bx:x2,by:y2,a,born:g.t,fade:f.fade||0};
  // a wall = a run of steep pieces going the same vertical way, at least WALL_H tall
  if(Math.abs(a)>1.1){const p=g.prevSeg;s.chain=(p&&p.chain&&p.dir===dir)?p.chain:{h:0};s.chain.h+=Math.abs(dy);s.dir=dir;}
@@ -199,8 +236,8 @@ function form(g){return Math.max(zoneAt(g.c,g.R.x),g.startZone);}
 function reachOf(g){return g.c.secs[form(g)].reach||g.cfg.reach;}
 function penAllowed(g,x){return x>=g.R.x-40&&x<=g.R.x+reachOf(g)&&!pitAt(g.c,x);}
 // pogo bounces off the line: downhill = long, low and fast; uphill = high and slow
-function hop(R,f,a){const V0=Math.hypot(f.hop.vx,f.hop.vy),phi=clamp(Math.atan2(f.hop.vx,f.hop.vy)+a*.9,.14,1.22),V=V0*(1+.25*Math.sin(a))*(f.ice?1.15:1);
- R.vx=V*Math.sin(phi);R.vy=-V*Math.cos(phi);R.seg=null;R.air=0;R.sp=R.vx;}
+function hop(R,f,a){const V0=M.hypot(f.hop.vx,f.hop.vy),phi=clamp(M.atan2(f.hop.vx,f.hop.vy)+a*.9,.14,1.22),V=V0*(1+.25*M.sin(a))*(f.ice?1.15:1);
+ R.vx=V*M.sin(phi);R.vy=-V*M.cos(phi);R.seg=null;R.air=0;R.sp=R.vx;}
 
 function step(g,pen){
  if(g.over)return;
@@ -209,27 +246,27 @@ function step(g,pen){
  if(g.inkLock>0)g.inkLock--;
  if(pen){const ok=penAllowed(g,pen.x)&&g.ink>0&&!g.inkLock;pen.ok=ok;
   if(!ok){g.last=null;g.prevSeg=null;}else if(!g.last){g.last={x:pen.x,y:pen.y};g.prevSeg=null;}
-  else{const d=Math.hypot(pen.x-g.last.x,pen.y-g.last.y);
+  else{const d=M.hypot(pen.x-g.last.x,pen.y-g.last.y);
    if(d>=6){if(g.ink>=d){addSeg(g,g.last.x,g.last.y,pen.x,pen.y);g.ink-=d;g.inkUsed+=d;g.last={x:pen.x,y:pen.y};}
     else if(g.ink>=3){const t=g.ink/d,ex=g.last.x+(pen.x-g.last.x)*t,ey=g.last.y+(pen.y-g.last.y)*t;addSeg(g,g.last.x,g.last.y,ex,ey);g.inkUsed+=g.ink;g.ink=0;g.last={x:ex,y:ey};
      if(cfg.inkCool>0){g.inkLock=Math.round(cfg.inkCool*60);g.events.push({type:'inkout',t:g.t});}}}}}
  else{g.last=null;g.prevSeg=null;}
  if(g.frame%3===0){const t=g.t;let rm=false;for(const s of g.segs)if(s.fade&&t-s.born>s.fade){s.dead=true;rm=true;}
-  if(rm){g.segs=g.segs.filter(s=>!s.dead);if(R.seg&&R.seg.dead){R.seg=null;R.vx=R.sp*Math.cos(R.a);R.vy=R.sp*Math.sin(R.a);R.air=0;}}}
+  if(rm){g.segs=g.segs.filter(s=>!s.dead);if(R.seg&&R.seg.dead){R.seg=null;R.vx=R.sp*M.cos(R.a);R.vy=R.sp*M.sin(R.a);R.air=0;}}}
  const tz=clamp((R.x-f.x0)/f.len,0,1),minS=lerp(f.minS,f.minS2,tz),px=R.x;
  const W=waterAt(g.c,R.x),inW=!!W;
  if(R.seg&&f.hop)hop(R,f,R.seg.a);
  if(R.seg){
   const a=R.seg.a;R.a=a;
   // ice: no grip at all - slopes change speed hard and the speed stays; normal lines grip and settle back to cruising speed
-  if(f.ice){R.sp+=f.g*Math.sin(a)*Math.max(f.acc,.7)*2.4;R.sp=clamp(R.sp,minS*.45,f.maxS*1.5);}
-  else{R.sp+=f.g*Math.sin(a)*f.acc;R.sp-=(R.sp-minS)*.012;R.sp=clamp(R.sp,minS,f.maxS);}
-  let nx=R.x+R.sp*Math.cos(a),ny=R.y+R.sp*Math.sin(a);const su=28+R.sp*.6;  // bumps up to about waist height are simply climbed
+  if(f.ice){R.sp+=f.g*M.sin(a)*Math.max(f.acc,.7)*2.4;R.sp=clamp(R.sp,minS*.45,f.maxS*1.5);}
+  else{R.sp+=f.g*M.sin(a)*f.acc;R.sp-=(R.sp-minS)*.012;R.sp=clamp(R.sp,minS,f.maxS);}
+  let nx=R.x+R.sp*M.cos(a),ny=R.y+R.sp*M.sin(a);const su=28+R.sp*.6;  // bumps up to about waist height are simply climbed
   const w=wallHit(g,R.x,nx,R.y,su,f.steep);
   if(w!==null){R.x=Math.max(R.x,w-7);return end(g,false,'壁に激突…');}
   else{const gr=groundAt(g,nx,ny,su,6+R.sp*.6,f.steep);
    if(gr){R.x=nx;R.y=gr.y;R.seg=gr.s;}
-   else{R.vx=R.sp*Math.cos(a);R.vy=R.sp*Math.sin(a);R.x=nx;R.y=ny;R.seg=null;R.air=0;}}
+   else{R.vx=R.sp*M.cos(a);R.vy=R.sp*M.sin(a);R.x=nx;R.y=ny;R.seg=null;R.air=0;}}
   R.ph+=R.sp*.11;
  }else{
   if(inW){R.vy=Math.min(f.sink||3,R.vy+(f.water?f.g:.12));R.vx=clamp(R.vx*.97+minS*.03,minS*.6,f.maxS);}
@@ -242,7 +279,7 @@ function step(g,pen){
   for(const s of g.segs){if(isWall(s,f.steep)||s.bx<ox||s.ax>R.x)continue;
    const xc=clamp(R.x,s.ax,s.bx),xp=clamp(ox,s.ax,s.bx),yn=yAt(s,xc),yp=yAt(s,xp);
    if(oy<=yp+(R.vy>=0?12:2)&&R.y>=yn&&(!land||yn<land.y))land={y:yn,s};}
-  if(land){const a=land.s.a;R.seg=land.s;R.y=land.y;R.a=a;R.sp=clamp(R.vx*Math.cos(a)+R.vy*Math.sin(a),minS,f.maxS);}
+  if(land){const a=land.s.a;R.seg=land.s;R.y=land.y;R.a=a;R.sp=clamp(R.vx*M.cos(a)+R.vy*M.sin(a),minS,f.maxS);}
   if(R.air>360)return end(g,false,'落ちた…');
  }
  if(inW&&R.y<W.surface){R.y=W.surface;if(R.seg){R.vx=R.sp;R.seg=null;}R.vy=Math.max(0,R.vy);}
@@ -252,14 +289,14 @@ function step(g,pen){
  const cx=R.x,cy=R.y-BODY,sp=g.c.spikes;
  let lo=0,hi=sp.length;while(lo<hi){const m=(lo+hi)>>1;if(sp[m].x<cx-40)lo=m+1;else hi=m;}
  for(let i=lo;i<sp.length&&sp[i].x<=cx+40;i++){const s=sp[i];
-  if(Math.hypot(s.x-cx,spikeY(g.c,s,g.t)-cy)<s.r+HIT)return end(g,false,inW?'ウニに刺さった…':'トゲに刺さった…');}
+  if(M.hypot(s.x-cx,spikeY(g.c,s,g.t)-cy)<s.r+HIT)return end(g,false,inW?'ウニに刺さった…':'トゲに刺さった…');}
  const cs=g.c.coins;for(let i=0;i<cs.length;i++){if(g.coinsTaken.has(i))continue;const c=cs[i];
-  if(Math.abs(c.x-cx)<34&&Math.hypot(c.x-cx,c.y-cy)<34){g.coinsTaken.add(i);g.inkLock=0;g.ink=cap;g.events.push({type:'coin',t:g.t});}}
+  if(Math.abs(c.x-cx)<34&&M.hypot(c.x-cx,c.y-cy)<34){g.coinsTaken.add(i);g.inkLock=0;g.ink=cap;g.events.push({type:'coin',t:g.t});}}
  if(g.frame%30===0)g.segs=g.segs.filter(s=>s.bx>R.x-1100||s===R.seg);
  g.t+=1/60;g.frame++;
  if(R.x>=g.c.goal)return end(g,true);
 }
 function end(g,win,why){g.over={win,why,x:g.R.x,zone:form(g),t:g.t};}
-return{tightAt,tierOf,TARGET,NORMAL,EX_PLAN,reachOf,SECTIONS,COURSES,courseSpec,COURSE_PLAN,FORMS,GIMMICKS,DEF,spikeY,inkCap,newGame,step,zoneAt,buildCourse,yAt,clamp,lerp,rng,HIT,BODY,floorAt,ceilAt,pitAt,waterAt,penAllowed,guideAt,form};
+return{M,tightAt,tierOf,TARGET,NORMAL,EX_PLAN,reachOf,SECTIONS,COURSES,courseSpec,COURSE_PLAN,FORMS,GIMMICKS,DEF,spikeY,inkCap,newGame,step,zoneAt,buildCourse,yAt,clamp,lerp,rng,HIT,BODY,floorAt,ceilAt,pitAt,waterAt,penAllowed,guideAt,form};
 })();
 if(typeof module!=='undefined')module.exports=LD;

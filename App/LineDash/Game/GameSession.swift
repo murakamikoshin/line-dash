@@ -68,7 +68,9 @@ final class GameSession {
     var onFrame: ((Game) -> Void)?                // after every display frame of a play
     /// replay export: no sound / vibration, and the pen comes from a recording instead of the finger
     var silent = false
-    private var audio: AudioEngine? { silent ? nil : AudioEngine.shared }
+    /// replay export: the sounds go to this log instead of the speaker (they become the video's audio track)
+    var soundLog: ReplaySoundLog? = nil
+    private var audio: SoundSink? { silent ? soundLog : AudioEngine.shared }
     private var replayPens: [Pt?]? = nil
     private var replayIndex = 0
     /// the finger of the current stage run, one entry per engine step (world coordinates, nil = lifted)
@@ -170,6 +172,7 @@ final class GameSession {
         replayIndex = 0
         showHint = false
         phase = .run
+        audio?.se(.start, vol: 0.45)
     }
 
     func quitRun() {

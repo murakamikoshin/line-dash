@@ -23,11 +23,17 @@ final class AppModel {
     var replayProgress: Double? = nil
     var replayURL: URL? = nil
     private var replayTask: Task<Void, Never>? = nil
+    private var replayGen = 0
     func exportReplay() {
         guard let r = result, let st = r.stage, let pens = r.replay, replayProgress == nil else { return }
         replayProgress = 0
+        replayGen += 1
+        let gen = replayGen
         replayTask = Task { @MainActor in
-            let url = try? await ReplayExporter.export(stage: st, pens: pens, skinHex: Skins.all[skin].hex) { [weak self] p in self?.replayProgress = p }
+            let url = try? await ReplayExporter.export(stage: st, label: stageName(st), pens: pens, skinHex: Skins.all[skin].hex) { [weak self] p in
+                if self?.replayGen == gen { self?.replayProgress = p }
+            }
+            guard gen == replayGen else { return }   // a newer export owns the progress now
             replayProgress = nil
             if !Task.isCancelled, screen == .result { replayURL = url }
         }
@@ -122,7 +128,7 @@ final class AppModel {
     func leaveResult(_ go: @escaping () -> Void) {
         guard !resultBusy else { return }
         resultBusy = true
-        replayTask?.cancel(); replayTask = nil; replayProgress = nil
+        replayTask?.cancel(); replayTask = nil; replayProgress = nil; replayGen += 1
         Task { @MainActor in
             await AdsService.shared.showInterstitialIfDue()
             resultBusy = false

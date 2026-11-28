@@ -281,6 +281,16 @@
         }
       }
     },
+    "エンドレスのコースが新しくなった。今日の1位をねらおう": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A new endless course is out. Go for today's #1!"
+          }
+        }
+      }
+    },
     "オフ": {
       "localizations": {
         "en": {
@@ -517,6 +527,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Today"
+          }
+        }
+      }
+    },
+    "今日のコース": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's course"
           }
         }
       }

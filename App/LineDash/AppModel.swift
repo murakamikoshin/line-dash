@@ -124,6 +124,7 @@ final class AppModel {
             let label = Self.sectionLabel(s.g.c.secs[o.zone])
             let sub = (nb ? String(localized: "自己ベスト更新！") + " " : "") + String(localized: "ベスト \(endlessBest) m　/　\(label)で終了")
             Task { await GameCenter.shared.submit(meters: m); rankingReload += 1 }
+            DailyNotice.afterEndlessRun()
             result = RunResult(title: Self.deathText(o.why), big: "\(m) m", sub: sub, win: false, canRevive: false, hasNext: false, endless: true, stage: nil)
         }
         screen = .result

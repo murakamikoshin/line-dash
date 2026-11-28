@@ -33,6 +33,7 @@ T = {
     "ランキングは Game Center にサインインすると見られる": "Sign in to Game Center to see the ranking.",
     "ランキングを読み込めなかった": "Couldn't load the ranking.", "今日はまだ誰も登録してない": "No scores today yet.",
     "まだ誰も登録してない": "No scores yet.", "あなたは %lld位 / %lld人": "You: #%lld of %lld", "%lld. %@": "%lld. %@",
+    "今日のコース": "Today's course", "エンドレスのコースが新しくなった。今日の1位をねらおう": "A new endless course is out. Go for today's #1!",
     "くろ": "Black", "あお": "Blue", "みどり": "Green", "むらさき": "Purple", "オレンジ": "Orange", "ピンク": "Pink",
 }
 

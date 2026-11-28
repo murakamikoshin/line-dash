@@ -110,7 +110,86 @@ def v_ink_paper():
     return (bg("#fff") + grid() + band + road(a, b, 70)
             + runner((650, yon(a, b, 650) - 35), 12.5, 10, 4.6, dashes=True))
 
-VARIANTS = dict(yellow=v_yellow, dark=v_dark, burst=v_burst, face=v_face, face_yellow=v_face_yellow, pencil=v_pencil, green=v_green, star=v_star, red=v_red, ink=v_ink, ink_paper=v_ink_paper)
+# ---- 「描いてる」が伝わる案: 線は鉛筆の先で終わり、その先はまだ何もない
+def wroad(a, tip, w, col=INK):
+    """hand-drawn wobbly line from a to the pencil point"""
+    L = math.hypot(tip[0] - a[0], tip[1] - a[1]); ux, uy = (tip[0] - a[0]) / L, (tip[1] - a[1]) / L
+    pts = []
+    n = int(L / 12)
+    for i in range(n + 1):
+        t = i / n * L; o = 9 * math.sin(t / 150 + .8) + 4 * math.sin(t / 43 + 1.3)
+        o *= min(1, (L - t) / 60)                       # settle onto the point
+        pts.append((a[0] + ux * t - uy * o, a[1] + uy * t + ux * o))
+    return f'<path d="{k.smooth(pts)}" stroke="{col}" stroke-width="{w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+def scribble(tip, col=INK, sc=1.0):
+    """the pencil is moving: little strokes and crumbs around the point"""
+    x, y = tip
+    return (f'<g stroke="{col}" stroke-width="{13 * sc:.0f}" fill="none" stroke-linecap="round">'
+            f'<path d="M{x + 62 * sc:.0f},{y + 34 * sc:.0f} q{34 * sc:.0f},{6 * sc:.0f} {50 * sc:.0f},{36 * sc:.0f}"/><path d="M{x + 20 * sc:.0f},{y + 66 * sc:.0f} q{30 * sc:.0f},{10 * sc:.0f} {40 * sc:.0f},{40 * sc:.0f}"/></g>'
+            f'<circle cx="{x + 128 * sc:.0f}" cy="{y + 104 * sc:.0f}" r="{9 * sc:.0f}" fill="{col}"/><circle cx="{x + 74 * sc:.0f}" cy="{y + 132 * sc:.0f}" r="{6 * sc:.0f}" fill="{col}"/>')
+def fresh(a, tip, x0, w, op=.85):
+    return f'<path d="M{x0},{yon(a, tip, x0):.0f} L{tip[0]},{tip[1]}" stroke="{GRN}" stroke-opacity="{op}" stroke-width="{w}" stroke-linecap="round"/>'
+
+def v_draw():
+    """方眼。棒人間の足のすぐ先で大きな鉛筆が線を描いていて、描きたての所が黄緑"""
+    a, tip = (-60, 915), (700, 745)
+    return (bg("#fff") + grid() + fresh(a, tip, 420, 190) + wroad(a, tip, 66)
+            + pencil((tip[0] + 8, tip[1] - 6), -53, 20) + runner((455, yon(a, tip, 455) - 33), 10.7, 11, 4.8))
+
+def v_draw_band():
+    """方眼に黄緑の蛍光ペンの帯。帯も線も鉛筆の先で止まる"""
+    a, tip = (-60, 915), (700, 745)
+    band = f'<path d="M-90,{yon(a, tip, -90):.0f} L{tip[0] - 20},{yon(a, tip, tip[0] - 20):.0f}" stroke="{GRN}" stroke-width="290" stroke-opacity=".85"/>'
+    return (bg("#fff") + grid() + band + wroad(a, tip, 66)
+            + pencil((tip[0] + 8, tip[1] - 6), -53, 20) + runner((455, yon(a, tip, 455) - 33), 10.7, 11, 4.8))
+
+def v_draw_green():
+    """黄緑ベタ。構図は draw と同じ"""
+    a, tip = (-60, 915), (700, 745)
+    return (bg(GRN) + grid("#fff", 128, 7, .4) + wroad(a, tip, 66)
+            + pencil((tip[0] + 8, tip[1] - 6), -53, 20) + runner((455, yon(a, tip, 455) - 33), 10.7, 11, 4.8))
+
+def v_draw_big():
+    """鉛筆が主役。画面の半分を占める鉛筆の先から線が伸びて、棒人間がそこを走る"""
+    a, tip = (-60, 860), (600, 705)
+    return (bg("#fff") + grid() + fresh(a, tip, 330, 180) + wroad(a, tip, 62)
+            + pencil((tip[0] + 8, tip[1] - 6), -48, 27) + runner((372, yon(a, tip, 372) - 31), 9.0, 12, 5.2))
+
+# ---- 指で描く案: スマホなので鉛筆のかわりに指。指先にはゲームと同じ丸いペン印
+def hand(tip, ang, K, sleeve=RED):
+    """pointing hand, doodle style; the fingertip is at `tip`, the arm leaves along `ang`"""
+    st = f'stroke="{INK}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"'
+    return (f'<g transform="translate({tip[0]} {tip[1]}) rotate({ang}) scale({K})">'
+            f'<rect x="60" y="-4.5" width="160" height="24" fill="{sleeve}" {st}/>'                      # sleeve
+            f'<rect x="56" y="-7" width="9" height="29" rx="2.5" fill="#fff" {st}/>'                      # cuff
+            f'<path d="M30,-6.5 H52 a8,8 0 0 1 8,8 V15 a8,8 0 0 1 -8,8 H36 a9,9 0 0 1 -9,-9 V6 Z" fill="#fff" {st}/>'   # fist
+            f'<path d="M27,10.5 h12 a4.2,4.2 0 0 1 0,8.4 h-9" fill="#fff" {st}/>'                         # curled fingers
+            f'<path d="M30,2.2 h11 a4.2,4.2 0 0 1 0,8.4 h-12" fill="#fff" {st}/>'
+            f'<rect x="-1" y="-6.5" width="44" height="13" rx="6.5" fill="#fff" {st}/>'                   # index finger
+            f'<rect x="1.6" y="-4" width="10.4" height="8" rx="3.6" fill="#fff" stroke="{INK}" stroke-width="1.05"/>'   # nail
+            f'</g>')
+def touch(tip, r=86, w=15, col=INK):
+    return f'<circle cx="{tip[0]}" cy="{tip[1]}" r="{r}" fill="none" stroke="{col}" stroke-width="{w}"/>'
+
+def _finger(back, gridcol, gop, band=False, glow=True):
+    a, tip = (-60, 925), (640, 770)
+    s = [bg(back), grid(gridcol, 128, 7, gop)]
+    if band: s.append(f'<path d="M-90,{yon(a, tip, -90):.0f} L{tip[0] - 20},{yon(a, tip, tip[0] - 20):.0f}" stroke="{GRN}" stroke-width="290" stroke-opacity=".85"/>')
+    elif glow: s.append(fresh(a, tip, 380, 190))
+    s += [wroad(a, tip, 66), touch((tip[0] + 6, tip[1] - 8), 84, 15), hand((tip[0] - 2, tip[1] + 2), -60, 10.4), runner((410, yon(a, tip, 410) - 33), 10.4, 11, 4.9)]
+    return "".join(s)
+def v_finger():
+    return _finger("#fff", GRID, 1)
+def v_finger_band():
+    return _finger("#fff", GRID, 1, band=True)
+def v_finger_green():
+    return _finger(GRN, "#fff", .4, glow=False)
+def v_finger_yellow():
+    return _finger(YEL, "#fff", .38, glow=False).replace(f'fill="{RED}" stroke="{INK}" stroke-width="1.5"', f'fill="{INK}" stroke="{INK}" stroke-width="1.5"')
+
+VARIANTS = dict(yellow=v_yellow, dark=v_dark, burst=v_burst, face=v_face, face_yellow=v_face_yellow, pencil=v_pencil, green=v_green, star=v_star, red=v_red, ink=v_ink, ink_paper=v_ink_paper,
+                draw=v_draw, draw_band=v_draw_band, draw_green=v_draw_green, draw_big=v_draw_big,
+                finger=v_finger, finger_band=v_finger_band, finger_green=v_finger_green, finger_yellow=v_finger_yellow)
 
 if __name__ == "__main__":
     out = sys.argv[1]; os.makedirs(out, exist_ok=True)

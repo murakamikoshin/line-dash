@@ -6,7 +6,7 @@ const here=path.dirname(fileURLToPath(import.meta.url));const PAGE='file://'+pat
 const W=+(process.env.W||430),H=+(process.env.H||932),OUT=process.env.OUT||path.join(here,'raw');
 const shots=JSON.parse(process.argv[2]||'[]');  // [{name,stage|endless,secs:[..],bot,seed}]
 const b=await chromium.launch({channel:'chrome',headless:true});
-const pg=await b.newPage({viewport:{width:W,height:H},deviceScaleFactor:3});
+const pg=await b.newPage({viewport:{width:W,height:H},deviceScaleFactor:+(process.env.DPR||3)});
 await pg.addInitScript("localStorage.setItem('ld3-cleared',JSON.stringify(Object.fromEntries([...Array(80).keys()].map(i=>[i,30]))));localStorage.setItem('ld3-sound','false');window.__LD_TEST={pen:null};");
 await pg.goto(PAGE);await pg.waitForTimeout(800);
 for(const s of shots){
@@ -15,7 +15,8 @@ for(const s of shots){
  else await pg.evaluate(n=>{document.getElementById(n>=60?'goEx':'goSolo').click();const bs=[...document.querySelectorAll('.grid button')];bs[n>=60?n-60:n%30<n?n:n].click();},s.stage);
  await pg.waitForTimeout(300);await pg.mouse.move(W/2,H/2);await pg.mouse.down();await pg.mouse.up();
  let t=0;for(const sec of s.secs){await pg.waitForTimeout(sec*1000-t);t=sec*1000;const st=await pg.evaluate(()=>window.__LD_TEST.api.state);
-  await pg.screenshot({path:path.join(OUT,`${s.name}_${sec}.png`)});console.log(s.name,sec,st);}
+  const meta=await pg.evaluate(()=>{const A=window.__LD_TEST.api,g=A.g,c=A.cam,z=A.zoom();return {x:(g.R.x-c.x)*z,y:(g.R.y-c.y)*z,zoom:z};});
+  await pg.screenshot({path:path.join(OUT,`${s.name}_${sec}.png`)});console.log(JSON.stringify({file:`${s.name}_${sec}.png`,st,...meta}));}
  await pg.evaluate(()=>{const q=document.getElementById('quit');if(q)q.click();});await pg.waitForTimeout(300);
  await pg.evaluate(()=>{for(const id of['title','select','result','endl'])document.getElementById(id).hidden=true;});
 }

@@ -1,0 +1,50 @@
+# Koshin にお願いする作業（ラインダッシュ）
+
+上から順に進めると、TestFlight で遊べるようになります。ブラウザの操作は Claude が直前まで開けるので、ログインのところだけお願いします。
+
+## 1. App Store Connect でアプリを作る（約5分）
+1. https://appstoreconnect.apple.com/apps を開き、左上の「＋」→「新規 App」を押す。
+2. 入力する内容：
+   - プラットフォーム：iOS
+   - 名前：仮で「ラインダッシュ」（後で変えられる。名前の候補は下の「名前について」を参照）
+   - プライマリ言語：日本語
+   - バンドルID：`com.koshin.linedash`（一覧に無ければ、developer.apple.com の Identifiers で「＋」→ App IDs → 説明「LineDash」、Bundle ID「com.koshin.linedash」、Capabilities で **Game Center** に印を付けて登録）
+   - SKU：`linedash`
+3. 作ったアプリのページで「サービス」タブ → 「Game Center」を開き、Game Center を有効にする。
+
+## 2. ランキング（Game Center のリーダーボード）を2つ作る
+アプリのページ → 「サービス」→「Game Center」→「リーダーボード」の「＋」から作ります。
+
+| | 今日 | 歴代 |
+|---|---|---|
+| 種類 | 繰り返しリーダーボード（Recurring） | クラシック |
+| 参照名 | Endless Today | Endless All Time |
+| リーダーボード ID | `linedash.endless.daily` | `linedash.endless.alltime` |
+| スコアの形式 | 整数 | 整数 |
+| 並び順 | 高い順 | 高い順 |
+| スコアの範囲 | 0〜20000 | 0〜20000 |
+| 開始日時 | 次の **20:00 UTC**（日本時間 朝5時） | ― |
+| 期間 / 繰り返し | 1日 / 1日 | ― |
+| 表示名（日本語） | エンドレス 今日 | エンドレス 歴代 |
+| 表示名（英語） | Endless Today | Endless All Time |
+| 単位 | m | m |
+
+スコアの範囲を 0〜20000 にしておくと、あり得ない距離（不正な記録）は Game Center 側で弾かれます。
+
+## 3. GitHub に App Store Connect の鍵を登録する
+弾幕メーカーで使っている鍵と同じものを使えます。
+1. https://github.com/murakamikoshin/line-dash/settings/secrets/actions を開く。
+2. 「New repository secret」で、次の3つを弾幕メーカーのリポジトリと同じ値で登録する。
+   - `ASC_KEY_ID`
+   - `ASC_ISSUER_ID`
+   - `ASC_KEY_P8_BASE64`（.p8 ファイルを base64 にした文字列）
+   - 値は Claude が読んではいけない秘密情報なので、Koshin が手で貼り付けてください。
+
+## 4. push の OK を出す
+Claude が `native-app` ブランチを GitHub に push して、Actions の「Core tests」と「TestFlight」を1本ずつ動かします。
+
+## 名前について
+- 「ラインダッシュ」は、App Store に同じ名前のアプリは見当たらなかった。ただし、次の点が気になる。
+  - 「LINE」（メッセージアプリ）のゲームと間違えられやすい。
+  - 「チョークダッシュDX」（黒板に線を描いて棒人間をゴールへ導くゲーム）と名前も中身も近い。
+- 出す前に名前を決めたい。候補（まだ被りは確認していない）：「えんぴつダッシュ」「ノートランナー」「なぞってラン」「らくがきランナー」。

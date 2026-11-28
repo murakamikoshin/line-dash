@@ -29,6 +29,10 @@ T = {
     "音を消す": "Mute", "音を出す": "Sound on", "1〜30": "1–30", "31〜60": "31–60",
     "横にスクロールすると31〜60": "Swipe for 31–60",
     "クリアすると次のステージが開く。黄色はクリア済み": "Clear a stage to open the next. Yellow = cleared.",
+    "世界ランキング": "World ranking", "今日": "Today", "歴代": "All time", "読み込み中…": "Loading…",
+    "ランキングは Game Center にサインインすると見られる": "Sign in to Game Center to see the ranking.",
+    "ランキングを読み込めなかった": "Couldn't load the ranking.", "今日はまだ誰も登録してない": "No scores today yet.",
+    "まだ誰も登録してない": "No scores yet.", "あなたは %lld位 / %lld人": "You: #%lld of %lld", "%lld. %@": "%lld. %@",
     "くろ": "Black", "あお": "Blue", "みどり": "Green", "むらさき": "Purple", "オレンジ": "Orange", "ピンク": "Pink",
 }
 

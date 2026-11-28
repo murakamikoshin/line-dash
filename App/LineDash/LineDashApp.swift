@@ -6,6 +6,7 @@ struct LineDashApp: App {
 
     init() {
         AudioEngine.shared.start()
+        GameCenter.shared.authenticate()
         _model = State(initialValue: AppModel())
     }
 

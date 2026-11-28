@@ -14,6 +14,7 @@ final class AppModel {
     var assist: Set<Int> = Store.shared.assist
     var endlessBest = Store.shared.endlessBest
     var dayBest = 0
+    var rankingReload = 0               // bumps after an endless score was sent
     var freshTile: Int? = nil          // a tile that just turned yellow pops once
     var result: RunResult? = nil
     var skin = Store.shared.skin { didSet { Store.shared.skin = skin; session.skinHex = Skins.all[skin].hex } }
@@ -122,6 +123,7 @@ final class AppModel {
             if m > dayBest { dayBest = m; Store.shared.dayBest = (day, m) }
             let label = Self.sectionLabel(s.g.c.secs[o.zone])
             let sub = (nb ? String(localized: "自己ベスト更新！") + " " : "") + String(localized: "ベスト \(endlessBest) m　/　\(label)で終了")
+            Task { await GameCenter.shared.submit(meters: m); rankingReload += 1 }
             result = RunResult(title: Self.deathText(o.why), big: "\(m) m", sub: sub, win: false, canRevive: false, hasNext: false, endless: true, stage: nil)
         }
         screen = .result

@@ -212,6 +212,7 @@ struct ResultView: View {
                     Text(r.title).font(Theme.font(28)).foregroundStyle(Theme.pencil).padding(.bottom, 8)
                     Text(r.big).font(Theme.font(44)).monospacedDigit().foregroundStyle(Theme.pencil)
                     Text(r.sub).font(Theme.font(14, black: false)).foregroundStyle(Theme.sub).padding(.top, 6)
+                    if r.endless { RankingView(reloadKey: model.rankingReload) }
                     VStack(spacing: 8) {
                         if r.endless {
                             Button("もう一回") { tap(); model.playEndless() }.pencil(.yellow)
@@ -251,6 +252,7 @@ struct EndlessView: View {
                 Text("今日のコース \(day % 10000 / 100)/\(day % 100)（朝5時に変わる）　今日のベスト \(model.dayBest) m　/　歴代 \(model.endlessBest) m")
                     .font(Theme.font(14, black: false)).foregroundStyle(Theme.sub).padding(.top, 6)
                 Button("スタート") { AudioEngine.shared.se(.button, vol: 0.45); model.playEndless() }.pencil(.yellow).padding(.top, 8)
+                RankingView()
             }
             .padding(20)
             .frame(maxWidth: .infinity)

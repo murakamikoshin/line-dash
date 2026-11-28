@@ -18,6 +18,10 @@ targets:
       - path: prototype/audio
         type: folder
         buildPhase: resources
+    entitlements:
+      path: App/LineDash/LineDash.entitlements
+      properties:
+        com.apple.developer.game-center: true
     dependencies:
       - package: LineDashCore
     info:

@@ -21,6 +21,16 @@
         }
       }
     },
+    "%lld. %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld. %@"
+          }
+        }
+      }
+    },
     "%lldm": {
       "localizations": {
         "en": {
@@ -141,6 +151,16 @@
         }
       }
     },
+    "あなたは %lld位 / %lld人": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You: #%lld of %lld"
+          }
+        }
+      }
+    },
     "くろ": {
       "localizations": {
         "en": {
@@ -157,6 +177,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Draw to start. You can lift your finger."
+          }
+        }
+      }
+    },
+    "まだ誰も登録してない": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No scores yet."
           }
         }
       }
@@ -451,12 +481,62 @@
         }
       }
     },
+    "ランキングは Game Center にサインインすると見られる": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in to Game Center to see the ranking."
+          }
+        }
+      }
+    },
+    "ランキングを読み込めなかった": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load the ranking."
+          }
+        }
+      }
+    },
+    "世界ランキング": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "World ranking"
+          }
+        }
+      }
+    },
+    "今日": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today"
+          }
+        }
+      }
+    },
     "今日のコース %lld/%lld（朝5時に変わる）　今日のベスト %lld m　/　歴代 %lld m": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Today's course %2$lld/%1$lld (changes daily at 5:00 JST)  Today's best %3$lld m  /  All-time %4$lld m"
+          }
+        }
+      }
+    },
+    "今日はまだ誰も登録してない": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No scores today yet."
           }
         }
       }
@@ -631,6 +711,16 @@
         }
       }
     },
+    "歴代": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All time"
+          }
+        }
+      }
+    },
     "氷の線": {
       "localizations": {
         "en": {
@@ -707,6 +797,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Settings"
+          }
+        }
+      }
+    },
+    "読み込み中…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading…"
           }
         }
       }

@@ -9,3 +9,4 @@ DerivedData/
 serviceAccount*.json
 GoogleService-Info.plist
 store/hi/
+__pycache__/

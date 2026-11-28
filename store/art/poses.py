@@ -1,4 +1,4 @@
-"""なぞってラン 走り方5種の決めポーズ (1500x1500, 透明背景).
+"""なぞってラン 走り方5種の決めポーズ (1500x1500, 透明背景).  --game を付けるとゲームと同じ色の版。
 Shapes and proportions follow App/LineDash/Game/GameRenderer.swift; colours are limited to the store palette.
 
   python3 store/art/poses.py <outdir>
@@ -7,6 +7,7 @@ import math, os, subprocess, sys
 
 INK = "#24242c"; RED = "#e3342f"; YEL = "#ffd400"; GRN = "#8fd62a"
 S = 1500
+GAME = False     # True: the in-game colours for the parts the 5-colour palette cannot show (grey pogo pole and flashlight, light blue windscreen)
 
 def P(p):
     return " ".join(f"{x:.2f},{y:.2f}" for x, y in p)
@@ -32,7 +33,8 @@ def pogo():
     s.append(f'<g stroke="{INK}" stroke-width="1.1"><path d="M-8,3 q-3.4,-2.6 -2.6,-6.4"/><path d="M8,3 q3.4,-2.6 2.6,-6.4"/></g>')
     s.append(pl([(0, 1), (0, -5)], stroke=INK, stroke_width=4))
     s.append(pl([((5 if i % 2 else -5), -5 + (peg + 5) * i / 8) for i in range(9)], stroke=RED, stroke_width=2.6))
-    s.append(pl([(0, peg + 2), (4, bar)], stroke=INK, stroke_width=3.2)); s.append(pl([(-6, peg), (7, peg)], stroke=INK, stroke_width=3.5))
+    pole = '#7d8494' if GAME else INK
+    s.append(pl([(0, peg + 2), (4, bar)], stroke=pole, stroke_width=4 if GAME else 3.2)); s.append(pl([(-6, peg), (7, peg)], stroke=pole, stroke_width=3.5))
     s.append(f'<g stroke="{INK}" stroke-width="4">' + pl([(1, peg - 1), (9, peg - 11), (-6, peg - 19)]) + pl([(-6, peg - 19), (-2, peg - 38)]) + pl([(-3, peg - 34), (-4, peg - 26), (4, bar)]) + '</g>')
     s.append(f'<circle cx="4" cy="{bar}" r="3" fill="{INK}"/><circle cx="1" cy="{peg - 47}" r="8" fill="#fff" stroke="{INK}" stroke-width="4"/>')
     return "".join(s), dict(k=15.5, rot=11, cx=-1, cy=-36)
@@ -58,7 +60,7 @@ def car():
     s += [f'<circle cx="{x}" cy="{y}" r="{r + .55}" fill="{INK}"/>' for x, y, r in puff] + [f'<circle cx="{x}" cy="{y}" r="{r - .35}" fill="#fff"/>' for x, y, r in puff]
     s.append(f'<g stroke="{INK}" stroke-width="3">')
     s.append(f'<polygon points="{P([(-28, -10), (-28, -24), (-12, -26), (-4, -38), (14, -38), (22, -26), (30, -22), (30, -10)])}" fill="{RED}"/>')
-    s.append(f'<polygon points="{P([(-1, -27), (4, -35), (13, -35), (18, -27)])}" fill="#fff"/>')
+    s.append(f'<polygon points="{P([(-1, -27), (4, -35), (13, -35), (18, -27)])}" fill="{'#cfe6ff' if GAME else '#fff'}"/>')
     s.append('<circle cx="9" cy="-32" r="4" fill="#fff"/></g>')
     s.append(f'<rect x="26.6" y="-20.4" width="3.4" height="4.6" rx="1" fill="{YEL}" stroke="{INK}" stroke-width="1.2"/>')
     for wx in (-17, 18):
@@ -73,8 +75,8 @@ def walk():
     s.append(f'<g stroke="{INK}" stroke-width="4">' + pl([hip, (-5, -10), (-13.5, -1.6)]) + pl([hip, (9, -11), (13.6, 0)])            # a big stride
              + pl([(2, -31.4), (-6, -25), (-9.6, -17)]) + pl([hip, neck]) + pl([(2, -31.4), (8.4, -25.4), (hx, hy)]) + '</g>')
     s.append(f'<circle cx="5" cy="-45" r="8" fill="#fff" stroke="{INK}" stroke-width="4"/>')
-    s.append(f'<rect x="{hx - 3}" y="{hy - 3}" width="11" height="6" rx="2" fill="{INK}" stroke="{INK}" stroke-width="2"/>')
-    s.append(f'<polygon points="{P([(hx + 7, hy - 3), (hx + 12, hy - 6.5), (hx + 12, hy + 6.5), (hx + 7, hy + 3)])}" fill="#fff" stroke="{INK}" stroke-width="2"/>')
+    s.append(f'<rect x="{hx - 3}" y="{hy - 3}" width="11" height="6" rx="2" fill="{'#5b6170' if GAME else INK}" stroke="{INK}" stroke-width="2"/>')
+    s.append(f'<polygon points="{P([(hx + 7, hy - 3), (hx + 12, hy - 6.5), (hx + 12, hy + 6.5), (hx + 7, hy + 3)])}" fill="{'#8a90a0' if GAME else '#fff'}" stroke="{INK}" stroke-width="2"/>')
     s.append(f'<line x1="{hx + 13.5}" y1="{hy - 5.5}" x2="{hx + 13.5}" y2="{hy + 5.5}" stroke="{YEL}" stroke-width="3"/>')
     s.append(f'<rect x="{hx}" y="{hy - 4.6}" width="3" height="1.6" fill="{RED}"/>')
     return "".join(s), dict(k=13.4, rot=0, cx=22, cy=-27)
@@ -91,10 +93,11 @@ def render(body, k, rot, tx, ty, size, dst):
 
 if __name__ == "__main__":
     from PIL import Image
-    out = sys.argv[1]; os.makedirs(out, exist_ok=True)
-    for name in (sys.argv[2:] or POSES):
+    args = [a for a in sys.argv[1:] if a != "--game"]; GAME = "--game" in sys.argv     # --game: in-game colours, files get a _game suffix
+    out = args[0]; os.makedirs(out, exist_ok=True)
+    for name in (args[1:] or POSES):
         body, o = POSES[name]()
-        dst = os.path.join(out, f"pose_{name}.png")
+        dst = os.path.join(out, f"pose_{name}{'_game' if GAME else ''}.png")
         # first pass on a big canvas to measure, second pass scaled and centred to fill the square
         render(body, 10, o["rot"], 2000, 2000, 4000, dst)
         x0, y0, x1, y1 = Image.open(dst).getbbox()

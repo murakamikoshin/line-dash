@@ -97,7 +97,20 @@ def v_red():
             + f'<path d="M670,{yon(a, b, 670):.0f} L1090,705" stroke="{YEL}" stroke-width="70" stroke-linecap="round"/>'
             + runner((650, yon(a, b, 650) - 35), 12.5, 10, 4.6, dashes=True, scarf=True).replace(f'stroke="{RED}"', f'stroke="{YEL}"'))
 
-VARIANTS = dict(yellow=v_yellow, dark=v_dark, burst=v_burst, face=v_face, face_yellow=v_face_yellow, pencil=v_pencil, green=v_green, star=v_star, red=v_red)
+def v_ink():
+    """黄緑ベタ。yellow と同じ構図で、色だけゲームのインクの色に"""
+    a, b = (-60, 935), (1090, 705)
+    return (bg(GRN) + grid("#fff", 128, 7, .4) + road(a, b, 70)
+            + runner((650, yon(a, b, 650) - 35), 12.5, 10, 4.6, dashes=True))
+
+def v_ink_paper():
+    """方眼のまま、描きたての線の黄緑を太い蛍光ペンの帯にして主役に"""
+    a, b = (-60, 935), (1090, 705)
+    band = f'<path d="M-80,{yon(a, b, -80):.0f} L1100,{yon(a, b, 1100):.0f}" stroke="{GRN}" stroke-width="300" stroke-opacity=".85"/>'
+    return (bg("#fff") + grid() + band + road(a, b, 70)
+            + runner((650, yon(a, b, 650) - 35), 12.5, 10, 4.6, dashes=True))
+
+VARIANTS = dict(yellow=v_yellow, dark=v_dark, burst=v_burst, face=v_face, face_yellow=v_face_yellow, pencil=v_pencil, green=v_green, star=v_star, red=v_red, ink=v_ink, ink_paper=v_ink_paper)
 
 if __name__ == "__main__":
     out = sys.argv[1]; os.makedirs(out, exist_ok=True)

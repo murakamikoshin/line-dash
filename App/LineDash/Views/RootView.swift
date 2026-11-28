@@ -45,6 +45,9 @@ struct RootView: View {
             default: model.session.pauseForBackground()   // notification / control centre: wait for the next touch
             }
         }
+        .sheet(isPresented: Binding(get: { model.replayURL != nil }, set: { if !$0 { model.replayURL = nil } })) {
+            if let u = model.replayURL { ShareSheet(items: [u]) }
+        }
         .defersSystemGestures(on: model.screen == .playing ? .all : [])
         .statusBarHidden(model.screen == .playing)
         .persistentSystemOverlays(.hidden)

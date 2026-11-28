@@ -43,6 +43,7 @@ targets:
         GADApplicationIdentifier: ca-app-pub-3863314847163872~4845079557
         ADMOB_REWARDED_UNIT_ID: $(ADMOB_REWARDED_UNIT_ID)
         ADMOB_INTERSTITIAL_UNIT_ID: $(ADMOB_INTERSTITIAL_UNIT_ID)
+        NSPhotoLibraryAddUsageDescription: リプレイの動画を写真に保存します。
         NSUserTrackingUsageDescription: 許可すると、あなたに合った広告が表示されやすくなります。許可しなくても、すべての機能で遊べます。
         SKAdNetworkItems:
           - SKAdNetworkIdentifier: cstr6suwn9.skadnetwork

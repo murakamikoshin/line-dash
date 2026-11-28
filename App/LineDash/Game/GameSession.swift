@@ -66,6 +66,15 @@ final class GameSession {
     private(set) var touchLocked = false          // countdown / waiting to respawn
     var onMultiplayerEnd: ((Bool) -> Void)?       // true = reached the goal
     var onFrame: ((Game) -> Void)?                // after every display frame of a play
+    /// replay export: no sound / vibration, and the pen comes from a recording instead of the finger
+    var silent = false
+    private var audio: AudioEngine? { silent ? nil : AudioEngine.shared }
+    private var replayPens: [Pt?]? = nil
+    private var replayIndex = 0
+    /// the finger of the current stage run, one entry per engine step (world coordinates, nil = lifted)
+    private(set) var recording: [Pt?] = []
+    /// the run can be replayed exactly: a stage, no revive, no multiplayer
+    var replayable: Bool { if case .course = mode { return !revived && !multiplayer && g.over?.win == true }; return false }
     var calm: Bool { UIAccessibility.isReduceMotionEnabled }
     var skinHex: UInt32? = nil
 
@@ -111,19 +120,20 @@ final class GameSession {
     func start(_ m: Mode) {
         mode = m
         g2 = nil; bot2 = nil; rivalAcc = 0; revived = false
+        recording = []; recording.reserveCapacity(60 * 120)
         switch m {
         case .course(let n):
             g = Game(.stage(n))
             if !multiplayer, let rv = g.c.secs[0].rival { g2 = Game(.stage(n)); bot2 = Bot(rival: rv) }
-            AudioEngine.shared.bgm(n >= Stages.normalCount ? .ex : n >= 30 ? .stage2 : .stage1)
+            audio?.bgm(n >= Stages.normalCount ? .ex : n >= 30 ? .stage2 : .stage1)
         case .endless(let seed):
             if endlessCourse?.seed != seed { endlessCourse = (seed, Builder.buildCourse(.endless(seed: Double(seed)))) }
             var cfg = GameConfig.endless(seed: Double(seed))
             cfg.course = endlessCourse!.course
             g = Game(cfg)
-            AudioEngine.shared.bgm(.endless)
+            audio?.bgm(.endless)
         }
-        AudioEngine.shared.duck(false)
+        audio?.duck(false)
         phase = .ready
         evIdx = 0; pops = []; shake = 0; particles = []; runnerHidden = false; pen = nil; penTouch = nil; showHint = true
         darkA = g.c.secs[g.zone].dark != 0 ? 1 : 0
@@ -138,7 +148,7 @@ final class GameSession {
         runnerHidden = false
         g.respawn()
         pen = nil; phase = .ready; showHint = true
-        AudioEngine.shared.duck(false)
+        audio?.duck(false)
     }
 
     /// multiplayer: hold the start until the countdown ends, then everyone runs at once
@@ -152,8 +162,18 @@ final class GameSession {
         phase = .ready; showHint = true
     }
 
+    /// Replay export: play `pens` from the start of stage `n` with no sound; drive it with tick(t0 + k / fps).
+    func startReplay(stage n: Int, pens: [Pt?]) {
+        silent = true
+        start(.course(n))
+        replayPens = pens
+        replayIndex = 0
+        showHint = false
+        phase = .run
+    }
+
     func quitRun() {
-        AudioEngine.shared.draw(false)
+        audio?.draw(false)
         pen = nil; penTouch = nil
         phase = .over
     }
@@ -163,7 +183,7 @@ final class GameSession {
     func touchBegan(_ id: ObjectIdentifier, _ p: CGPoint) {
         guard phase == .ready || phase == .run, penTouch == nil, !touchLocked else { return }
         penTouch = id; pen = p; penOk = true
-        if phase == .ready { phase = .run; showHint = false; AudioEngine.shared.se(.start, vol: 0.45) }
+        if phase == .ready { phase = .run; showHint = false; audio?.se(.start, vol: 0.45) }
     }
     func touchMoved(_ id: ObjectIdentifier, _ p: CGPoint) { if id == penTouch { pen = p } }
     func touchEnded(_ id: ObjectIdentifier) { if id == penTouch { penTouch = nil; pen = nil } }
@@ -172,7 +192,7 @@ final class GameSession {
 
     /// App went to the background: a running play waits for the next touch.
     func pauseForBackground() {
-        if phase == .run { phase = .ready; pen = nil; penTouch = nil; showHint = true; AudioEngine.shared.draw(false) }
+        if phase == .run { phase = .ready; pen = nil; penTouch = nil; showHint = true; audio?.draw(false) }
     }
 
     // MARK: - frame
@@ -181,7 +201,7 @@ final class GameSession {
         W = max(1, Double(size.width)); H = max(1, Double(size.height))
         let o = W > H
         if let old = orientationLandscape, old != o, phase == .run {   // turning the phone mid-run pauses until the next touch
-            phase = .ready; pen = nil; penTouch = nil; showHint = true; AudioEngine.shared.draw(false)
+            phase = .ready; pen = nil; penTouch = nil; showHint = true; audio?.draw(false)
         }
         orientationLandscape = o
         zoomBase = max(0.5, min(1.1, min(W / 640, H / 640)))
@@ -197,15 +217,17 @@ final class GameSession {
             acc += dt
             while acc >= 1.0 / 60 - 0.001 && phase == .run {   // 1 ms slack: frame times jitter around 1/60
                 acc -= 1.0 / 60
-                let p = pen.map(toWorld)
+                let p: Pt?
+                if let rp = replayPens { p = replayIndex < rp.count ? rp[replayIndex] : nil; replayIndex += 1 } else { p = pen.map(toWorld) }
+                recording.append(p)
                 let hadSeg = g.R.seg != nil
                 let ok = g.step(p)
                 if p != nil { penOk = ok }
                 handleEvents()
                 if g.over == nil, g.section.hop != nil, hadSeg, g.R.seg == nil {
-                    AudioEngine.shared.se(.hopping, vol: 0.35, rate: 0.94 + Double.random(in: 0..<0.12), gap: 0.08)
+                    audio?.se(.hopping, vol: 0.35, rate: 0.94 + Double.random(in: 0..<0.12), gap: 0.08)
                 }
-                AudioEngine.shared.draw(p != nil && ok && g.over == nil)
+                audio?.draw(p != nil && ok && g.over == nil)
                 if let g2 = g2, let bot2 = bot2, g2.over == nil {
                     rivalAcc += 1 / (g.c.secs[0].rival?.slow ?? 1.05)
                     if rivalAcc >= 1 {
@@ -217,8 +239,8 @@ final class GameSession {
                 if g.over != nil {
                     if g.over?.why == .wall {   // show the crash first, then the result
                         phase = .dying; phaseT0 = t
-                        AudioEngine.shared.draw(false)
-                        AudioEngine.shared.se(.gameover, vol: 0.4)
+                        audio?.draw(false)
+                        audio?.se(.gameover, vol: 0.4)
                         pen = nil; penTouch = nil; shake = 14
                         pops.append(Pop(x: g.R.x + 10, y: g.R.y - 64, t: 0, text: String(localized: "ゴンッ!"), big: true))
                     } else { finish() }
@@ -259,9 +281,9 @@ final class GameSession {
         while evIdx < g.events.count {
             let ev = g.events[evIdx]; evIdx += 1
             switch ev {
-            case .form: AudioEngine.shared.se(.transform, vol: 0.45)
+            case .form: audio?.se(.transform, vol: 0.45)
             case .coin:
-                AudioEngine.shared.se(.inkGet, vol: 0.35)
+                audio?.se(.inkGet, vol: 0.35)
                 pops.append(Pop(x: g.R.x, y: g.R.y - 60, t: 0, text: String(localized: "+インク"), big: false))
                 fxBottle()
             case .inkout: break
@@ -274,27 +296,27 @@ final class GameSession {
     /// A clear or a death: effects first (pieces / confetti, with their sound), then the result card.
     private func finish() {
         guard let o = g.over else { return }
-        AudioEngine.shared.draw(false)
+        audio?.draw(false)
         pen = nil; penTouch = nil
         if o.why == .rival || calm {
-            if o.win { AudioEngine.shared.se(.goal, vol: 0.55) } else { AudioEngine.shared.se(.gameover, vol: 0.4) }
+            if o.win { audio?.se(.goal, vol: 0.55) } else { audio?.se(.gameover, vol: 0.4) }
             showResult(); return
         }
-        if o.win { fxGoal(); AudioEngine.shared.se(.goal, vol: 0.55) } else { fxDeath(); AudioEngine.shared.se(.gameover, vol: 0.4) }
+        if o.win { fxGoal(); audio?.se(.goal, vol: 0.55) } else { fxDeath(); audio?.se(.gameover, vol: 0.4) }
         phase = .fx; phaseT0 = now
     }
 
     private func showResult() {
         guard phase != .over else { return }
         phase = .over
-        AudioEngine.shared.draw(false)
+        audio?.draw(false)
         if multiplayer {
             let win = g.over?.win == true
             if !win { touchLocked = true }
             DispatchQueue.main.async { [weak self] in self?.onMultiplayerEnd?(win) }
             return
         }
-        AudioEngine.shared.duck(true)
+        audio?.duck(true)
         // called from inside the frame's drawing: hand the result to the UI on the next run loop turn
         DispatchQueue.main.async { [weak self] in if let self { self.onFinish?(self) } }
     }
@@ -302,7 +324,7 @@ final class GameSession {
     // MARK: - effects (add.js FX)
 
     private func fxDeath() {
-        Haptics.play(.death)
+        if !silent { Haptics.play(.death) }
         let R = g.R, col = skinHex ?? 0x24242c
         runnerHidden = true
         for _ in 0..<16 {
@@ -314,7 +336,7 @@ final class GameSession {
         particles.append(Particle(screen: false, x: R.x, y: R.y - 28, vx: 0, vy: 0, g: 0, life: 14, t: 0, col: 0xe3342f, kind: .ring, len: 0, rot: 0, vr: 0))
     }
     private func fxGoal() {
-        Haptics.play(.goal)
+        if !silent { Haptics.play(.goal) }
         let cols: [UInt32] = [0xffd400, 0xe3342f, 0x8fd62a, 0x2563eb, 0xdb2777]
         for i in 0..<80 {
             particles.append(Particle(screen: true, x: Double.random(in: 0..<W), y: -20 - Double.random(in: 0..<160),
@@ -324,7 +346,7 @@ final class GameSession {
         }
     }
     private func fxBottle() {
-        Haptics.play(.bottle)
+        if !silent { Haptics.play(.bottle) }
         if calm { return }
         barPop = Date()
         let R = g.R

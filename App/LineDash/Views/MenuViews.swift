@@ -236,6 +236,14 @@ struct ResultView: View {
                             if r.win {
                                 if r.hasNext { Button("次のステージへ") { tap(); model.leaveResult { model.play(stage: st + 1) } }.pencil(.yellow) }
                                 Button("もう一回") { tap(); model.leaveResult { model.play(stage: st) } }.pencil(.plain)
+                                if r.replay != nil {
+                                    Button {
+                                        tap(); model.exportReplay()
+                                    } label: {
+                                        if let p = model.replayProgress { Text("動画を作成中… \(Int(p * 100))%") } else { Text("リプレイを動画で共有") }
+                                    }
+                                    .pencil(.plain).disabled(model.replayProgress != nil)
+                                }
                             } else {
                                 Button("もう一回") { tap(); model.leaveResult { model.play(stage: st) } }.pencil(.yellow)
                                 if r.canRevive { Button(Purchases.shared.removeAds ? "復活する（1回だけ）" : "広告を見て復活（1回だけ）") { tap(); model.revive() }.pencil(.plain) }

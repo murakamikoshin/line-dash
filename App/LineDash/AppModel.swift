@@ -19,6 +19,18 @@ final class AppModel {
     var result: RunResult? = nil
     /// big text over the game in multiplayer: the countdown, or 復活まで n
     var mpBanner: String? = nil
+    /// replay video export: progress 0...1 while making it, then the file to share
+    var replayProgress: Double? = nil
+    var replayURL: URL? = nil
+    func exportReplay() {
+        guard let r = result, let st = r.stage, let pens = r.replay, replayProgress == nil else { return }
+        replayProgress = 0
+        Task { @MainActor in
+            let url = try? await ReplayExporter.export(stage: st, pens: pens, skinHex: Skins.all[skin].hex) { [weak self] p in self?.replayProgress = p }
+            replayProgress = nil
+            replayURL = url
+        }
+    }
     private var mpT0 = Date()
     var skin = Store.shared.skin { didSet { Store.shared.skin = skin; session.skinHex = Skins.all[skin].hex } }
     var vibration = Store.shared.vibration { didSet { Store.shared.vibration = vibration } }
@@ -36,6 +48,7 @@ final class AppModel {
         var hasNext: Bool
         var endless: Bool
         var stage: Int?
+        var replay: [Pt?]? = nil   // the finger of a clean clear, for the replay video
     }
 
     init() {
@@ -196,7 +209,8 @@ final class AppModel {
                 big = String(localized: "あと \(s.metersLeft) m")
             }
             let canRevive = !o.win && !s.revived && o.why != .rival
-            result = RunResult(title: title, big: big, sub: sub, win: o.win, canRevive: canRevive, hasNext: hasNext, endless: false, stage: st)
+            result = RunResult(title: title, big: big, sub: sub, win: o.win, canRevive: canRevive, hasNext: hasNext, endless: false, stage: st,
+                               replay: s.replayable ? s.recording : nil)
         } else {
             let m = s.meters
             let nb = m > endlessBest

@@ -18,7 +18,7 @@ for(const s of shots){
  else await pg.evaluate(n=>{document.getElementById(n>=60?'goEx':'goSolo').click();const bs=[...document.querySelectorAll('.grid button')];bs[n>=60?n-60:n%30<n?n:n].click();},s.stage);
  await pg.waitForTimeout(300);await pg.mouse.move(W/2,H/2);await pg.mouse.down();await pg.mouse.up();
  let t=0;for(const sec of s.secs){await pg.waitForTimeout(sec*1000-t);t=sec*1000;const st=await pg.evaluate(()=>window.__LD_TEST.api.state);
-  const meta=await pg.evaluate(()=>{const A=window.__LD_TEST.api,g=A.g,c=A.cam,z=A.zoom();return {x:(g.R.x-c.x)*z,y:(g.R.y-c.y)*z,zoom:z};});
+  const meta=await pg.evaluate(()=>{const A=window.__LD_TEST.api,g=A.g,c=A.cam,z=A.zoom();const L=g.last;return {x:(g.R.x-c.x)*z,y:(g.R.y-c.y)*z,zoom:z,lx:L?(L.x-c.x)*z:null,ly:L?(L.y-c.y)*z:null};});
   await pg.screenshot({path:path.join(OUT,`${s.name}_${sec}.png`)});console.log(JSON.stringify({file:`${s.name}_${sec}.png`,st,...meta}));}
  await pg.evaluate(()=>{const q=document.getElementById('quit');if(q)q.click();});await pg.waitForTimeout(300);
  await pg.evaluate(()=>{for(const id of['title','select','result','endl'])document.getElementById(id).hidden=true;});

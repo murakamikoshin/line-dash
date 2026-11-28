@@ -3,17 +3,20 @@
  "slides": [
   {
    "h1": "Draw the <em>road</em>!",
-   "h2": "Guide a non-stop stick figure to the goal",
-   "tag1": "Draw as you run!",
-   "tag2": "Ink refilled!"
+   "h2": "Guide a non-stop stick figure to the goal"
   },
   {
-   "h1": "Draw and run <em>at once</em>!",
-   "h2": "Thread the road through the spikes",
+   "h1": "Your line becomes <em>the road</em>!",
+   "h2": "Thread it through the spikes",
    "tag1": "Close one!"
   },
   {
-   "h1": "<em>5</em> ways to run",
+   "h1": "<em>Overtake</em> your rival!",
+   "h2": "EX stages are races against the red runner",
+   "tag1": "Pass it!"
+  },
+  {
+   "h1": "Walk, hop, bike, drive: <em>5 rides</em>",
    "h2": "Each stage changes your ride",
    "f": [
     "Walk",
@@ -24,14 +27,18 @@
    ]
   },
   {
-   "h1": "<em>Race</em> the red runner!",
-   "h2": "Overtake your rival in EX stages",
-   "badge": "20<br>EX stages",
-   "tag1": "Pass it!"
+   "h1": "<em>80</em> stages, 10 wild gimmicks",
+   "h2": "Darkness, ice, fading lines, low gravity…",
+   "g": [
+    "Darkness",
+    "Ice lines",
+    "Heavy gravity",
+    "Low gravity"
+   ]
   },
   {
-   "h1": "A new <em>course</em> daily",
-   "h2": "Climb the world ranking in Endless",
+   "h1": "New course daily: <em>top the world!</em>",
+   "h2": "Everyone gets the same course each day",
    "rank": "World ranking",
    "tabs": [
     "Today",
@@ -39,11 +46,11 @@
    ],
    "rows": [
     [
-     "Player A",
+     "Milo",
      2840
     ],
     [
-     "Player B",
+     "Sora",
      2512
     ],
     [
@@ -51,22 +58,10 @@
      2290
     ],
     [
-     "Player C",
+     "Juno",
      1975
     ]
    ]
-  },
-  {
-   "h1": "<em>10</em> gimmicks",
-   "h2": "Darkness, ice, fading lines, low gravity…",
-   "badge": "+ daily<br>Endless",
-   "g": [
-    "Darkness",
-    "Ice lines",
-    "Heavy gravity",
-    "Low gravity"
-   ],
-   "unit": "stages"
   }
  ],
  "meta": {

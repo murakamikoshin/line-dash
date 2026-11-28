@@ -40,15 +40,9 @@ ja["meta"] = {
 }
 json.dump(ja, open(os.path.join(here, "ja.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
-en = {"title": "Nazotte Run", "slides": [
-    {"h1": "Draw the <em>road</em>!", "h2": "Guide a non-stop stick figure to the goal", "tag1": "Draw as you run!", "tag2": "Ink refilled!"},
-    {"h1": "Draw and run <em>at once</em>!", "h2": "Darkness, ice, fading lines…", "c1": "Darkness", "c2": "Ice lines"},
-    {"h1": "<em>5</em> ways to run", "h2": "Each stage changes your ride", "f": ["Walk", "Run", "Pogo", "Bike", "Car"]},
-    {"h1": "<em>Race</em> the red runner!", "h2": "Overtake your rival in EX stages", "badge": "20<br>EX stages", "tag1": "Pass it!"},
-    {"h1": "A new <em>course</em> daily", "h2": "Climb the world ranking in Endless", "rank": "World ranking",
-     "tabs": ["Today", "All time"], "rows": [["Player A", 2840], ["Player B", 2512], ["You", 2290], ["Player C", 1975]]},
-    {"h1": "<em>80</em> stages", "h2": "10 gimmicks keep every run fresh", "badge": "+ daily<br>Endless", "g": ["Darkness", "Ice lines", "Heavy gravity", "Low gravity"]}],
-    "meta": {
+en = json.load(open(os.path.join(here, "en.json"), encoding="utf-8"))
+en["title"] = "Nazotte Run"
+en["meta"] = {
     "name": "Nazotte Run",
     "subtitle": "Draw the road. Never stop.",
     "promo": "The stick figure never stops: the line you draw is its road. Darkness, ice, fading lines… beat 80 stages and climb the world ranking with a new Endless course daily.",
@@ -79,7 +73,7 @@ en = {"title": "Nazotte Run", "slides": [
         "• No sign-up needed",
     ]),
     "keywords": "draw,line,stick figure,runner,doodle,pencil,finger,endless,casual,arcade,puzzle,path,ink,dash",
-}}
+}
 json.dump(en, open(os.path.join(here, "en.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 for k in ("subtitle", "keywords", "promo"):
     print(k, len(ja["meta"][k]), len(en["meta"][k]))

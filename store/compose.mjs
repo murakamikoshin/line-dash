@@ -1,5 +1,5 @@
 // node store/compose.mjs <lang> [iphone|ipad]  -> store/out/<device>/<lang>/<n>.png  (1290x2796 or 2048x2732)
-import {createRequire} from 'module';const require=createRequire(process.env.HOME+'/.local/playwright/');
+import {createRequire} from 'module';const require=createRequire((process.env.PW_DIR||process.env.HOME+'/.local/playwright')+'/');
 const {chromium}=require('playwright');import path from 'path';import fs from 'fs';import {fileURLToPath} from 'url';
 const here=path.dirname(fileURLToPath(import.meta.url));const lang=process.argv[2]||'ja',dev=process.argv[3]||'iphone';
 const vp=dev==='ipad'?{width:683,height:911}:{width:430,height:932};

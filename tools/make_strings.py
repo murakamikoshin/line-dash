@@ -35,6 +35,43 @@ T = {
     "まだ誰も登録してない": "No scores yet.", "あなたは %lld位 / %lld人": "You: #%lld of %lld", "%lld. %@": "%lld. %@",
     "今日のコース": "Today's course", "エンドレスのコースが新しくなった。今日の1位をねらおう": "A new endless course is out. Go for today's #1!",
     "フォント：Zen Maru Gothic（SIL Open Font License 1.1）": "Font: Zen Maru Gothic (SIL Open Font License 1.1)",
+    "%@　ホストのスタートを待ってる": "%@  Waiting for the host to start",
+    "%@（自分）": "%@ (you)",
+    "4けたのコードで、最大4人で同じステージを走れます。": "Share a 4-digit code and race the same stage with up to 4 players.",
+    "EXパックを買う": "Buy EX Pack",
+    "いる人（%lld人まで）": "Players (up to %lld)",
+    "つながらなかった。もう一度ためしてください": "Couldn't connect. Please try again.",
+    "なぞってランは、広告で無料で遊べるようにしています。次の画面で許可すると、あなたに合った広告が表示されやすくなります。許可しなくても、すべての機能で遊べます。": "Nazotte Run is free thanks to ads. If you allow it on the next screen, ads are more likely to match your interests. You can play everything either way.",
+    "または": "or",
+    "みんなで遊ぶ": "Play Together",
+    "みんなで遊ぶには Game Center にサインインしてください": "Sign in to Game Center to play together.",
+    "ステージ": "Stage",
+    "ステージを変える": "Change stage",
+    "ストアにつながらなかった": "Couldn't reach the App Store.",
+    "ホスト": "Host",
+    "ホストがいない": "No host in this room",
+    "ホストの操作を待ってる": "Waiting for the host…",
+    "リプレイを動画で共有": "Share replay video",
+    "動画を作成中… %lld%%": "Making video… %lld%%",
+    "参加する": "Join",
+    "同じコードの人を待っています…": "Waiting for players with the same code…",
+    "広告についてのお願い": "About ads",
+    "広告の同意の設定": "Ad consent settings",
+    "復活まで %lld": "Back in %lld",
+    "結果": "Results",
+    "続ける": "Continue",
+    "購入できなかった": "Purchase failed.",
+    "購入を復元": "Restore Purchases",
+    "購入を確認できなかった": "Couldn't verify the purchase.",
+    "購入済み": "Purchased",
+    "赤い棒人間とのレースを含む、20のEXステージ。本編をクリアしていなくても遊べます。": "20 EX stages, including races against the red runner. Playable without clearing the main stages.",
+    "走行中 %lld m": "Running %lld m",
+    "部屋": "Room",
+    "部屋を作る": "Create a room",
+    "部屋コード": "Room code",
+    "広告を見て復活（1回だけ）": "Watch an ad to revive (once)",
+    "許可すると、あなたに合った広告が表示されやすくなります。許可しなくても、すべての機能で遊べます。": "If you allow this, ads are more likely to match your interests. You can play everything either way.",
+    "リプレイの動画を写真に保存します。": "Saves your replay videos to Photos.",
     "くろ": "Black", "あお": "Blue", "みどり": "Green", "むらさき": "Purple", "オレンジ": "Orange", "ピンク": "Pink",
 }
 
@@ -59,6 +96,12 @@ names = {"ja": "なぞってラン"}
 for lang, tr in langs.items():
     names[lang] = tr.get("なぞってラン", "Nazotte Run")
 info = {"CFBundleDisplayName": {"localizations": {l: {"stringUnit": {"state": "translated", "value": v}} for l, v in sorted(names.items())}}}
+for plist_key, ja in (("NSUserTrackingUsageDescription", "許可すると、あなたに合った広告が表示されやすくなります。許可しなくても、すべての機能で遊べます。"), ("NSPhotoLibraryAddUsageDescription", "リプレイの動画を写真に保存します。")):
+    loc = {"ja": {"stringUnit": {"state": "translated", "value": ja}}}
+    for lang, tr in langs.items():
+        if ja in tr:
+            loc[lang] = {"stringUnit": {"state": "translated", "value": tr[ja]}}
+    info[plist_key] = {"localizations": loc}
 with open(os.path.join(app, "InfoPlist.xcstrings"), "w", encoding="utf-8") as f:
     json.dump({"sourceLanguage": "ja", "strings": info, "version": "1.0"}, f, ensure_ascii=False, indent=2)
 with open(os.path.join(here, "i18n", "languages.txt"), "w") as f:

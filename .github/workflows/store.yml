@@ -1,0 +1,48 @@
+# App Store Connect の登録(説明文・キーワード・スクショ・課金アイテム・審査の連絡先)を API で行う。
+# 手動実行(Actions タブ → Store → Run workflow)。only に「text,shots」のように入れると、その段だけ動かす。
+# スクショは store/hi の撮影済みのプレイ画面から、ここで全言語分を書き出してから送る。
+# 必要な Secrets: ASC_KEY_ID / ASC_ISSUER_ID / ASC_KEY_P8_BASE64
+name: Store
+# main に入る前でも動かせるように、store-sync ブランチへ push したときも全部の段を動かす
+on:
+  push:
+    branches: [store-sync]
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "version,info,text,shots,iap,review のうち動かすもの(空なら全部)"
+        required: false
+        default: ""
+      locales:
+        description: "言語を絞る(例: ja,en)。空なら全部"
+        required: false
+        default: ""
+jobs:
+  store:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Playwright (uses the installed Google Chrome)
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i playwright@1 >/dev/null
+      - name: Render screenshots
+        if: ${{ inputs.only == '' || contains(inputs.only, 'shots') }}
+        env:
+          PW_DIR: ${{ runner.temp }}/pw
+        run: |
+          cd store
+          ls copy/*.json | sed 's#copy/##; s#\.json##' | xargs -P 3 -I{} sh -c 'node compose.mjs {} iphone >/dev/null && node compose.mjs {} ipad >/dev/null && echo done {}'
+          ls out/iphone/*/*.png | wc -l
+      - name: App Store Connect
+        env:
+          KEY: ${{ secrets.ASC_KEY_P8_BASE64 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          mkdir -p ~/private_keys
+          echo "$KEY" | base64 --decode > ~/private_keys/AuthKey_${ASC_KEY_ID}.p8
+          ASC_KEY_PATH=~/private_keys/AuthKey_${ASC_KEY_ID}.p8 node tools/asc/setup.mjs --only=${{ inputs.only }} --locales=${{ inputs.locales }}

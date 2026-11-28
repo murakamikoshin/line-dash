@@ -1,5 +1,5 @@
 // node store/sheet.mjs <dir> <out.png>: the six images side by side, as they scroll in the App Store
-import {createRequire} from 'module';const require=createRequire(process.env.HOME+'/.local/playwright/');
+import {createRequire} from 'module';const require=createRequire((process.env.PW_DIR||process.env.HOME+'/.local/playwright')+'/');
 const {chromium}=require('playwright');import path from 'path';
 const dir=path.resolve(process.argv[2]),out=process.argv[3];
 const b=await chromium.launch({channel:'chrome',headless:true,args:['--allow-file-access-from-files']});

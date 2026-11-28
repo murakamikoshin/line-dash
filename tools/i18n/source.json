@@ -5,6 +5,16 @@
   "note": "clear time; %@ is like 12.3; seconds unit"
  },
  {
+  "key": "%@　ホストのスタートを待ってる",
+  "en": "%@  Waiting for the host to start",
+  "note": "multiplayer lobby, guest: %@ is the chosen stage name"
+ },
+ {
+  "key": "%@（自分）",
+  "en": "%@ (you)",
+  "note": "multiplayer player list: marks your own name"
+ },
+ {
   "key": "%lld m",
   "en": "%lld m",
   "note": "distance in metres"
@@ -35,6 +45,11 @@
   "note": "page label: stages 31 to 60"
  },
  {
+  "key": "4けたのコードで、最大4人で同じステージを走れます。",
+  "en": "Share a 4-digit code and race the same stage with up to 4 players.",
+  "note": "multiplayer home, explanation"
+ },
+ {
   "key": "50kg",
   "en": "50kg",
   "note": "label painted on a weight on the runner's head (keep as is)"
@@ -53,6 +68,11 @@
   "key": "EXパック",
   "en": "EX Pack",
   "note": "shop button: buy the EX stage pack"
+ },
+ {
+  "key": "EXパックを買う",
+  "en": "Buy EX Pack",
+  "note": "button on the EX shop card; the price is appended after it"
  },
  {
   "key": "EX全部クリア！",
@@ -80,9 +100,19 @@
   "note": "your rank: #%lld out of %lld players (use %1$lld / %2$lld if you reorder)"
  },
  {
+  "key": "いる人（%lld人まで）",
+  "en": "Players (up to %lld)",
+  "note": "multiplayer lobby: header of the player list"
+ },
+ {
   "key": "くろ",
   "en": "Black",
   "note": "colour name: black"
+ },
+ {
+  "key": "つながらなかった。もう一度ためしてください",
+  "en": "Couldn't connect. Please try again.",
+  "note": "multiplayer error"
  },
  {
   "key": "なぞってラン",
@@ -90,9 +120,19 @@
   "note": "game title (brand). Use 'Nazotte Run' (do not translate) unless the script is non-Latin and a short transliteration reads better"
  },
  {
+  "key": "なぞってランは、広告で無料で遊べるようにしています。次の画面で許可すると、あなたに合った広告が表示されやすくなります。許可しなくても、すべての機能で遊べます。",
+  "en": "Nazotte Run is free thanks to ads. If you allow it on the next screen, ads are more likely to match your interests. You can play everything either way.",
+  "note": "explanation shown right before the iOS tracking permission dialog. Must not pressure the user; keep the meaning exactly"
+ },
+ {
   "key": "なぞるとスタート。指は離してもOK",
   "en": "Draw to start. You can lift your finger.",
   "note": "hint before a run: draw (trace) to start; you may lift your finger"
+ },
+ {
+  "key": "または",
+  "en": "or",
+  "note": "between 'make a room' and 'join with a code'"
  },
  {
   "key": "まだ誰も登録してない",
@@ -108,6 +148,16 @@
   "key": "みんなで",
   "en": "Together",
   "note": "title button: play together with friends (multiplayer)"
+ },
+ {
+  "key": "みんなで遊ぶ",
+  "en": "Play Together",
+  "note": "multiplayer screen title"
+ },
+ {
+  "key": "みんなで遊ぶには Game Center にサインインしてください",
+  "en": "Sign in to Game Center to play together.",
+  "note": "multiplayer message; keep 'Game Center'"
  },
  {
   "key": "むらさき",
@@ -200,9 +250,19 @@
   "note": "button: start"
  },
  {
+  "key": "ステージ",
+  "en": "Stage",
+  "note": "label of the stage picker in the multiplayer lobby"
+ },
+ {
   "key": "ステージ%lld",
   "en": "Stage %lld",
   "note": "stage name, e.g. Stage 13"
+ },
+ {
+  "key": "ステージを変える",
+  "en": "Change stage",
+  "note": "multiplayer results, host button"
  },
  {
   "key": "ステージ選択",
@@ -213,6 +273,11 @@
   "key": "ステージ選択へ",
   "en": "Play stages",
   "note": "big title button: go to stage select / play"
+ },
+ {
+  "key": "ストアにつながらなかった",
+  "en": "Couldn't reach the App Store.",
+  "note": "purchase error"
  },
  {
   "key": "タイトルへ",
@@ -245,6 +310,21 @@
   "note": "endless result: best distance, and the stage type (%@) where the run ended"
  },
  {
+  "key": "ホスト",
+  "en": "Host",
+  "note": "multiplayer: the room host"
+ },
+ {
+  "key": "ホストがいない",
+  "en": "No host in this room",
+  "note": "multiplayer lobby message"
+ },
+ {
+  "key": "ホストの操作を待ってる",
+  "en": "Waiting for the host…",
+  "note": "multiplayer results, guest"
+ },
+ {
   "key": "ホッピング",
   "en": "Pogo",
   "note": "runner type: pogo stick"
@@ -258,6 +338,16 @@
   "key": "ランキングを読み込めなかった",
   "en": "Couldn't load the ranking.",
   "note": "error: could not load the ranking"
+ },
+ {
+  "key": "リプレイの動画を写真に保存します。",
+  "en": "Saves your replay videos to Photos.",
+  "note": "iOS permission text for saving replay videos to the photo library"
+ },
+ {
+  "key": "リプレイを動画で共有",
+  "en": "Share replay video",
+  "note": "button after a clear: makes a video of the run and opens the share sheet"
  },
  {
   "key": "世界ランキング",
@@ -305,6 +395,21 @@
   "note": "stage gimmick: moving spikes"
  },
  {
+  "key": "動画を作成中… %lld%%",
+  "en": "Making video… %lld%%",
+  "note": "progress while making the replay video; %lld%% is a percentage (keep %% exactly)"
+ },
+ {
+  "key": "参加する",
+  "en": "Join",
+  "note": "multiplayer: join a room with the code"
+ },
+ {
+  "key": "同じコードの人を待っています…",
+  "en": "Waiting for players with the same code…",
+  "note": "multiplayer lobby while matching"
+ },
+ {
   "key": "壁に激突…",
   "en": "Hit a wall…",
   "note": "death: crashed into a wall"
@@ -325,14 +430,34 @@
   "note": "death: fell into the abyss"
  },
  {
+  "key": "広告についてのお願い",
+  "en": "About ads",
+  "note": "title of the screen shown before the iOS tracking dialog"
+ },
+ {
+  "key": "広告の同意の設定",
+  "en": "Ad consent settings",
+  "note": "settings button (shown in Europe etc.) that reopens Google's consent form"
+ },
+ {
   "key": "広告を消す",
   "en": "Remove ads",
   "note": "shop button: remove ads"
  },
  {
+  "key": "広告を見て復活（1回だけ）",
+  "en": "Watch an ad to revive (once)",
+  "note": "result button: watch a rewarded video ad to revive, once per run"
+ },
+ {
   "key": "復活する（1回だけ）",
   "en": "Revive (once)",
   "note": "button: revive (only once per run)"
+ },
+ {
+  "key": "復活まで %lld",
+  "en": "Back in %lld",
+  "note": "multiplayer: big countdown before you respawn"
  },
  {
   "key": "振動",
@@ -395,6 +520,16 @@
   "note": "stage gimmick: narrow tunnel"
  },
  {
+  "key": "結果",
+  "en": "Results",
+  "note": "multiplayer results title"
+ },
+ {
+  "key": "続ける",
+  "en": "Continue",
+  "note": "button on the screen before the tracking dialog"
+ },
+ {
   "key": "自己ベスト更新！",
   "en": "New best!",
   "note": "new personal best!"
@@ -415,9 +550,39 @@
   "note": "settings"
  },
  {
+  "key": "許可すると、あなたに合った広告が表示されやすくなります。許可しなくても、すべての機能で遊べます。",
+  "en": "If you allow this, ads are more likely to match your interests. You can play everything either way.",
+  "note": "iOS tracking permission dialog text (NSUserTrackingUsageDescription). Neutral, no pressure"
+ },
+ {
   "key": "読み込み中…",
   "en": "Loading…",
   "note": "loading…"
+ },
+ {
+  "key": "購入できなかった",
+  "en": "Purchase failed.",
+  "note": "purchase error"
+ },
+ {
+  "key": "購入を復元",
+  "en": "Restore Purchases",
+  "note": "settings / EX shop button"
+ },
+ {
+  "key": "購入を確認できなかった",
+  "en": "Couldn't verify the purchase.",
+  "note": "purchase error"
+ },
+ {
+  "key": "購入済み",
+  "en": "Purchased",
+  "note": "small label under a purchased item"
+ },
+ {
+  "key": "赤い棒人間とのレースを含む、20のEXステージ。本編をクリアしていなくても遊べます。",
+  "en": "20 EX stages, including races against the red runner. Playable without clearing the main stages.",
+  "note": "EX shop explanation"
  },
  {
   "key": "赤い棒人間に先を越された…",
@@ -430,9 +595,29 @@
   "note": "runner type: running"
  },
  {
+  "key": "走行中 %lld m",
+  "en": "Running %lld m",
+  "note": "multiplayer results: a player still running, with distance"
+ },
+ {
   "key": "車",
   "en": "Car",
   "note": "runner type: car"
+ },
+ {
+  "key": "部屋",
+  "en": "Room",
+  "note": "multiplayer lobby title"
+ },
+ {
+  "key": "部屋を作る",
+  "en": "Create a room",
+  "note": "multiplayer button"
+ },
+ {
+  "key": "部屋コード",
+  "en": "Room code",
+  "note": "multiplayer: placeholder of the 4-digit code field / label"
  },
  {
   "key": "重力強め",

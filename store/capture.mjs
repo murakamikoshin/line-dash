@@ -1,6 +1,6 @@
 // Captures real gameplay frames from the prototype page (same drawing as the app) at 1290x2796 for store art.
 // node store/capture.mjs  -> store/raw/<name>_<sec>.png
-import {createRequire} from 'module';const require=createRequire(process.env.HOME+'/.local/playwright/');
+import {createRequire} from 'module';const require=createRequire((process.env.PW_DIR||process.env.HOME+'/.local/playwright')+'/');
 const {chromium}=require('playwright');import path from 'path';import {fileURLToPath} from 'url';
 const here=path.dirname(fileURLToPath(import.meta.url));const PAGE='file://'+path.join(here,'../prototype/index.html');
 const W=+(process.env.W||430),H=+(process.env.H||932),OUT=process.env.OUT||path.join(here,'raw');

@@ -1,0 +1,74 @@
+{
+ "title": "Nazotte Run",
+ "slides": [
+  {
+   "h1": "Rysuj <em>drogę</em>!",
+   "h2": "Doprowadź niestrudzonego ludzika do mety"
+  },
+  {
+   "h1": "Twoja linia to <em>droga</em>!",
+   "h2": "Przeprowadź ją między kolcami",
+   "tag1": "Było blisko!"
+  },
+  {
+   "h1": "<em>Wyprzedź</em> rywala!",
+   "h2": "Etapy EX to wyścigi z czerwonym ludzikiem",
+   "tag1": "Wyprzedzaj!"
+  },
+  {
+   "h1": "Chód, pogo, rower: <em>5 stylów</em>",
+   "h2": "Każdy etap to inny sposób jazdy",
+   "f": [
+    "Chód",
+    "Bieg",
+    "Pogo",
+    "Rower",
+    "Auto"
+   ]
+  },
+  {
+   "h1": "<em>80</em> etapów i 10 niespodzianek",
+   "h2": "Ciemność, lód, znikające linie…",
+   "g": [
+    "Ciemność",
+    "Lodowe linie",
+    "Silna grawitacja",
+    "Niska grawitacja"
+   ]
+  },
+  {
+   "h1": "Nowa trasa codziennie: <em>bądź nr 1!</em>",
+   "h2": "Każdego dnia wszyscy mają tę samą trasę",
+   "rank": "Ranking światowy",
+   "tabs": [
+    "Dziś",
+    "Wszech czasów"
+   ],
+   "rows": [
+    [
+     "Kuba",
+     2840
+    ],
+    [
+     "Mati",
+     2512
+    ],
+    [
+     "Ty",
+     2290
+    ],
+    [
+     "Ola",
+     1975
+    ]
+   ]
+  }
+ ],
+ "meta": {
+  "name": "Nazotte Run",
+  "subtitle": "Rysuj drogę – bez zatrzymania",
+  "promo": "Ludzik się nie zatrzymuje: linia, którą rysujesz, to jego droga. Ciemność, lód, znikające linie… 80 etapów, codziennie nowa trasa i ranking światowy.",
+  "description": "Ludzik biegnie w prawo bez przerwy. A ty palcem rysujesz drogę pod jego stopami.\nRysowanie i bieg dzieją się jednocześnie – zupełnie nowy rodzaj gry typu runner.\n\nJAK GRAĆ\n• Przesuń palcem po ekranie – twoja linia stanie się drogą ludzika\n• Rysowanie zużywa tusz. Zbieraj buteleczki z tuszem po drodze\n• Kolce, przepaście i zbyt strome podjazdy (ściany) kończą bieg\n\n5 SPOSOBÓW BIEGU\nChód, bieg, pogo, rower i auto. Każdy etap zmienia prędkość i wyczucie.\n\n10 MECHANIK\nZnikające linie, ciemność, lodowe linie, niska grawitacja, silna grawitacja, ruchome kolce, mniej tuszu, duże skoki, wąskie tunele i przyspieszenie – za każdym razem w nowych połączeniach.\n\n80 ETAPÓW\n60 etapów głównych i 20 etapów EX, w tym wyścigi z czerwonym ludzikiem.\n\nTRYB „BEZ KOŃCA” I RANKING ŚWIATOWY\nTrasa w trybie „Bez końca” zmienia się codziennie o 5:00 (czasu japońskiego) i tego dnia jest taka sama dla wszystkich. Rywalizuj w rankingach Game Center „Dziś” i „Wszech czasów”.\n\nPOZA TYM\n• Graj w pionie lub w poziomie (iPhone / iPad)\n• Wybierz kolor ludzika spośród 6\n• Bez rejestracji",
+  "keywords": "rysowanie,linia,ludzik,patyczak,runner,bieganie,ołówek,palec,zręcznościowa,łamigłówka,droga,tusz"
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "title": "Nazotte Run",
+ "slides": [
+  {
+   "h1": "Rajzold meg az <em>utat</em>!",
+   "h2": "Juttasd célba a rohanó pálcikaembert"
+  },
+  {
+   "h1": "A vonalad lesz az <em>út</em>!",
+   "h2": "Vezesd át a tüskék között",
+   "tag1": "Necces!"
+  },
+  {
+   "h1": "<em>Előzd meg</em> a riválist!",
+   "h2": "Az EX pályák versenyek a piros futóval",
+   "tag1": "Előzz!"
+  },
+  {
+   "h1": "Séta, pogo, bicikli: <em>5 stílus</em>",
+   "h2": "Minden pálya más járművet ad",
+   "f": [
+    "Séta",
+    "Futás",
+    "Pogo",
+    "Bicikli",
+    "Autó"
+   ]
+  },
+  {
+   "h1": "<em>80</em> pálya, 10 őrült csavar",
+   "h2": "Sötétség, jég, eltűnő vonalak…",
+   "g": [
+    "Sötétség",
+    "Jeges vonalak",
+    "Erős gravitáció",
+    "Kis gravitáció"
+   ]
+  },
+  {
+   "h1": "Új pálya minden nap: <em>légy az első!</em>",
+   "h2": "Minden nap mindenki ugyanazt a pályát kapja",
+   "rank": "Világranglista",
+   "tabs": [
+    "Ma",
+    "Minden idők"
+   ],
+   "rows": [
+    [
+     "Bence",
+     2840
+    ],
+    [
+     "Csabi",
+     2512
+    ],
+    [
+     "Te",
+     2290
+    ],
+    [
+     "Réka",
+     1975
+    ]
+   ]
+  }
+ ],
+ "meta": {
+  "name": "Nazotte Run",
+  "subtitle": "Rajzold az utat, ne állj meg!",
+  "promo": "A pálcikaember sosem áll meg: a vonal, amit rajzolsz, az ő útja. Sötétség, jég, eltűnő vonalak… 80 pálya, naponta új Végtelen pálya és világranglista.",
+  "description": "A pálcikaember megállás nélkül fut jobbra. Te pedig az ujjaddal rajzolod az utat a lába alá.\nA rajzolás és a futás egyszerre zajlik – egy teljesen újfajta futós játék.\n\nHOGYAN JÁTSSZ?\n• Húzd végig az ujjad a képernyőn, és a vonalad lesz a futó útja\n• A rajzolás tintát fogyaszt. Gyűjtsd az úton a tintásüvegeket\n• A tüskék, szakadékok és túl meredek emelkedők (falak) véget vetnek a futásnak\n\n5 MOZGÁSFORMA\nSéta, futás, pogo, bicikli és autó. Minden pálya más sebességet és érzést ad.\n\n10 CSAVAR\nEltűnő vonalak, sötétség, jeges vonalak, kis gravitáció, erős gravitáció, mozgó tüskék, kevés tinta, nagy ugrások, szűk alagutak és gyorsulás – mindig új kombinációkban.\n\n80 PÁLYA\n60 fő pálya és 20 EX pálya, köztük versenyek a piros futó ellen.\n\nVÉGTELEN MÓD ÉS VILÁGRANGLISTA\nA Végtelen mód pályája minden nap 5:00-kor (japán idő szerint) változik, és aznap mindenkinek ugyanaz. Versenyezz a Game Center „Ma” és „Minden idők” ranglistáin.\n\nÉS MÉG\n• Játssz álló vagy fekvő módban (iPhone / iPad)\n• Válaszd ki a futó színét 6 közül\n• Regisztráció nélkül",
+  "keywords": "rajzolás,vonal,pálcikaember,futós,futó,ceruza,ujj,végtelen,ügyességi,logikai,út,tinta,arcade"
+ }
+}

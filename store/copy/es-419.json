@@ -1,0 +1,74 @@
+{
+ "title": "Nazotte Run",
+ "slides": [
+  {
+   "h1": "¡Dibuja el <em>camino</em>!",
+   "h2": "Lleva a la meta a un muñequito que no para"
+  },
+  {
+   "h1": "¡Tu línea es <em>el camino</em>!",
+   "h2": "Pásala entre las púas",
+   "tag1": "¡De milagro!"
+  },
+  {
+   "h1": "¡<em>Rebasa</em> a tu rival!",
+   "h2": "Niveles EX: carreras contra el muñequito rojo",
+   "tag1": "¡Pásalo!"
+  },
+  {
+   "h1": "Salta, pedalea, maneja: <em>5 estilos</em>",
+   "h2": "Cada nivel cambia tu forma de avanzar",
+   "f": [
+    "Caminar",
+    "Correr",
+    "Pogo",
+    "Bici",
+    "Auto"
+   ]
+  },
+  {
+   "h1": "<em>80</em> niveles, 10 mecánicas locas",
+   "h2": "Oscuridad, hielo, líneas que se borran…",
+   "g": [
+    "Oscuridad",
+    "Líneas de hielo",
+    "Gravedad fuerte",
+    "Gravedad baja"
+   ]
+  },
+  {
+   "h1": "Cada día, <em>¡ve por el n.º 1!</em>",
+   "h2": "El mismo recorrido para todos, cada día",
+   "rank": "Ranking mundial",
+   "tabs": [
+    "Hoy",
+    "Histórico"
+   ],
+   "rows": [
+    [
+     "Santi",
+     2840
+    ],
+    [
+     "Valen",
+     2512
+    ],
+    [
+     "Tú",
+     2290
+    ],
+    [
+     "Nico",
+     1975
+    ]
+   ]
+  }
+ ],
+ "meta": {
+  "name": "Nazotte Run",
+  "subtitle": "Dibuja el camino. Sin parar.",
+  "promo": "El muñequito no se detiene: tu línea es su camino. Oscuridad, hielo, líneas que se borran… Supera 80 niveles y sube en el ranking mundial con el modo Infinito diario.",
+  "description": "Un muñequito de palitos corre hacia la derecha sin detenerse. Tú vas dibujando con el dedo el camino bajo sus pies, sin parar.\nDibujar y correr al mismo tiempo: un juego de carreras con una sensación totalmente nueva.\n\nCÓMO SE JUEGA\n• Traza en la pantalla y tu línea se convierte en el camino del muñequito\n• Dibujar gasta tinta. Junta los frascos de tinta del camino para recargarla\n• Las púas, los precipicios y las paredes demasiado empinadas terminan la partida\n\n5 FORMAS DE AVANZAR\nCaminar, correr, pogo, bici y auto. Cada nivel cambia la velocidad y la sensación.\n\n10 MECÁNICAS\nLíneas que se borran, oscuridad, líneas de hielo, gravedad baja, gravedad fuerte, púas móviles, poca tinta, grandes saltos, túneles estrechos y aceleraciones, combinadas de formas siempre nuevas.\n\n80 NIVELES\n60 niveles principales y 20 niveles EX, incluidas carreras contra un muñequito rojo.\n\nINFINITO Y RANKING MUNDIAL\nEl recorrido del modo Infinito cambia todos los días a las 5:00 (hora de Japón) y ese día es el mismo para todos. Compite en los rankings de Game Center “Hoy” e “Histórico”.\n\nADEMÁS\n• Juega en vertical u horizontal (iPhone / iPad)\n• Elige el color de tu muñequito entre 6\n• No necesitas registrarte",
+  "keywords": "dibujar,línea,muñeco,palitos,carrera,corredor,garabato,lápiz,dedo,infinito,arcade,camino,tinta"
+ }
+}

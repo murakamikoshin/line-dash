@@ -1,0 +1,74 @@
+{
+ "title": "Nazotte Run",
+ "slides": [
+  {
+   "h1": "Tegn <em>veien</em>!",
+   "h2": "Led strekmannen som aldri stopper, til mål"
+  },
+  {
+   "h1": "Streken blir <em>veien</em>!",
+   "h2": "Trè den mellom piggene",
+   "tag1": "Nære på!"
+  },
+  {
+   "h1": "<em>Løp forbi</em> rivalen!",
+   "h2": "EX-brett er løp mot den røde løperen",
+   "tag1": "Forbi!"
+  },
+  {
+   "h1": "Gå, hopp, sykle<br><em>5 måter</em> å komme frem",
+   "h2": "Hvert brett bytter fremkomstmiddel",
+   "f": [
+    "Gå",
+    "Løp",
+    "Pogo",
+    "Sykkel",
+    "Bil"
+   ]
+  },
+  {
+   "h1": "<em>80</em> brett<br>10 sprø utfordringer",
+   "h2": "Mørke, is, forsvinnende linjer…",
+   "g": [
+    "Mørke",
+    "Islinjer",
+    "Sterk tyngdekraft",
+    "Lav tyngdekraft"
+   ]
+  },
+  {
+   "h1": "Ny bane hver dag:<br>bli <em>best i verden!</em>",
+   "h2": "Alle får samme bane hver dag",
+   "rank": "Verdensrangering",
+   "tabs": [
+    "I dag",
+    "Alle tider"
+   ],
+   "rows": [
+    [
+     "Ola",
+     2840
+    ],
+    [
+     "Fjellrev",
+     2512
+    ],
+    [
+     "Du",
+     2290
+    ],
+    [
+     "Nora",
+     1975
+    ]
+   ]
+  }
+ ],
+ "meta": {
+  "name": "Nazotte Run",
+  "subtitle": "Tegn veien. Aldri stopp.",
+  "promo": "Strekmannen stopper aldri – streken du tegner blir veien hans. Mørke, is, forsvinnende linjer… klar 80 brett og klatre på verdensrangeringen med en ny bane hver dag.",
+  "description": "En strekmann løper hele tiden mot høyre. Du tegner veien under føttene hans med fingeren.\nTegning og løping skjer samtidig – en ny type løpespill.\n\nSLIK SPILLER DU\n• Dra fingeren over skjermen, så blir streken løperens vei\n• Å tegne bruker blekk. Plukk opp blekkflasker langs veien for å fylle på\n• Pigger, hull og for bratte vegger avslutter løpet\n\n5 MÅTER Å KOMME FREM\nGå, løp, pogo, sykkel og bil. Hvert brett endrer fart og følelse.\n\n10 UTFORDRINGER\nForsvinnende linjer, mørke, islinjer, lav tyngdekraft, sterk tyngdekraft, bevegelige pigger, mindre blekk, store hopp, smale tunneler og fartsøkninger – i stadig nye kombinasjoner.\n\n80 BRETT\n60 hovedbrett pluss 20 EX-brett, blant annet løp mot en rød strekmann.\n\nENDELØS & VERDENSRANGERING\nDen endeløse banen byttes hver dag kl. 5.00 (japansk tid) og er lik for alle den dagen. Konkurrer på Game Center-listene «I dag» og «Alle tider».\n\nOGSÅ\n• Spill i stående eller liggende modus (iPhone / iPad)\n• Velg løperens farge blant 6\n• Ingen registrering nødvendig",
+  "keywords": "tegne,strek,strekmann,løper,løpe,tegning,blyant,finger,endeløs,casual,arkade,blekk,spill,hinder"
+ }
+}

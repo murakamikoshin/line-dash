@@ -1,0 +1,74 @@
+{
+ "title": "Nazotte Run",
+ "slides": [
+  {
+   "h1": "Nariši <em>pot</em>!",
+   "h2": "Pripelji neutrudnega možička do cilja"
+  },
+  {
+   "h1": "Tvoja črta je <em>pot</em>!",
+   "h2": "Spelji jo med bodicami",
+   "tag1": "Za las!"
+  },
+  {
+   "h1": "<em>Prehiti</em> tekmeca!",
+   "h2": "Stopnje EX so dirke z rdečim tekačem",
+   "tag1": "Prehiti ga!"
+  },
+  {
+   "h1": "Hoja, pogo, kolo: <em>5 načinov</em>",
+   "h2": "Vsaka stopnja spremeni prevozno sredstvo",
+   "f": [
+    "Hoja",
+    "Tek",
+    "Pogo",
+    "Kolo",
+    "Avto"
+   ]
+  },
+  {
+   "h1": "<em>80</em> stopenj in 10 domislic",
+   "h2": "Tema, led, izginjajoče črte, nizka težnost…",
+   "g": [
+    "Tema",
+    "Ledene črte",
+    "Močna težnost",
+    "Nizka težnost"
+   ]
+  },
+  {
+   "h1": "Nova proga vsak dan: <em>bodi prvi!</em>",
+   "h2": "Vsak dan imajo vsi isto progo",
+   "rank": "Svetovna lestvica",
+   "tabs": [
+    "Danes",
+    "Vseh časov"
+   ],
+   "rows": [
+    [
+     "Žiga",
+     2840
+    ],
+    [
+     "Nejc",
+     2512
+    ],
+    [
+     "Ti",
+     2290
+    ],
+    [
+     "Maja",
+     1975
+    ]
+   ]
+  }
+ ],
+ "meta": {
+  "name": "Nazotte Run",
+  "subtitle": "Nariši pot. Brez ustavljanja.",
+  "promo": "Možiček se ne ustavi: črta, ki jo narišeš, je njegova pot. Tema, led, izginjajoče črte … 80 stopenj, vsak dan nova proga in svetovna lestvica.",
+  "description": "Možiček teče v desno brez ustavljanja. Ti mu s prstom rišeš pot pod nogami.\nRisanje in tek potekata hkrati – povsem nova vrsta tekaške igre.\n\nKAKO SE IGRA\n• Podrsaj s prstom po zaslonu in črta postane pot za tekača\n• Risanje porablja črnilo. Na poti pobiraj stekleničke s črnilom\n• Bodice, prepadi in prestrmi vzponi (stene) pomenijo konec teka\n\n5 NAČINOV GIBANJA\nHoja, tek, pogo, kolo in avto. Vsaka stopnja spremeni hitrost in občutek.\n\n10 MEHANIK\nIzginjajoče črte, tema, ledene črte, nizka težnost, močna težnost, premične bodice, manj črnila, veliki skoki, ozki tuneli in pospešek – vsakič v novih kombinacijah.\n\n80 STOPENJ\n60 glavnih stopenj in 20 stopenj EX, vključno z dirkami proti rdečemu tekaču.\n\nNAČIN »BREZ KONCA« IN SVETOVNA LESTVICA\nProga v načinu »Brez konca« se zamenja vsak dan ob 5:00 (po japonskem času) in je tisti dan enaka za vse. Tekmuj na lestvicah Game Center »Danes« in »Vseh časov«.\n\nŠE\n• Igraj pokončno ali ležeče (iPhone / iPad)\n• Izberi barvo tekača med 6 barvami\n• Brez registracije",
+  "keywords": "risanje,črta,možiček,tekač,tek,svinčnik,prst,neskončno,arkadna,uganka,pot,črnilo,skakanje"
+ }
+}

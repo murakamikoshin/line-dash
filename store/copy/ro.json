@@ -1,0 +1,74 @@
+{
+ "title": "Nazotte Run",
+ "slides": [
+  {
+   "h1": "Desenează <em>drumul</em>!",
+   "h2": "Du omulețul neobosit până la final"
+  },
+  {
+   "h1": "Linia ta devine <em>drum</em>!",
+   "h2": "Strecoar-o printre țepi",
+   "tag1": "La mustață!"
+  },
+  {
+   "h1": "<em>Depășește</em> rivalul!",
+   "h2": "Nivelurile EX sunt curse cu omulețul roșu",
+   "tag1": "Depășește-l!"
+  },
+  {
+   "h1": "Mers, pogo, bicicletă: <em>5 stiluri</em>",
+   "h2": "Fiecare nivel schimbă vehiculul",
+   "f": [
+    "Mers",
+    "Alergare",
+    "Pogo",
+    "Bicicletă",
+    "Mașină"
+   ]
+  },
+  {
+   "h1": "<em>80</em> de niveluri, 10 surprize",
+   "h2": "Întuneric, gheață, linii care dispar…",
+   "g": [
+    "Întuneric",
+    "Linii de gheață",
+    "Gravitație mare",
+    "Gravitație slabă"
+   ]
+  },
+  {
+   "h1": "Traseu nou zilnic: <em>fii primul!</em>",
+   "h2": "În fiecare zi, toți au același traseu",
+   "rank": "Clasament mondial",
+   "tabs": [
+    "Azi",
+    "Dintotdeauna"
+   ],
+   "rows": [
+    [
+     "Andrei",
+     2840
+    ],
+    [
+     "Ioana",
+     2512
+    ],
+    [
+     "Tu",
+     2290
+    ],
+    [
+     "Mihai",
+     1975
+    ]
+   ]
+  }
+ ],
+ "meta": {
+  "name": "Nazotte Run",
+  "subtitle": "Desenează drumul. Nu te opri!",
+  "promo": "Omulețul nu se oprește: linia pe care o desenezi devine drumul lui. Întuneric, gheață, linii care dispar… 80 de niveluri, traseu nou zilnic și clasament mondial.",
+  "description": "Omulețul aleargă spre dreapta fără oprire. Tu îi desenezi cu degetul drumul sub picioare.\nDesenatul și alergatul au loc în același timp – un tip complet nou de joc de alergare.\n\nCUM SE JOACĂ\n• Trage cu degetul pe ecran și linia devine drumul alergătorului\n• Desenatul consumă cerneală. Adună sticluțele cu cerneală de pe drum\n• Țepii, prăpăstiile și urcușurile prea abrupte (zidurile) opresc cursa\n\n5 STILURI DE DEPLASARE\nMers, alergare, pogo, bicicletă și mașină. Fiecare nivel schimbă viteza și senzația.\n\n10 MECANISME\nLinii care dispar, întuneric, linii de gheață, gravitație slabă, gravitație mare, țepi mobili, mai puțină cerneală, salturi mari, tuneluri înguste și accelerare – mereu în combinații noi.\n\n80 DE NIVELURI\n60 de niveluri principale plus 20 de niveluri EX, inclusiv curse cu omulețul roșu.\n\nMODUL „INFINIT” ȘI CLASAMENTUL MONDIAL\nTraseul din modul „Infinit” se schimbă zilnic la ora 5:00 (ora Japoniei) și în ziua respectivă este același pentru toți. Concurează în clasamentele Game Center „Azi” și „Dintotdeauna”.\n\nÎN PLUS\n• Joacă pe verticală sau pe orizontală (iPhone / iPad)\n• Alege culoarea alergătorului din 6\n• Fără înregistrare",
+  "keywords": "desen,linie,omuleț,alergare,runner,creion,deget,infinit,arcade,puzzle,drum,cerneală,casual,joc"
+ }
+}

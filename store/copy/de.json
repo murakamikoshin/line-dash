@@ -1,0 +1,74 @@
+{
+ "title": "Nazotte Run",
+ "slides": [
+  {
+   "h1": "Zeichne den <em>Weg</em>!",
+   "h2": "Bring das rastlose Strichmännchen ins Ziel"
+  },
+  {
+   "h1": "Deine Linie wird <em>zum Weg</em>!",
+   "h2": "Fädle ihn zwischen den Stacheln durch",
+   "tag1": "Knapp!"
+  },
+  {
+   "h1": "<em>Überhol</em> deinen Rivalen!",
+   "h2": "EX-Level: Rennen gegen das rote Männchen",
+   "tag1": "Vorbei!"
+  },
+  {
+   "h1": "Hüpfen, radeln, fahren: <em>5 Fahrstile</em>",
+   "h2": "Jedes Level bringt ein neues Gefährt",
+   "f": [
+    "Gehen",
+    "Rennen",
+    "Pogo",
+    "Fahrrad",
+    "Auto"
+   ]
+  },
+  {
+   "h1": "<em>80</em> Level, 10 verrückte Gimmicks",
+   "h2": "Dunkelheit, Eis, verblassende Linien…",
+   "g": [
+    "Dunkelheit",
+    "Eislinien",
+    "Starke Schwerkraft",
+    "Wenig Schwerkraft"
+   ]
+  },
+  {
+   "h1": "Jeden Tag neu: <em>Hol dir Platz 1!</em>",
+   "h2": "Täglich eine neue Strecke – für alle gleich",
+   "rank": "Weltrangliste",
+   "tabs": [
+    "Heute",
+    "Allzeit"
+   ],
+   "rows": [
+    [
+     "Fuchsi",
+     2840
+    ],
+    [
+     "Maxx",
+     2512
+    ],
+    [
+     "Du",
+     2290
+    ],
+    [
+     "Leni",
+     1975
+    ]
+   ]
+  }
+ ],
+ "meta": {
+  "name": "Nazotte Run",
+  "subtitle": "Zeichne den Weg. Ohne Pause.",
+  "promo": "Das Strichmännchen hält nie an: Deine Linie ist sein Weg. Dunkelheit, Eis, verblassende Linien… Schaff 80 Level und erobere die Weltrangliste im täglichen Endlos-Modus.",
+  "description": "Ein Strichmännchen rennt pausenlos nach rechts. Du zeichnest mit dem Finger den Weg unter seinen Füßen – ohne Unterbrechung.\nZeichnen und Rennen passieren gleichzeitig: ein ganz neues Laufspiel-Gefühl.\n\nSO WIRD GESPIELT\n• Wisch über den Bildschirm – deine Linie wird zum Weg des Strichmännchens\n• Zeichnen kostet Tinte. Sammle Tintenfässchen auf dem Weg ein, um aufzufüllen\n• Stacheln, Abgründe und zu steile Wände beenden den Lauf\n\n5 FAHRSTILE\nGehen, Rennen, Pogo-Stick, Fahrrad und Auto. Jedes Level verändert Tempo und Spielgefühl.\n\n10 GIMMICKS\nVerblassende Linien, Dunkelheit, Eislinien, wenig Schwerkraft, starke Schwerkraft, bewegte Stacheln, wenig Tinte, große Sprünge, enge Tunnel und Beschleunigung – immer wieder neu kombiniert.\n\n80 LEVEL\n60 Hauptlevel plus 20 EX-Level, darunter Rennen gegen ein rotes Strichmännchen.\n\nENDLOS & WELTRANGLISTE\nDie Endlos-Strecke wechselt jeden Tag um 5:00 Uhr (japanische Zeit) und ist an diesem Tag für alle gleich. Miss dich in den Game Center-Bestenlisten „Heute“ und „Allzeit“.\n\nAUSSERDEM\n• Spielbar im Hoch- und Querformat (iPhone / iPad)\n• Wähle eine von 6 Farben für deine Figur\n• Keine Anmeldung nötig",
+  "keywords": "zeichnen,linie,strichmännchen,läufer,laufspiel,kritzeln,stift,finger,endlos,arcade,geschick,tinte"
+ }
+}

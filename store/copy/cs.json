@@ -1,0 +1,74 @@
+{
+ "title": "Nazotte Run",
+ "slides": [
+  {
+   "h1": "Kresli <em>cestu</em>!",
+   "h2": "Doveď neúnavného panáčka do cíle"
+  },
+  {
+   "h1": "Tvoje čára je <em>cesta</em>!",
+   "h2": "Protáhni ji mezi bodci",
+   "tag1": "Tak tak!"
+  },
+  {
+   "h1": "<em>Předběhni</em> soupeře!",
+   "h2": "EX úrovně jsou závody s červeným běžcem",
+   "tag1": "Předbíhej!"
+  },
+  {
+   "h1": "Chůze, pogo, kolo: <em>5 stylů</em>",
+   "h2": "Každá úroveň má jiný styl jízdy",
+   "f": [
+    "Chůze",
+    "Běh",
+    "Pogo",
+    "Kolo",
+    "Auto"
+   ]
+  },
+  {
+   "h1": "<em>80</em> úrovní a 10 vychytávek",
+   "h2": "Tma, led, mizející čáry, nízká gravitace…",
+   "g": [
+    "Tma",
+    "Ledové čáry",
+    "Silná gravitace",
+    "Nízká gravitace"
+   ]
+  },
+  {
+   "h1": "Nová trať denně: <em>buď nejlepší!</em>",
+   "h2": "Každý den mají všichni stejnou trať",
+   "rank": "Světový žebříček",
+   "tabs": [
+    "Dnes",
+    "Celkově"
+   ],
+   "rows": [
+    [
+     "Pepa",
+     2840
+    ],
+    [
+     "Kuba",
+     2512
+    ],
+    [
+     "Ty",
+     2290
+    ],
+    [
+     "Týna",
+     1975
+    ]
+   ]
+  }
+ ],
+ "meta": {
+  "name": "Nazotte Run",
+  "subtitle": "Kresli cestu. Bez zastavení.",
+  "promo": "Panáček se nezastaví: čára, kterou nakreslíš, je jeho cesta. Tma, led, mizející čáry… 80 úrovní, každý den nová trať a světový žebříček.",
+  "description": "Panáček běží doprava a nezastaví se. Ty mu prstem kreslíš cestu pod nohy.\nKreslení a běh probíhají současně – úplně nový druh běhací hry.\n\nJAK HRÁT\n• Přejeď prstem po obrazovce a čára se stane cestou pro panáčka\n• Kreslení spotřebovává inkoust. Sbírej po cestě lahvičky s inkoustem\n• Bodce, propasti a příliš strmá stoupání (zdi) znamenají konec běhu\n\n5 STYLŮ POHYBU\nChůze, běh, pogo, kolo a auto. Každá úroveň mění rychlost i ovládání.\n\n10 MECHANIK\nMizející čáry, tma, ledové čáry, nízká gravitace, silná gravitace, pohyblivé bodce, méně inkoustu, velké skoky, úzké tunely a zrychlení – pokaždé v nových kombinacích.\n\n80 ÚROVNÍ\n60 hlavních úrovní a 20 EX úrovní včetně závodů s červeným běžcem.\n\nREŽIM NEKONEČNÝ A SVĚTOVÝ ŽEBŘÍČEK\nTrať v režimu Nekonečný se mění každý den v 5:00 (japonského času) a ten den je pro všechny stejná. Soupeř v žebříčcích Game Center „Dnes“ a „Celkově“.\n\nA DÁLE\n• Hraj na výšku i na šířku (iPhone / iPad)\n• Vyber si barvu panáčka ze 6\n• Bez registrace",
+  "keywords": "kreslení,čára,panáček,běh,běžec,tužka,prst,nekonečný,arkáda,hlavolam,cesta,inkoust,skákačka"
+ }
+}

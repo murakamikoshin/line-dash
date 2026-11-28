@@ -1,0 +1,12 @@
+{
+  "sourceLanguage" : "ja",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Nazotte Run" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "なぞってラン" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

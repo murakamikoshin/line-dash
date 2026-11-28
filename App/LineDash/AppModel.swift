@@ -1,0 +1,173 @@
+import SwiftUI
+import Observation
+import LineDashCore
+
+/// Which card is on top of the game canvas, plus progress bookkeeping (cleared / assist / bests) after a run.
+@MainActor
+@Observable
+final class AppModel {
+    enum Screen: Equatable { case title, select(ex: Bool), endless, settings, playing, result }
+
+    var screen: Screen = .title
+    let session = GameSession()
+    var cleared: [Int: Double] = Store.shared.cleared
+    var assist: Set<Int> = Store.shared.assist
+    var endlessBest = Store.shared.endlessBest
+    var dayBest = 0
+    var rankingReload = 0               // bumps after an endless score was sent
+    var freshTile: Int? = nil          // a tile that just turned yellow pops once
+    var result: RunResult? = nil
+    var skin = Store.shared.skin { didSet { Store.shared.skin = skin; session.skinHex = Skins.all[skin].hex } }
+    var vibration = Store.shared.vibration { didSet { Store.shared.vibration = vibration } }
+    var soundOn: Bool = true
+
+    static let NC = Stages.normalCount
+    static var NALL: Int { Stages.allCount }
+
+    struct RunResult {
+        var title: String
+        var big: String
+        var sub: String
+        var win: Bool
+        var canRevive: Bool
+        var hasNext: Bool
+        var endless: Bool
+        var stage: Int?
+    }
+
+    init() {
+        let db = Store.shared.dayBest
+        dayBest = db.day == Daily.key() ? db.m : 0
+        session.skinHex = Skins.all[skin].hex
+        session.onFinish = { [weak self] s in self?.runEnded(s) }
+        soundOn = AudioEngine.shared.soundOn
+    }
+
+    // MARK: navigation
+
+    func showTitle() {
+        if !session.isDemo { session.startDemo() }
+        AudioEngine.shared.bgm(.title); AudioEngine.shared.duck(false); AudioEngine.shared.draw(false)
+        screen = .title
+    }
+    func showSelect(ex: Bool) {
+        if !session.isDemo { session.startDemo() }
+        AudioEngine.shared.bgm(.title); AudioEngine.shared.duck(false); AudioEngine.shared.draw(false)
+        screen = .select(ex: ex)
+    }
+    func showEndless() {
+        if !session.isDemo { session.startDemo() }
+        AudioEngine.shared.bgm(.title); AudioEngine.shared.duck(false)
+        let db = Store.shared.dayBest
+        dayBest = db.day == Daily.key() ? db.m : 0
+        screen = .endless
+    }
+    func showSettings() {
+        if !session.isDemo { session.startDemo() }
+        screen = .settings
+    }
+    func play(stage n: Int) { result = nil; session.start(.course(n)); screen = .playing }
+    func playEndless() { result = nil; session.start(.endless(seed: Daily.key())); screen = .playing }
+    func quit() {
+        session.quitRun()
+        if let n = session.stageIndex { showSelect(ex: n >= Self.NC) } else { showTitle() }
+    }
+    func revive() { result = nil; session.revive(); screen = .playing }
+    func toggleSound() { AudioEngine.shared.soundOn.toggle(); soundOn = AudioEngine.shared.soundOn }
+
+    // MARK: progress
+
+    func unlocked(_ n: Int) -> Bool { n == 0 || n >= Self.NC || cleared[n - 1] != nil }   // EX stages are a separate pack: always open
+    func stageName(_ n: Int) -> String {
+        n < Self.NC ? String(localized: "ステージ\(n + 1)") : String(localized: "EX\(n - Self.NC + 1)")
+    }
+    var clearedCount: Int { cleared.keys.filter { $0 < Self.NC }.count }
+
+    private func runEnded(_ s: GameSession) {
+        guard let o = s.g.over else { return }
+        if let st = s.stageIndex {
+            var sub = stageName(st)
+            var title: String, big: String
+            var hasNext = false
+            if o.win {
+                let prev = cleared[st]
+                title = String(localized: "クリア！")
+                big = String(localized: "\(String(format: "%.1f", o.t)) 秒")
+                if s.revived {
+                    // a stage already cleared without a revive stays clean; a time set with a revive never counts as a best
+                    if prev == nil { cleared[st] = o.t; assist.insert(st) }
+                    sub += String(localized: "（復活あり：タイムは記録されない）")
+                } else if assist.contains(st) {
+                    if let prev, o.t < prev { sub = String(localized: "自己ベスト更新！") + " " + sub }
+                    cleared[st] = o.t; assist.remove(st); freshTile = st
+                } else if prev == nil {
+                    cleared[st] = o.t; freshTile = st
+                } else if o.t < prev! {
+                    cleared[st] = o.t
+                    sub = String(localized: "自己ベスト更新！") + " " + sub
+                }
+                Store.shared.cleared = cleared; Store.shared.assist = assist
+                if st + 1 < Self.NALL && unlocked(st + 1) {
+                    if st + 1 != Self.NC { hasNext = true } else { sub += "\n" + String(localized: "全ステージクリア！") }
+                } else if st + 1 >= Self.NALL { sub += "\n" + String(localized: "EX全部クリア！") }
+            } else {
+                title = Self.deathText(o.why)
+                big = String(localized: "あと \(s.metersLeft) m")
+            }
+            let canRevive = !o.win && !s.revived && o.why != .rival
+            result = RunResult(title: title, big: big, sub: sub, win: o.win, canRevive: canRevive, hasNext: hasNext, endless: false, stage: st)
+        } else {
+            let m = s.meters
+            let nb = m > endlessBest
+            if nb { endlessBest = m; Store.shared.endlessBest = m }
+            let day = Daily.key()
+            if m > dayBest { dayBest = m; Store.shared.dayBest = (day, m) }
+            let label = Self.sectionLabel(s.g.c.secs[o.zone])
+            let sub = (nb ? String(localized: "自己ベスト更新！") + " " : "") + String(localized: "ベスト \(endlessBest) m　/　\(label)で終了")
+            Task { await GameCenter.shared.submit(meters: m); rankingReload += 1 }
+            DailyNotice.afterEndlessRun()
+            result = RunResult(title: Self.deathText(o.why), big: "\(m) m", sub: sub, win: false, canRevive: false, hasNext: false, endless: true, stage: nil)
+        }
+        screen = .result
+    }
+
+    static func deathText(_ d: Death?) -> String {
+        switch d {
+        case .wall: return String(localized: "壁に激突…")
+        case .ceiling: return String(localized: "天井のトゲに刺さった…")
+        case .pit: return String(localized: "トゲの谷に落ちた…")
+        case .abyss: return String(localized: "奈落に落ちた…")
+        case .spike: return String(localized: "トゲに刺さった…")
+        case .fall: return String(localized: "落ちた…")
+        case .rival: return String(localized: "赤い棒人間に先を越された…")
+        case .timeout, .none: return String(localized: "時間切れ")
+        }
+    }
+    static func formName(_ id: String) -> String {
+        switch id {
+        case "walk": return String(localized: "歩き")
+        case "run": return String(localized: "走り")
+        case "pogo": return String(localized: "ホッピング")
+        case "bike": return String(localized: "自転車")
+        default: return String(localized: "車")
+        }
+    }
+    static func gimmickName(_ g: Gimmick) -> String {
+        switch g {
+        case .fade: return String(localized: "消える線")
+        case .dark: return String(localized: "暗闇")
+        case .ice: return String(localized: "氷の線")
+        case .lowg: return String(localized: "低重力")
+        case .heavy: return String(localized: "重力強め")
+        case .move: return String(localized: "動くトゲ")
+        case .ink: return String(localized: "インク少なめ")
+        case .jump: return String(localized: "大ジャンプ")
+        case .tight: return String(localized: "狭い通路")
+        case .accel: return String(localized: "加速")
+        }
+    }
+    static func sectionLabel(_ s: LineDashCore.Section) -> String {
+        let g = s.gimmicks
+        return formName(s.id) + (g.isEmpty ? "" : " × " + g.map(gimmickName).joined(separator: "＋"))
+    }
+}

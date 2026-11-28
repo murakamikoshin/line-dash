@@ -12,7 +12,7 @@ const ARCH={
 };
 // the rival plays like a person saving ink: it lifts the pen on safe stretches and lets the runner fly a short gap
 ARCH.rival=Object.assign({},ARCH.expert,{name:'ライバル',gapP:.03});
-function gauss(r){return Math.sqrt(-2*Math.log(r()+1e-9))*Math.cos(2*Math.PI*r());}
+function gauss(r){return Math.sqrt(-2*LD.M.log(r()+1e-9))*LD.M.cos(2*Math.PI*r());}
 
 function plan(g,a,ax,ay,margin,maxX,vision){
  const dx=16,dy=8,L=55,NL=2*L+1;
@@ -23,25 +23,25 @@ function plan(g,a,ax,ay,margin,maxX,vision){
  let si=0;while(si<sp.length&&sp[si].x<ax-60)si++;
  for(let i=1;i<=N;i++){
   const x=ax+i*dx,fi=Math.max(LD.zoneAt(g.c,x),g.startZone),f=g.c.secs[fi];
-  const k=Math.max(1,Math.floor(Math.tan(f.planSteep||f.steep)*a.slopeUse*dx/dy));
+  const k=Math.max(1,Math.floor(LD.M.tan(f.planSteep||f.steep)*a.slopeUse*dx/dy));
   const W=LD.waterAt(g.c,x),inW=!!W,H=f.hop?f.hop.vy*f.hop.vy/(2*f.g):0,fl=LD.floorAt(g.c,x,g.cfg);
-  const tp=g.t+(x-g.R.x)/(Math.max(2,g.R.sp*Math.cos(g.R.a||0))*60);
+  const tp=g.t+(x-g.R.x)/(Math.max(2,g.R.sp*LD.M.cos(g.R.a||0))*60);
   const nextPit=g.c.pits.find(p=>p.x0>x&&p.x0-x<900);
   const near=[];for(let j=si;j<sp.length&&sp[j].x<x+clr+8;j++)if(sp[j].x>x-clr-8)near.push(sp[j]);
   const nc=[];for(let j=0;j<coins.length;j++){const c=coins[j];if(!g.coinsTaken.has(j)&&Math.abs(c.x-x)<20)nc.push(c);}
   const cell=new Float64Array(NL);
   for(let b=0;b<NL;b++){const y=ay+(b-L)*dy,cy=y-LD.BODY;let c=0;
-   for(const s of near){const sy=f.move?LD.spikeY(g.c,s,tp):s.y,yy=clamp(sy,cy-H,cy);const d=Math.hypot(s.x-x,sy-yy);if(d<clr)c+=1e6;else if(d<clr+18)c+=40;}
+   for(const s of near){const sy=f.move?LD.spikeY(g.c,s,tp):s.y,yy=clamp(sy,cy-H,cy);const d=LD.M.hypot(s.x-x,sy-yy);if(d<clr)c+=1e6;else if(d<clr+18)c+=40;}
    if(inW&&(y<W.surface+30||y>W.floor-50))c+=1e6;
    if(y>fl-60)c+=1e6;
    if(nextPit&&y>nextPit.y+10)c+=(y-nextPit.y-10)*.6;   // a pit is coming: get up to its level so there is room for the run-up
    if(y-50-H<LD.ceilAt(g.c,x,g.cfg)+30)c+=1e6;
-   for(const cn of nc)if(Math.hypot(cn.x-x,cn.y-cy)<28)c-=a.coinW*(lowInk?3:1);
+   for(const cn of nc)if(LD.M.hypot(cn.x-x,cn.y-cy)<28)c-=a.coinW*(lowInk?3:1);
    cell[b]=c;}
   const nb=new Float64Array(NL).fill(Infinity),bk=new Int16Array(NL);
   for(let b=0;b<NL;b++){let best=Infinity,bi=-1;
    for(let d=-k;d<=k;d++){const p=b-d;if(p<0||p>=NL||cost[p]===Infinity)continue;
-    const vy=d*dy,t=cost[p]+a.inkW*Math.hypot(dx,vy)+(vy<0?-vy*a.upW:0)-(vy>0?vy*a.downW:0)+Math.abs(d)*.5;
+    const vy=d*dy,t=cost[p]+a.inkW*LD.M.hypot(dx,vy)+(vy<0?-vy*a.upW:0)-(vy>0?vy*a.downW:0)+Math.abs(d)*.5;
     if(t<best){best=t;bi=p;}}
    nb[b]=best+cell[b];bk[b]=bi;}
   cost=nb;back.push(bk);
@@ -60,8 +60,8 @@ function approach(g,a,f,ax,ay,x0){
  if(P&&P.big&&!f.hop){ // long steep run-up, then a kicker
   const D=x0-ax,Lr=Math.min(120,D*.3),xr=x0-Lr,su=-.62,yr=Math.min(ay+1.0*(xr-ax),yt-su*Lr+120);const pts=[];
   for(let x=ax;x<=x0;x+=8)pts.push({x,y:x<xr?ay+(yr-ay)*((x-ax)/((xr-ax)||1)):yr+su*(x-xr)});return{pts};}
- if(f.hop){const sd=Math.min(P&&P.big?1.1:.8,Math.tan(f.planSteep||f.steep)*a.slopeUse*.7);return line(ax,ay,x0,Math.min(sd,Math.max(0,(yt-ay)/((x0-ax)||1))+.2));}
- const D=x0-ax,Lr=Math.min(110,D*.4),ms=Math.tan(f.planSteep||f.steep)*a.slopeUse,sd=Math.min(1,ms*.9),su=-Math.tan(Math.min(f.steep*.55,.6));
+ if(f.hop){const sd=Math.min(P&&P.big?1.1:.8,LD.M.tan(f.planSteep||f.steep)*a.slopeUse*.7);return line(ax,ay,x0,Math.min(sd,Math.max(0,(yt-ay)/((x0-ax)||1))+.2));}
+ const D=x0-ax,Lr=Math.min(110,D*.4),ms=LD.M.tan(f.planSteep||f.steep)*a.slopeUse,sd=Math.min(1,ms*.9),su=-LD.M.tan(Math.min(f.steep*.55,.6));
  const xr=x0-Lr;let yr=Math.min(ay+sd*(xr-ax),yt-su*Lr);
  yr=Math.max(yr,ay-ms*(xr-ax));
  const pts=[];for(let x=ax;x<=x0;x+=8)pts.push({x,y:x<xr?ay+(yr-ay)*((x-ax)/((xr-ax)||1)):yr+su*(x-xr)});
@@ -72,7 +72,7 @@ function botFrame(bot,g){
  const a=bot.a,r=bot.r,R=g.R,fi=Math.max(LD.zoneAt(g.c,R.x),g.startZone),f=g.c.secs[fi];bot.t++;
  const vision=f.dark?Math.min(a.vision,f.dark+30):a.vision;
  let lead=Math.min(a.lead,LD.reachOf(g)-15,vision);
- if(f.fade&&a.fadeAware>0)lead=Math.min(lead,Math.max(70,R.sp*Math.cos(R.a||0)*f.fade*60*a.fadeAware));
+ if(f.fade&&a.fadeAware>0)lead=Math.min(lead,Math.max(70,R.sp*LD.M.cos(R.a||0)*f.fade*60*a.fadeAware));
  if(g.cfg.inkCool>0&&g.ink<LD.inkCap(g)*.3)lead=Math.min(lead,90+R.sp*6);   // low on ink: draw only just ahead, waste nothing
  const tx=R.x+lead;
  const P=g.c.pits.find(p=>p.x1>R.x-5);
@@ -85,13 +85,13 @@ function botFrame(bot,g){
    if(bot.t-bot.seen<a.react)return null;
    let x=R.x,y=R.y,vx=R.vx,vy=R.vy,n=0;
    while(x<P.x1+6&&n<400){vy=Math.min(22,vy+f.g);x+=Math.max(vx,.1);y+=vy;n++;}
-   const yl=y+14+Math.abs(gauss(r))*a.landErr*.5+gauss(r)*a.landErr*.3,sl=Math.min(vy/Math.max(vx,.1),Math.tan(f.planSteep||f.steep)*a.slopeUse);
+   const yl=y+14+Math.abs(gauss(r))*a.landErr*.5+gauss(r)*a.landErr*.3,sl=Math.min(vy/Math.max(vx,.1),LD.M.tan(f.planSteep||f.steep)*a.slopeUse);
    bot.plan=line(P.x1+6,yl,P.x1+120,Math.max(0,sl*.7));bot.next=bot.t+999;bot.mode='land';
    bot.pen={x:P.x1+6,y:yl};return{x:bot.pen.x,y:bot.pen.y};
   }
  }
  if(R.blocked>(bot.seenBonk||0)){bot.seenBonk=R.blocked;bot.bonkAt=bot.t;}
- if(bot.bonkAt&&bot.t-bot.bonkAt===a.react&&bot.mode!=='unstuck'){bot.mode='unstuck';bot.plan=line(R.x-35,R.y+4,R.x+220,-Math.min(.7,Math.tan(f.planSteep||f.steep)*.5));bot.next=bot.t+9999;bot.pen={x:R.x-35,y:R.y+4};return{x:bot.pen.x,y:bot.pen.y};}
+ if(bot.bonkAt&&bot.t-bot.bonkAt===a.react&&bot.mode!=='unstuck'){bot.mode='unstuck';bot.plan=line(R.x-35,R.y+4,R.x+220,-Math.min(.7,LD.M.tan(f.planSteep||f.steep)*.5));bot.next=bot.t+9999;bot.pen={x:R.x-35,y:R.y+4};return{x:bot.pen.x,y:bot.pen.y};}
  if(bot.mode==='unstuck'&&(!bot.plan||bot.pen.x>=bot.plan.pts[bot.plan.pts.length-1].x-10)){bot.mode=null;bot.plan=null;}
  if(bot.lift>0){bot.lift--;if(bot.lift===0&&bot.pen){bot.pen.x=Math.min(bot.pen.x-15+gauss(r)*a.landErr*.5,limitX);bot.pen.y+=gauss(r)*a.landErr*.25;bot.retouch=true;}return null;}
  if(a.gapP&&!bot.mode&&R.seg&&!f.hop&&!f.fade&&bot.pen&&g.last&&r()<a.gapP){
@@ -114,7 +114,7 @@ function botFrame(bot,g){
   bot.plan=plan(g,a,ax,ay,bot.margin,limitX,vision);bot.next=bot.t+a.replan;
  }
  const nx=Math.min(bot.pen.x+clamp(tx-bot.pen.x,0,a.finger),limitX);
- let ny=(bot.plan.pts.length?planY(bot.plan,nx):bot.pen.y)+a.wob*(Math.sin(bot.t*a.wobF+bot.p1)*.6+Math.sin(bot.t*a.wobF*2.3+bot.p2)*.4);
+ let ny=(bot.plan.pts.length?planY(bot.plan,nx):bot.pen.y)+a.wob*(LD.M.sin(bot.t*a.wobF+bot.p1)*.6+LD.M.sin(bot.t*a.wobF*2.3+bot.p2)*.4);
  const dyMax=a.finger*1.2;ny=clamp(ny,bot.pen.y-dyMax,bot.pen.y+dyMax);
  bot.pen.x=nx;bot.pen.y=ny;
  return{x:nx,y:ny};

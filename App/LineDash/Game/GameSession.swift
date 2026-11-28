@@ -1,0 +1,332 @@
+import Foundation
+import CoreGraphics
+import UIKit
+import LineDashCore
+
+/// One play (or the title demo): the fixed-step loop, camera, input, effects and the run's end.
+/// A port of the prototype's start / loop / handleEvents / finish (src.html) and the effects and revive in add.js.
+@MainActor
+final class GameSession {
+    enum Mode: Equatable { case course(Int), endless(seed: Int) }
+    enum Phase { case demo, ready, run, dying, fx, over }
+
+    struct Pop { var x: Double, y: Double, t: Int, text: String, big: Bool }
+    struct Particle {
+        enum Kind { case bar, ring, dot, flake }
+        var screen: Bool, x: Double, y: Double, vx: Double, vy: Double, g: Double, life: Double, t: Double
+        var col: UInt32, kind: Kind, len: Double, rot: Double, vr: Double
+    }
+
+    private(set) var g: Game
+    private(set) var g2: Game? = nil          // the red rival of a race stage
+    private var bot2: Bot? = nil
+    private var rivalAcc = 0.0
+    private(set) var mode: Mode = .course(0)
+    private(set) var phase: Phase = .demo
+    var isDemo: Bool { phase == .demo }
+
+    // view / camera (points; the world is drawn scaled by `zoom`)
+    private(set) var W: Double = 390, H: Double = 844
+    private(set) var zoomBase = 0.61, zoomMul = 1.0
+    var zoom: Double { zoomBase * zoomMul }
+    var vw: Double { W / zoom }
+    var vh: Double { H / zoom }
+    var cam = CGPoint.zero
+    private var orientationLandscape: Bool? = nil
+
+    // input
+    private(set) var pen: CGPoint? = nil      // finger on screen (points), nil = not touching
+    private var penTouch: ObjectIdentifier? = nil
+    private(set) var penOk = true
+
+    // effects
+    private(set) var shake = 0.0
+    private(set) var pops: [Pop] = []
+    private(set) var particles: [Particle] = []
+    private(set) var darkA = 0.0
+    private(set) var runnerHidden = false      // the runner burst into pieces
+    private(set) var barPop: Date? = nil       // ink bar bump on a bottle
+    private var evIdx = 0
+    private var acc = 0.0
+    private var prev: TimeInterval? = nil
+    private var phaseT0: TimeInterval = 0
+    private var now: TimeInterval = 0
+    private(set) var revived = false           // this run used its one revive
+    private(set) var showHint = false
+
+    // demo (title background)
+    private var demoNext = 6.0, demoX0 = 0.0, demoX = 0.0, demoK = 0
+    private static let demoForms = [0, 1, 2, 3, 6]
+    private var endlessCourse: (seed: Int, course: Course)? = nil
+
+    /// Called when a run ends and the result card should appear.
+    var onFinish: ((GameSession) -> Void)?
+    var calm: Bool { UIAccessibility.isReduceMotionEnabled }
+    var skinHex: UInt32? = nil
+
+    init() {
+        g = Game(.stage(0))
+        startDemo()
+    }
+
+    // MARK: - starting
+
+    func startDemo() {
+        g2 = nil; bot2 = nil
+        zoomMul = 1
+        let game = Game(.stage(0))
+        let c = game.c
+        c.spikes = []; c.coins = []; c.pits = []; c.goal = .infinity; c.abyss = c.abyss.map { _ in 0 }
+        game.segs[0].ax -= 4000
+        g = game
+        phase = .demo
+        demoNext = 6; demoX0 = g.R.x + 140; demoX = g.R.x + 100; demoK = 0
+        cam = CGPoint(x: g.R.x - vw * 0.3, y: -vh * 0.52)
+        darkA = 0; pops = []; shake = 0; particles = []; runnerHidden = false; showHint = false; pen = nil; penTouch = nil
+    }
+
+    private func demoStep() {
+        if g.t > demoNext {
+            demoNext = g.t + 6
+            demoK = (demoK + 1) % Self.demoForms.count
+            var s = Stages.sections[Self.demoForms[demoK]]
+            s.x0 = g.c.secs[0].x0; s.len = 1e9; s.regen = 1
+            g.c.secs[0] = s
+        }
+        g.ink = g.cfg.inkMax
+        demoX = min(g.R.x + 260, demoX + 40)
+        let x = demoX, k = max(0, min(1, (x - demoX0) / 400))
+        g.step(Pt(x: x, y: k * (70 * sin(x / 260) + 30 * sin(x / 97 + 1))))
+        if g.over != nil { startDemo() }
+    }
+
+    static let maxViewWidth = 1000.0
+    static func zoomFor(_ s: LineDashCore.Section) -> Double { max(0.76, min(1, 1 - (s.speed - 4) * 0.048)) }
+
+    func start(_ m: Mode) {
+        mode = m
+        g2 = nil; bot2 = nil; rivalAcc = 0; revived = false
+        switch m {
+        case .course(let n):
+            g = Game(.stage(n))
+            if let rv = g.c.secs[0].rival { g2 = Game(.stage(n)); bot2 = Bot(rival: rv) }
+            AudioEngine.shared.bgm(n >= Stages.normalCount ? .ex : n >= 30 ? .stage2 : .stage1)
+        case .endless(let seed):
+            if endlessCourse?.seed != seed { endlessCourse = (seed, Builder.buildCourse(.endless(seed: Double(seed)))) }
+            var cfg = GameConfig.endless(seed: Double(seed))
+            cfg.course = endlessCourse!.course
+            g = Game(cfg)
+            AudioEngine.shared.bgm(.endless)
+        }
+        AudioEngine.shared.duck(false)
+        phase = .ready
+        evIdx = 0; pops = []; shake = 0; particles = []; runnerHidden = false; pen = nil; penTouch = nil; showHint = true
+        darkA = g.c.secs[g.zone].dark != 0 ? 1 : 0
+        zoomMul = Self.zoomFor(g.c.secs[g.zone])
+        cam = CGPoint(x: g.R.x - vw * 0.2, y: g.R.y - vh * 0.5)
+    }
+
+    /// Once per run, back on the road just before the spot (stages and EX only).
+    func revive() {
+        guard phase == .over, !revived, case .course = mode else { return }
+        revived = true
+        runnerHidden = false
+        g.respawn()
+        pen = nil; phase = .ready; showHint = true
+        AudioEngine.shared.duck(false)
+    }
+
+    func quitRun() {
+        AudioEngine.shared.draw(false)
+        pen = nil; penTouch = nil
+        phase = .over
+    }
+
+    // MARK: - input (screen points)
+
+    func touchBegan(_ id: ObjectIdentifier, _ p: CGPoint) {
+        guard phase == .ready || phase == .run, penTouch == nil else { return }
+        penTouch = id; pen = p; penOk = true
+        if phase == .ready { phase = .run; showHint = false; AudioEngine.shared.se(.start, vol: 0.45) }
+    }
+    func touchMoved(_ id: ObjectIdentifier, _ p: CGPoint) { if id == penTouch { pen = p } }
+    func touchEnded(_ id: ObjectIdentifier) { if id == penTouch { penTouch = nil; pen = nil } }
+
+    func toWorld(_ p: CGPoint) -> Pt { Pt(x: Double(cam.x) + Double(p.x) / zoom, y: Double(cam.y) + Double(p.y) / zoom) }
+
+    /// App went to the background: a running play waits for the next touch.
+    func pauseForBackground() {
+        if phase == .run { phase = .ready; pen = nil; penTouch = nil; showHint = true; AudioEngine.shared.draw(false) }
+    }
+
+    // MARK: - frame
+
+    func resize(_ size: CGSize) {
+        W = max(1, Double(size.width)); H = max(1, Double(size.height))
+        let o = W > H
+        if let old = orientationLandscape, old != o, phase == .run {   // turning the phone mid-run pauses until the next touch
+            phase = .ready; pen = nil; penTouch = nil; showHint = true; AudioEngine.shared.draw(false)
+        }
+        orientationLandscape = o
+        zoomBase = max(0.5, min(1.1, min(W / 640, H / 640)))
+        // never show more than ~1000 world units across (landscape / iPad see ahead, but not twice the reach)
+        zoomBase = max(zoomBase, W / Self.maxViewWidth)
+    }
+
+    func tick(_ t: TimeInterval) {
+        if let p = prev, t <= p { return }   // the same display frame drawn twice: don't advance anything
+        now = t
+        let dt = min(0.05, t - (prev ?? t)); prev = t
+        if phase == .run {
+            acc += dt
+            while acc >= 1.0 / 60 - 0.001 && phase == .run {   // 1 ms slack: frame times jitter around 1/60
+                acc -= 1.0 / 60
+                let p = pen.map(toWorld)
+                let hadSeg = g.R.seg != nil
+                let ok = g.step(p)
+                if p != nil { penOk = ok }
+                handleEvents()
+                if g.over == nil, g.section.hop != nil, hadSeg, g.R.seg == nil {
+                    AudioEngine.shared.se(.hopping, vol: 0.35, rate: 0.94 + Double.random(in: 0..<0.12), gap: 0.08)
+                }
+                AudioEngine.shared.draw(p != nil && ok && g.over == nil)
+                if let g2 = g2, let bot2 = bot2, g2.over == nil {
+                    rivalAcc += 1 / (g.c.secs[0].rival?.slow ?? 1.05)
+                    if rivalAcc >= 1 {
+                        rivalAcc -= 1
+                        g2.step(bot2.frame(g2))
+                        if g2.over?.win == true && g.over == nil { g.over = Over(win: false, why: .rival, x: g.R.x, zone: 0, t: g.t) }
+                    }
+                }
+                if g.over != nil {
+                    if g.over?.why == .wall {   // show the crash first, then the result
+                        phase = .dying; phaseT0 = t
+                        AudioEngine.shared.draw(false)
+                        AudioEngine.shared.se(.gameover, vol: 0.4)
+                        pen = nil; penTouch = nil; shake = 14
+                        pops.append(Pop(x: g.R.x + 10, y: g.R.y - 64, t: 0, text: String(localized: "ゴンッ!"), big: true))
+                    } else { finish() }
+                    break
+                }
+            }
+        } else if phase == .demo {
+            acc += dt
+            var n = 0
+            while acc >= 1.0 / 60 - 0.001 && n < 4 { acc -= 1.0 / 60; n += 1; demoStep() }
+            cam.x += (CGFloat(g.R.x - vw * 0.3) - cam.x) * 0.25
+            cam.y += (CGFloat(-vh * 0.52) - cam.y) * 0.2
+        } else { acc = 0 }
+        if phase == .dying && t - phaseT0 >= 0.75 { showResult() }
+        if phase == .fx && t - phaseT0 >= (g.over?.win == true ? 0.65 : 0.48) { showResult() }
+        if phase != .demo {
+            let zt = Self.zoomFor(g.section)
+            if abs(zt - zoomMul) > 0.002 { zoomMul += (zt - zoomMul) * 0.04 }
+            let tx = CGFloat(g.R.x - vw * 0.2)
+            cam.x += (tx - cam.x) * (phase == .ready ? 1 : 0.25)
+            // vertical dead zone: the camera only moves when the runner nears the top/bottom, so a finger held still draws a level line
+            let ry = (g.R.y - Double(cam.y)) / vh
+            var ty = Double(cam.y)
+            if ry < 0.38 { ty = g.R.y - vh * 0.38 } else if ry > 0.62 { ty = g.R.y - vh * 0.62 }
+            cam.y += CGFloat((ty - Double(cam.y)) * (phase == .ready ? 1 : 0.12))
+            if shake > 0 { shake = max(0, shake - 1) }
+            for i in pops.indices { pops[i].t += 1 }
+            pops.removeAll { $0.t >= 50 }
+        }
+        // darkness fades in/out
+        let target: Double = (phase != .demo && g.section.dark != 0 && phase != .over) ? 1 : 0
+        darkA += (target - darkA) * 0.08
+        stepParticles()
+    }
+
+    private func handleEvents() {
+        while evIdx < g.events.count {
+            let ev = g.events[evIdx]; evIdx += 1
+            switch ev {
+            case .form: AudioEngine.shared.se(.transform, vol: 0.45)
+            case .coin:
+                AudioEngine.shared.se(.inkGet, vol: 0.35)
+                pops.append(Pop(x: g.R.x, y: g.R.y - 60, t: 0, text: String(localized: "+インク"), big: false))
+                fxBottle()
+            case .inkout: break
+            }
+        }
+    }
+
+    // MARK: - end of a run
+
+    /// A clear or a death: effects first (pieces / confetti, with their sound), then the result card.
+    private func finish() {
+        guard let o = g.over else { return }
+        AudioEngine.shared.draw(false)
+        pen = nil; penTouch = nil
+        if o.why == .rival || calm {
+            if o.win { AudioEngine.shared.se(.goal, vol: 0.55) } else { AudioEngine.shared.se(.gameover, vol: 0.4) }
+            showResult(); return
+        }
+        if o.win { fxGoal(); AudioEngine.shared.se(.goal, vol: 0.55) } else { fxDeath(); AudioEngine.shared.se(.gameover, vol: 0.4) }
+        phase = .fx; phaseT0 = now
+    }
+
+    private func showResult() {
+        guard phase != .over else { return }
+        phase = .over
+        AudioEngine.shared.draw(false)
+        AudioEngine.shared.duck(true)
+        // called from inside the frame's drawing: hand the result to the UI on the next run loop turn
+        DispatchQueue.main.async { [weak self] in if let self { self.onFinish?(self) } }
+    }
+
+    // MARK: - effects (add.js FX)
+
+    private func fxDeath() {
+        Haptics.play(.death)
+        let R = g.R, col = skinHex ?? 0x24242c
+        runnerHidden = true
+        for _ in 0..<16 {
+            let a = Double.random(in: 0..<6.283), v = 3 + Double.random(in: 0..<6)
+            particles.append(Particle(screen: false, x: R.x, y: R.y - 28, vx: cos(a) * v + 2, vy: sin(a) * v - 3, g: 0.38,
+                                      life: 38 + Double.random(in: 0..<14), t: 0, col: col, kind: .bar, len: 7 + Double.random(in: 0..<9),
+                                      rot: a, vr: Double.random(in: -0.3..<0.3)))
+        }
+        particles.append(Particle(screen: false, x: R.x, y: R.y - 28, vx: 0, vy: 0, g: 0, life: 14, t: 0, col: 0xe3342f, kind: .ring, len: 0, rot: 0, vr: 0))
+    }
+    private func fxGoal() {
+        Haptics.play(.goal)
+        let cols: [UInt32] = [0xffd400, 0xe3342f, 0x8fd62a, 0x2563eb, 0xdb2777]
+        for i in 0..<80 {
+            particles.append(Particle(screen: true, x: Double.random(in: 0..<W), y: -20 - Double.random(in: 0..<160),
+                                      vx: Double.random(in: -1.5..<1.5), vy: 2 + Double.random(in: 0..<4), g: 0.07,
+                                      life: 120 + Double.random(in: 0..<40), t: 0, col: cols[i % cols.count], kind: .flake,
+                                      len: 6 + Double.random(in: 0..<6), rot: Double.random(in: 0..<6), vr: Double.random(in: -0.2..<0.2)))
+        }
+    }
+    private func fxBottle() {
+        Haptics.play(.bottle)
+        if calm { return }
+        barPop = Date()
+        let R = g.R
+        for i in 0..<10 {
+            let a = Double(i) / 10 * 6.283
+            particles.append(Particle(screen: false, x: R.x, y: R.y - 30, vx: cos(a) * 4, vy: sin(a) * 4, g: 0, life: 18, t: 0,
+                                      col: 0x8fd62a, kind: .dot, len: 4, rot: 0, vr: 0))
+        }
+    }
+    private func stepParticles() {
+        if particles.isEmpty { return }
+        for i in particles.indices {
+            particles[i].t += 1; particles[i].x += particles[i].vx; particles[i].y += particles[i].vy
+            particles[i].vy += particles[i].g; particles[i].rot += particles[i].vr
+        }
+        particles.removeAll { $0.t >= $0.life }
+    }
+
+    // MARK: - values for the HUD and result
+
+    var meters: Int { max(0, Int(JS.round(g.R.x / 10))) }
+    var metersLeft: Int { max(0, Int(JS.round((g.c.goal - g.R.x) / 10))) }
+    var dyingStart: TimeInterval? { phase == .dying ? phaseT0 : nil }
+    var stageIndex: Int? { if case .course(let n) = mode { return n }; return nil }
+    var shakeOffset: CGSize {
+        shake > 0 ? CGSize(width: Double.random(in: -0.5..<0.5) * shake, height: Double.random(in: -0.5..<0.5) * shake) : .zero
+    }
+}

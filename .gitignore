@@ -1,0 +1,10 @@
+.DS_Store
+.build/
+*.xcodeproj
+xcuserdata/
+DerivedData/
+*.p8
+*.p12
+.env*
+serviceAccount*.json
+GoogleService-Info.plist

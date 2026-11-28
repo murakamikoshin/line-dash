@@ -1,0 +1,28 @@
+# エンジン(LineDashCore)が JS の試作とビット単位で一致するかを、iPhone と同じ arm64 の Mac で確かめる。
+# 手動実行(Actions タブ → Core tests → Run workflow)。秘密情報は使わない。
+name: Core tests
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: macos-26
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode 26
+        run: sudo xcode-select -s /Applications/Xcode_26.6.app && uname -m && xcodebuild -version
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: JS fixtures are up to date
+        run: |
+          node prototype/check/make_fixtures.js
+          git diff --exit-code LineDashCore/Tests/LineDashCoreTests/Fixtures
+      - name: Swift fixtures (all 251 runs, arm64)
+        working-directory: LineDashCore
+        run: |
+          LD_FULL=1 swift test -c release > "$RUNNER_TEMP/t.log" 2>&1 || { grep -E "error:|failed|XCTAssert" "$RUNNER_TEMP/t.log" | head -80; exit 1; }
+          tail -5 "$RUNNER_TEMP/t.log"
+      - name: V8 vs JavaScriptCore
+        run: prototype/check/xengine.sh 1

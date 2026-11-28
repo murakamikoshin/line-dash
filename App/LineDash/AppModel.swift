@@ -22,13 +22,14 @@ final class AppModel {
     /// replay video export: progress 0...1 while making it, then the file to share
     var replayProgress: Double? = nil
     var replayURL: URL? = nil
+    private var replayTask: Task<Void, Never>? = nil
     func exportReplay() {
         guard let r = result, let st = r.stage, let pens = r.replay, replayProgress == nil else { return }
         replayProgress = 0
-        Task { @MainActor in
+        replayTask = Task { @MainActor in
             let url = try? await ReplayExporter.export(stage: st, pens: pens, skinHex: Skins.all[skin].hex) { [weak self] p in self?.replayProgress = p }
             replayProgress = nil
-            replayURL = url
+            if !Task.isCancelled, screen == .result { replayURL = url }
         }
     }
     private var mpT0 = Date()
@@ -58,6 +59,7 @@ final class AppModel {
         session.onFinish = { [weak self] s in self?.runEnded(s) }
         session.onMultiplayerEnd = { [weak self] win in self?.mpRunEnded(win) }
         session.onFrame = { g in Multiplayer.shared.sendRace(g) }
+        AdsService.shared.isPlaying = { [weak self] in self?.screen == .playing }
         Multiplayer.shared.onBegin = { [weak self] in self?.mpBeginRace() }
         Multiplayer.shared.onBackToLobby = { [weak self] in self?.mpShowLobby() }
         soundOn = AudioEngine.shared.soundOn
@@ -96,18 +98,34 @@ final class AppModel {
         if let n = session.stageIndex { showSelect(ex: n >= Self.NC) } else { showTitle() }
     }
     /// Revive: free for "Remove Ads" buyers (and when no ad could be loaded), otherwise after a rewarded ad.
+    /// result-card button pressed and its ad (if any) still running: further taps are ignored
+    var resultBusy = false
+    /// an ad was offered on this result card: a closed / failed ad no longer gives a free revive
+    private var adOfferedThisResult = false
     func revive() {
+        guard !resultBusy else { return }
+        resultBusy = true
         Task { @MainActor in
-            if !Purchases.shared.removeAds && AdsService.shared.rewardedReady {
-                guard await AdsService.shared.showRewarded() else { return }
+            defer { resultBusy = false }
+            let ads = AdsService.shared
+            ads.dropExpired()
+            if !Purchases.shared.removeAds && (ads.rewardedReady || adOfferedThisResult) {
+                adOfferedThisResult = true
+                guard await ads.showRewarded() else { return }
             }
             result = nil; session.revive(); screen = .playing
         }
     }
+    /// what the revive button says: no ad when none can be shown
+    var reviveNeedsAd: Bool { !Purchases.shared.removeAds && (AdsService.shared.rewardedReady || adOfferedThisResult) }
     /// Leaving a result card: an interstitial may play first (every few deaths), then `go` runs.
     func leaveResult(_ go: @escaping () -> Void) {
+        guard !resultBusy else { return }
+        resultBusy = true
+        replayTask?.cancel(); replayTask = nil; replayProgress = nil
         Task { @MainActor in
             await AdsService.shared.showInterstitialIfDue()
+            resultBusy = false
             go()
         }
     }
@@ -117,8 +135,15 @@ final class AppModel {
         if !session.isDemo { session.startDemo() }
         screen = .mpHome
     }
-    func mpCreate() { Multiplayer.shared.stage = min(Multiplayer.shared.stage, firstOpenStage()); Multiplayer.shared.create(); screen = .mpLobby }
-    func mpJoin(_ code: String) { Multiplayer.shared.join(code: code, host: false); screen = .mpLobby }
+    func mpCreate() {
+        Multiplayer.shared.stage = min(Multiplayer.shared.stage, firstOpenStage())
+        Multiplayer.shared.create()
+        if Multiplayer.shared.phase != .off { screen = .mpLobby }
+    }
+    func mpJoin(_ code: String) {
+        Multiplayer.shared.join(code: code, host: false)
+        if Multiplayer.shared.phase != .off { screen = .mpLobby }
+    }
     private func firstOpenStage() -> Int { (0..<Self.NALL).last(where: { hostCanPick($0) }) ?? 0 }
     /// the host chooses among stages it has opened (EX only with the EX Pack); guests play whatever the host picks
     func hostCanPick(_ n: Int) -> Bool { n < Self.NC ? unlocked(n) : Purchases.shared.exPack }
@@ -135,10 +160,11 @@ final class AppModel {
         session.start(.course(Multiplayer.shared.stage))
         session.lockForCountdown()
         screen = .playing
+        let round = Multiplayer.shared.round
         Task { @MainActor in
-            for n in [3, 2, 1] { mpBanner = "\(n)"; try? await Task.sleep(nanoseconds: 1_000_000_000) }
+            for n in [3, 2, 1] { mpBanner = "\(n)"; try? await Task.sleep(nanoseconds: 1_000_000_000); if Multiplayer.shared.round != round { return } }
             mpBanner = nil
-            guard Multiplayer.shared.phase == .race else { return }
+            guard Multiplayer.shared.phase == .race, Multiplayer.shared.round == round, session.multiplayer else { return }
             mpT0 = Date()
             session.startRunning()
             AudioEngine.shared.se(.start, vol: 0.45)
@@ -152,8 +178,10 @@ final class AppModel {
             return
         }
         mp.died()
+        let round = mp.round
         Task { @MainActor in   // back on the road 2 s later, a little before the spot
-            for n in [2, 1] { mpBanner = String(localized: "復活まで \(n)"); try? await Task.sleep(nanoseconds: 1_000_000_000) }
+            for n in [2, 1] { if mp.round != round { return }; mpBanner = String(localized: "復活まで \(n)"); try? await Task.sleep(nanoseconds: 1_000_000_000) }
+            guard mp.round == round else { return }
             mpBanner = nil
             guard mp.phase == .race, session.multiplayer else { return }
             session.multiplayerRespawn()
@@ -224,6 +252,7 @@ final class AppModel {
             result = RunResult(title: Self.deathText(o.why), big: "\(m) m", sub: sub, win: false, canRevive: false, hasNext: false, endless: true, stage: nil)
         }
         AdsService.shared.countRun(died: o.win == false)
+        adOfferedThisResult = false
         screen = .result
     }
 

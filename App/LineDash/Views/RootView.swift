@@ -41,7 +41,7 @@ struct RootView: View {
         .onChange(of: scenePhase) { _, p in
             switch p {
             case .background: model.session.pauseForBackground(); AudioEngine.shared.appDidEnterBackground()
-            case .active: AudioEngine.shared.appWillEnterForeground()
+            case .active: if !AdsService.shared.presenting { AudioEngine.shared.appWillEnterForeground() }
             default: model.session.pauseForBackground()   // notification / control centre: wait for the next touch
             }
         }

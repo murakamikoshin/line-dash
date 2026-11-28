@@ -34,6 +34,10 @@ final class AdsService: NSObject, FullScreenContentDelegate {
     private var onRewardedDismiss: ((Bool) -> Void)?
     private var onInterstitialDismiss: (() -> Void)?
     private var earned = false
+    /// a full-screen ad is on screen (RootView does not resume the game's music under it)
+    private(set) var presenting = false
+    /// set by AppModel: consent / tracking screens wait while a run is being played
+    var isPlaying: () -> Bool = { false }
 
     static let deathsBetweenInterstitials = 3
     static let minSecondsBetweenAds: TimeInterval = 75
@@ -52,13 +56,17 @@ final class AdsService: NSObject, FullScreenContentDelegate {
 
     /// consent → explanation → ATT → SDK → load. Safe to call again (reloads what is missing).
     func start() async {
+        _ = inNewPlayerGrace   // records the first-launch time
         guard !Purchases.shared.removeAds else { return }
         guard !starting else { return }
         if sdkStarted { dropExpired(); await loadRewarded(); await loadInterstitial(); return }
         starting = true
         defer { starting = false }
+        await waitUntilNotPlaying()
         await requestConsent()
         await requestTracking()
+        // Google: only start / load ads when consent allows it (retried on the next foreground otherwise)
+        guard UMPConsentInformation.sharedInstance.canRequestAds else { return }
         // an all-ages game: only ads rated G
         MobileAds.shared.requestConfiguration.maxAdContentRating = .general
         await withCheckedContinuation { (c: CheckedContinuation<Void, Never>) in MobileAds.shared.start { _ in c.resume() } }
@@ -104,6 +112,7 @@ final class AdsService: NSObject, FullScreenContentDelegate {
     private func requestTracking() async {
         guard ATTrackingManager.trackingAuthorizationStatus == .notDetermined else { return }
         await waitUntilActive()
+        await waitUntilNotPlaying()
         // one explanation screen with a single "Continue" that always leads to the iOS dialog (no nudging)
         await withCheckedContinuation { (c: CheckedContinuation<Void, Never>) in
             primerContinuation = c
@@ -120,17 +129,21 @@ final class AdsService: NSObject, FullScreenContentDelegate {
         primerContinuation = nil
     }
 
+    private func waitUntilNotPlaying() async {
+        while isPlaying() { try? await Task.sleep(nanoseconds: 1_000_000_000) }
+    }
+
     private func waitUntilActive() async {
         for _ in 0..<10 where UIApplication.shared.applicationState != .active { try? await Task.sleep(nanoseconds: 300_000_000) }
     }
 
-    private func dropExpired() {
+    func dropExpired() {
         if rewarded != nil, Date().timeIntervalSince(rewardedLoadedAt) > Self.adLifetime, onRewardedDismiss == nil { rewarded = nil; rewardedReady = false }
         if interstitial != nil, Date().timeIntervalSince(interstitialLoadedAt) > Self.adLifetime, onInterstitialDismiss == nil { interstitial = nil }
     }
 
     func loadRewarded() async {
-        guard sdkStarted, rewarded == nil, !loadingRewarded else { return }
+        guard sdkStarted, rewarded == nil, !loadingRewarded, !Purchases.shared.removeAds else { return }
         loadingRewarded = true
         defer { loadingRewarded = false }
         let ad: RewardedAd? = await withCheckedContinuation { c in
@@ -175,33 +188,37 @@ final class AdsService: NSObject, FullScreenContentDelegate {
 
     /// Called when the player leaves a result card. Shows an interstitial if one is due; returns after it closes.
     func showInterstitialIfDue() async {
-        guard !Purchases.shared.removeAds else { return }
+        guard !Purchases.shared.removeAds, !presenting else { return }
         dropExpired()
         guard deathsSinceAd >= Self.deathsBetweenInterstitials, Date().timeIntervalSince(lastAdAt) >= Self.minSecondsBetweenAds,
               !inNewPlayerGrace, let ad = interstitial, let vc = Self.topViewController() else {
-            if interstitial == nil { await loadInterstitial() }
+            if interstitial == nil { Task { await loadInterstitial() } }   // never make the result card wait for a load
             return
         }
         deathsSinceAd = 0
         lastAdAt = Date()
+        presenting = true
         AudioEngine.shared.appDidEnterBackground()
         await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in
             onInterstitialDismiss = { cont.resume() }
             ad.present(from: vc)
         }
+        presenting = false
         AudioEngine.shared.appWillEnterForeground()
     }
 
     /// Plays the rewarded ad; true if the reward was earned. No ad available -> false immediately.
     func showRewarded() async -> Bool {
         dropExpired()
-        guard let ad = rewarded, let vc = Self.topViewController() else { return false }
+        guard !presenting, let ad = rewarded, let vc = Self.topViewController() else { return false }
         earned = false
+        presenting = true
         AudioEngine.shared.appDidEnterBackground()
         let ok = await withCheckedContinuation { cont in
             onRewardedDismiss = { cont.resume(returning: $0) }
             ad.present(from: vc) { [weak self] in self?.earned = true }
         }
+        presenting = false
         AudioEngine.shared.appWillEnterForeground()
         return ok
     }
@@ -225,6 +242,8 @@ final class AdsService: NSObject, FullScreenContentDelegate {
         rewarded = nil
         rewardedReady = false
         lastAdAt = Date()   // no interstitial right after a rewarded ad
+        // some networks report the reward just after the ad closes: give it a moment
+        if !earned { try? await Task.sleep(nanoseconds: 500_000_000) }
         let h = onRewardedDismiss
         onRewardedDismiss = nil
         h?(earned)

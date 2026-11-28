@@ -246,12 +246,13 @@ struct ResultView: View {
                                 }
                             } else {
                                 Button("もう一回") { tap(); model.leaveResult { model.play(stage: st) } }.pencil(.yellow)
-                                if r.canRevive { Button(Purchases.shared.removeAds ? "復活する（1回だけ）" : "広告を見て復活（1回だけ）") { tap(); model.revive() }.pencil(.plain) }
+                                if r.canRevive { Button(model.reviveNeedsAd ? "広告を見て復活（1回だけ）" : "復活する（1回だけ）") { tap(); model.revive() }.pencil(.plain) }
                             }
                             Button("ステージ選択") { tap(); model.leaveResult { model.showSelect(ex: st >= AppModel.NC) } }.pencil(.plain)
                         }
                     }
                     .padding(.top, 8)
+                    .disabled(model.resultBusy)
                 }
                 .padding(20)
                 .frame(maxWidth: .infinity)

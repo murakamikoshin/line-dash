@@ -30,14 +30,18 @@ final class Multiplayer: NSObject, GKMatchDelegate {
     private(set) var code = ""
     private(set) var isHost = false
     private(set) var round = 0
-    var stage = 0
+    var stage = 0 { didSet { if isHost && phase == .lobby && oldValue != stage { me.st = stage; publish(reliable: true) } } }
     private(set) var me = State()
     private(set) var peers: [String: State] = [:]       // gamePlayerID -> state
     private(set) var message: String? = nil
     /// smoothed positions of the others for drawing
-    var ghost: [String: (x: Double, y: Double)] = [:]
+    @ObservationIgnored var ghost: [String: (x: Double, y: Double)] = [:]
     private var match: GKMatch? = nil
     private var lastSent = Date.distantPast
+    private var generation = 0                 // tells a stale matchmaking answer from the current one
+    private var heartbeat: Timer? = nil
+    /// 0000-9999 -> a non-zero Game Center player group
+    private func group(_ c: String) -> Int { 10_000 + (Int(c) ?? 0) }
 
     var onBegin: (() -> Void)?            // host started a round (or a guest saw it)
     var onBackToLobby: (() -> Void)?
@@ -50,16 +54,19 @@ final class Multiplayer: NSObject, GKMatchDelegate {
 
     func join(code c: String, host: Bool) {
         guard authenticated else { message = String(localized: "みんなで遊ぶには Game Center にサインインしてください"); return }
+        guard !GKLocalPlayer.local.isMultiplayerGamingRestricted else { message = String(localized: "この端末では、みんなで遊ぶが制限されています"); return }
         leave()
+        generation += 1
+        let gen = generation
         code = c; isHost = host; round = 0; phase = .searching; message = nil
         me = State(n: GKLocalPlayer.local.displayName, h: host ? 1 : 0, rd: 0, ph: "lobby", st: stage)
         let req = GKMatchRequest()
         req.minPlayers = 2
         req.maxPlayers = Self.maxPlayers
-        req.playerGroup = Int(c) ?? 0
+        req.playerGroup = group(c)
         GKMatchmaker.shared().findMatch(for: req) { [weak self] m, err in
             Task { @MainActor in
-                guard let self, self.phase == .searching, self.code == c else { m?.disconnect(); return }
+                guard let self, self.generation == gen, self.phase == .searching else { m?.disconnect(); return }
                 if let m { self.attach(m) } else {
                     self.phase = .off
                     self.message = err == nil ? nil : String(localized: "つながらなかった。もう一度ためしてください")
@@ -74,22 +81,38 @@ final class Multiplayer: NSObject, GKMatchDelegate {
         phase = .lobby
         publish(reliable: true)
         keepFilling()
-    }
-
-    /// While in the lobby, let more people with the same code join (up to 4).
-    private func keepFilling() {
-        guard let m = match, phase == .lobby, m.players.count + 1 < Self.maxPlayers else { return }
-        let req = GKMatchRequest()
-        req.minPlayers = 2
-        req.maxPlayers = Self.maxPlayers
-        req.playerGroup = Int(code) ?? 0
-        GKMatchmaker.shared().addPlayers(to: m, matchRequest: req) { [weak self] _ in
-            Task { @MainActor in self?.publish(reliable: true) }
+        // the host repeats its state in the lobby so late joiners and returning guests see it
+        heartbeat?.invalidate()
+        heartbeat = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in
+            MainActor.assumeIsolated { if let self, self.phase == .lobby || self.phase == .done { self.publish(reliable: true) } }
         }
     }
 
+    /// While in the lobby, let more people with the same code join (up to 4).
+    /// Only the host lets more people in, one request at a time, until the room is full or the round starts.
+    private func keepFilling() {
+        guard isHost, !filling, let m = match, phase == .lobby, m.players.count + 1 < Self.maxPlayers else { return }
+        filling = true
+        let req = GKMatchRequest()
+        req.minPlayers = 2
+        req.maxPlayers = Self.maxPlayers
+        req.playerGroup = group(code)
+        GKMatchmaker.shared().addPlayers(to: m, matchRequest: req) { [weak self] _ in
+            Task { @MainActor in
+                guard let self else { return }
+                self.filling = false
+                self.publish(reliable: true)
+                self.keepFilling()
+            }
+        }
+    }
+    private var filling = false
+
     func leave() {
-        if phase == .searching { GKMatchmaker.shared().cancel() }
+        generation += 1
+        heartbeat?.invalidate(); heartbeat = nil
+        filling = false
+        if phase == .searching || phase == .lobby { GKMatchmaker.shared().cancel() }
         if let m = match { GKMatchmaker.shared().finishMatchmaking(for: m) }
         match?.disconnect()
         match = nil
@@ -104,6 +127,8 @@ final class Multiplayer: NSObject, GKMatchDelegate {
 
     func hostStart() {
         guard isHost else { return }
+        GKMatchmaker.shared().cancel()   // no one joins in the middle of a round
+        filling = false
         round += 1
         me.rd = round; me.ph = "go"; me.st = stage
         begin()
@@ -116,6 +141,11 @@ final class Multiplayer: NSObject, GKMatchDelegate {
         phase = .lobby
         publish(reliable: true)
         keepFilling()
+        // the host repeats its state in the lobby so late joiners and returning guests see it
+        heartbeat?.invalidate()
+        heartbeat = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in
+            MainActor.assumeIsolated { if let self, self.phase == .lobby || self.phase == .done { self.publish(reliable: true) } }
+        }
     }
 
     private func begin() {
@@ -130,7 +160,7 @@ final class Multiplayer: NSObject, GKMatchDelegate {
         guard phase == .race || phase == .done, Date().timeIntervalSince(lastSent) >= 0.15 else { return }
         var l: [Int] = []
         for s in g.segs.reversed() {
-            if s.bx < g.R.x - 500 || l.count >= 240 { break }
+            if s.bx < g.R.x - 500 || l.count >= 60 { break }
             l += [Int(s.ax.rounded()), Int(s.ay.rounded()), Int(s.bx.rounded()), Int(s.by.rounded())]
         }
         me.x = g.R.x; me.y = g.R.y; me.l = l; me.rd = round
@@ -157,7 +187,15 @@ final class Multiplayer: NSObject, GKMatchDelegate {
     nonisolated func match(_ match: GKMatch, player: GKPlayer, didChange state: GKPlayerConnectionState) {
         let id = player.gamePlayerID
         Task { @MainActor in
-            if state == .disconnected { self.peers[id] = nil; self.ghost[id] = nil }
+            if state == .disconnected {
+                let wasHost = self.peers[id]?.h == 1
+                self.peers[id] = nil; self.ghost[id] = nil
+                if wasHost && !self.isHost {
+                    self.leave()
+                    self.message = String(localized: "ホストが部屋を抜けました")
+                    self.onBackToLobby?()
+                } else if self.isHost { self.keepFilling() }
+            }
             else { self.publish(reliable: true) }   // someone new: tell them who we are
         }
     }
@@ -167,7 +205,7 @@ final class Multiplayer: NSObject, GKMatchDelegate {
         guard !isHost, st.h == 1 else { return }
         if st.st >= 0 && st.st < Stages.allCount { stage = st.st }
         if st.ph == "go" && st.rd > round { round = st.rd; begin(); return }
-        if st.ph == "lobby" && phase == .done { phase = .lobby; onBackToLobby?() }
+        if st.ph == "lobby" && (phase == .done || phase == .race) { phase = .lobby; onBackToLobby?() }
     }
 
     // MARK: drawing / results

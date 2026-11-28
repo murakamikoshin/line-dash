@@ -52,6 +52,7 @@ final class Purchases {
 
     /// true if the item is now owned
     func buy(_ id: String) async -> Bool {
+        lastError = nil
         if products[id] == nil { await loadProducts() }
         guard let p = products[id] else { lastError = String(localized: "ストアにつながらなかった"); return false }
         busy = true
@@ -72,6 +73,7 @@ final class Purchases {
     }
 
     func restore() async {
+        lastError = nil
         busy = true
         defer { busy = false }
         try? await AppStore.sync()

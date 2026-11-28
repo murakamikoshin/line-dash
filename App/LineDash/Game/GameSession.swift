@@ -96,7 +96,7 @@ final class GameSession {
         phase = .demo
         demoNext = 6; demoX0 = g.R.x + 140; demoX = g.R.x + 100; demoK = 0
         cam = CGPoint(x: g.R.x - vw * 0.3, y: -vh * 0.52)
-        darkA = 0; pops = []; shake = 0; particles = []; runnerHidden = false; showHint = false; pen = nil; penTouch = nil
+        darkA = 0; pops = []; shake = 0; particles = []; runnerHidden = false; showHint = false; pen = nil; penTouch = nil; touchLocked = false
     }
 
     private func demoStep() {
@@ -135,7 +135,7 @@ final class GameSession {
         }
         audio?.duck(false)
         phase = .ready
-        evIdx = 0; pops = []; shake = 0; particles = []; runnerHidden = false; pen = nil; penTouch = nil; showHint = true
+        evIdx = 0; pops = []; shake = 0; particles = []; runnerHidden = false; pen = nil; penTouch = nil; showHint = true; touchLocked = false
         darkA = g.c.secs[g.zone].dark != 0 ? 1 : 0
         zoomMul = Self.zoomFor(g.c.secs[g.zone])
         cam = CGPoint(x: g.R.x - vw * 0.2, y: g.R.y - vh * 0.5)

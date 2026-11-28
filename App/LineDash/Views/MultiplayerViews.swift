@@ -43,7 +43,11 @@ struct MPLobbyView: View {
                 CardHeader(title: String(localized: "部屋")) { model.showTitle() }
                 Text("部屋コード").font(Theme.font(14, black: false)).foregroundStyle(Theme.sub).padding(.top, 6)
                 Text(mp.code).font(Theme.font(44)).kerning(8).monospacedDigit().foregroundStyle(Theme.pencil)
-                if mp.phase == .searching {
+                if mp.phase == .off {
+                    Text(mp.message ?? String(localized: "つながらなかった。もう一度ためしてください"))
+                        .font(Theme.font(15, black: false)).foregroundStyle(Theme.red).padding(.top, 6)
+                    Button("もどる") { AudioEngine.shared.se(.button, vol: 0.45); model.openMultiplayer() }.pencil(.plain).padding(.top, 8)
+                } else if mp.phase == .searching {
                     Text("同じコードの人を待っています…").font(Theme.font(15, black: false)).foregroundStyle(Theme.sub).padding(.top, 6)
                 } else if mp.isHost {
                     Picker(String(localized: "ステージ"), selection: $m.stage) {

@@ -37,17 +37,30 @@ enum ReplayExporter {
         var t0 = 1_000.0
         s.tick(t0)
         var overFrames = 0
+        var lastFrame = 0
         for k in 0..<total {
             t0 += 1.0 / Double(fps)
             s.tick(t0)
             if s.phase == .over { overFrames += 1; if overFrames > fps { break } }
-            guard let img = frameImage(s, t: t0) else { continue }
-            while !input.isReadyForMoreMediaData { try await Task.sleep(nanoseconds: 2_000_000) }
-            if let pb = pixelBuffer(img, pool: adaptor.pixelBufferPool, size: px) {
-                adaptor.append(pb, withPresentationTime: CMTime(value: CMTimeValue(k), timescale: CMTimeScale(fps)))
+            try Task.checkCancellation()   // the player left the result card
+            guard writer.status == .writing else { throw writer.error ?? CancellationError() }   // e.g. the app went to the background
+            let img: CGImage? = autoreleasepool { frameImage(s, t: t0) }
+            guard let img else { continue }
+            var waited = 0
+            while !input.isReadyForMoreMediaData {
+                waited += 1
+                if waited > 2500 || writer.status != .writing { writer.cancelWriting(); throw writer.error ?? CancellationError() }
+                try await Task.sleep(nanoseconds: 2_000_000)
             }
-            if k % 10 == 0 { progress(Double(k) / Double(total)); await Task.yield() }
+            let appended: Bool = autoreleasepool {
+                guard let pb = pixelBuffer(img, pool: adaptor.pixelBufferPool, size: px) else { return false }
+                return adaptor.append(pb, withPresentationTime: CMTime(value: CMTimeValue(k), timescale: CMTimeScale(fps)))
+            }
+            if !appended { writer.cancelWriting(); throw writer.error ?? CancellationError() }
+            lastFrame = k
+            if k % 3 == 0 { progress(Double(k) / Double(total)); await Task.yield() }
         }
+        writer.endSession(atSourceTime: CMTime(value: CMTimeValue(lastFrame + 1), timescale: CMTimeScale(fps)))
         input.markAsFinished()
         await writer.finishWriting()
         if writer.status != .completed { throw writer.error ?? CancellationError() }

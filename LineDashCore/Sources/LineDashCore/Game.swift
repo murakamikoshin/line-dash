@@ -20,6 +20,7 @@ public struct Runner {
     public var x: Double, y: Double, vx = 0.0, vy = 0.0, sp: Double
     public var seg: Seg? = nil
     public var ph = 0.0, air = 0.0, blocked = 0.0, a = 0.0
+    public init(x: Double, y: Double, sp: Double) { self.x = x; self.y = y; self.sp = sp }
 }
 
 public enum Death: String {

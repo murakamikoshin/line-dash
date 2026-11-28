@@ -6,7 +6,7 @@ import LineDashCore
 @MainActor
 @Observable
 final class AppModel {
-    enum Screen: Equatable { case title, select(ex: Bool), endless, settings, playing, result, exShop }
+    enum Screen: Equatable { case title, select(ex: Bool), endless, settings, playing, result, exShop, mpHome, mpLobby, mpResults }
 
     var screen: Screen = .title
     let session = GameSession()
@@ -17,6 +17,9 @@ final class AppModel {
     var rankingReload = 0               // bumps after an endless score was sent
     var freshTile: Int? = nil          // a tile that just turned yellow pops once
     var result: RunResult? = nil
+    /// big text over the game in multiplayer: the countdown, or 復活まで n
+    var mpBanner: String? = nil
+    private var mpT0 = Date()
     var skin = Store.shared.skin { didSet { Store.shared.skin = skin; session.skinHex = Skins.all[skin].hex } }
     var vibration = Store.shared.vibration { didSet { Store.shared.vibration = vibration } }
     var soundOn: Bool = true
@@ -40,12 +43,18 @@ final class AppModel {
         dayBest = db.day == Daily.key() ? db.m : 0
         session.skinHex = Skins.all[skin].hex
         session.onFinish = { [weak self] s in self?.runEnded(s) }
+        session.onMultiplayerEnd = { [weak self] win in self?.mpRunEnded(win) }
+        session.onFrame = { g in Multiplayer.shared.sendRace(g) }
+        Multiplayer.shared.onBegin = { [weak self] in self?.mpBeginRace() }
+        Multiplayer.shared.onBackToLobby = { [weak self] in self?.mpShowLobby() }
         soundOn = AudioEngine.shared.soundOn
     }
 
     // MARK: navigation
 
     func showTitle() {
+        if Multiplayer.shared.phase != .off { Multiplayer.shared.leave() }
+        session.multiplayer = false; mpBanner = nil
         if !session.isDemo { session.startDemo() }
         AudioEngine.shared.bgm(.title); AudioEngine.shared.duck(false); AudioEngine.shared.draw(false)
         screen = .title
@@ -70,6 +79,7 @@ final class AppModel {
     func playEndless() { result = nil; session.start(.endless(seed: Daily.key())); screen = .playing }
     func quit() {
         session.quitRun()
+        if session.multiplayer { showTitle(); return }
         if let n = session.stageIndex { showSelect(ex: n >= Self.NC) } else { showTitle() }
     }
     /// Revive: free for "Remove Ads" buyers (and when no ad could be loaded), otherwise after a rewarded ad.
@@ -88,6 +98,56 @@ final class AppModel {
             go()
         }
     }
+    // MARK: multiplayer (みんなで遊ぶ)
+
+    func openMultiplayer() {
+        if !session.isDemo { session.startDemo() }
+        screen = .mpHome
+    }
+    func mpCreate() { Multiplayer.shared.stage = min(Multiplayer.shared.stage, firstOpenStage()); Multiplayer.shared.create(); screen = .mpLobby }
+    func mpJoin(_ code: String) { Multiplayer.shared.join(code: code, host: false); screen = .mpLobby }
+    private func firstOpenStage() -> Int { (0..<Self.NALL).last(where: { hostCanPick($0) }) ?? 0 }
+    /// the host chooses among stages it has opened (EX only with the EX Pack); guests play whatever the host picks
+    func hostCanPick(_ n: Int) -> Bool { n < Self.NC ? unlocked(n) : Purchases.shared.exPack }
+    func mpShowLobby() {
+        session.multiplayer = false
+        mpBanner = nil
+        if !session.isDemo { session.startDemo() }
+        AudioEngine.shared.bgm(.title); AudioEngine.shared.duck(false)
+        screen = .mpLobby
+    }
+    private func mpBeginRace() {
+        result = nil
+        session.multiplayer = true
+        session.start(.course(Multiplayer.shared.stage))
+        session.lockForCountdown()
+        screen = .playing
+        Task { @MainActor in
+            for n in [3, 2, 1] { mpBanner = "\(n)"; try? await Task.sleep(nanoseconds: 1_000_000_000) }
+            mpBanner = nil
+            guard Multiplayer.shared.phase == .race else { return }
+            mpT0 = Date()
+            session.startRunning()
+            AudioEngine.shared.se(.start, vol: 0.45)
+        }
+    }
+    private func mpRunEnded(_ win: Bool) {
+        let mp = Multiplayer.shared
+        if win {
+            mp.finished(time: Date().timeIntervalSince(mpT0))
+            screen = .mpResults
+            return
+        }
+        mp.died()
+        Task { @MainActor in   // back on the road 2 s later, a little before the spot
+            for n in [2, 1] { mpBanner = String(localized: "復活まで \(n)"); try? await Task.sleep(nanoseconds: 1_000_000_000) }
+            mpBanner = nil
+            guard mp.phase == .race, session.multiplayer else { return }
+            session.multiplayerRespawn()
+            AudioEngine.shared.duck(false)
+        }
+    }
+
     func openEx() {
         if Purchases.shared.exPack { showSelect(ex: true) } else {
             if !session.isDemo { session.startDemo() }

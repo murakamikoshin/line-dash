@@ -54,10 +54,8 @@ struct TitleView: View {
                 .pencil(.yellow, height: landscape ? 48 : 64, font: landscape ? 19 : 22, shadow: 4)
             HStack(spacing: 8) {
                 Button("エンドレス") { tap(); model.showEndless() }.pencil(.plain, height: landscape ? 40 : 48, shadow: 4)
-                Button { } label: {
-                    VStack(spacing: 0) { Text("みんなで"); Text("準備中").font(Theme.font(10, black: false)) }
-                }
-                .pencil(.plain, height: landscape ? 40 : 48, shadow: 4).disabled(true)
+                Button("みんなで") { tap(); model.openMultiplayer() }
+                    .pencil(.plain, height: landscape ? 40 : 48, shadow: 4)
             }
             .padding(.top, 14)
             Button("EXステージ") { tap(); model.openEx() }

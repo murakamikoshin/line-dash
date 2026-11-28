@@ -27,10 +27,14 @@ struct RootView: View {
                     case .settings: SettingsView()
                     case .result: ResultView()
                     case .exShop: ExShopView()
+                    case .mpHome: MPHomeView()
+                    case .mpLobby: MPLobbyView()
+                    case .mpResults: MPResultsView()
                     case .playing: EmptyView()
                     }
                 }
                 .transition(.opacity)
+                if let b = model.mpBanner { MPBanner(text: b) }
                 if AdsService.shared.showTrackingPrimer { TrackingPrimerView() }
             }
         }
@@ -59,7 +63,9 @@ struct GameCanvas: View {
                     MainActor.assumeIsolated {
                         session.resize(size)
                         session.tick(tl.date.timeIntervalSinceReferenceDate)
-                        GameRenderer(s: session, now: tl.date.timeIntervalSinceReferenceDate, dyingStart: session.dyingStart).draw(&ctx, size: size)
+                        var r = GameRenderer(s: session, now: tl.date.timeIntervalSinceReferenceDate, dyingStart: session.dyingStart)
+                        if session.multiplayer { r.ghosts = Multiplayer.shared.ghostsForDrawing(mySkinFamily: Skins.all[Store.shared.skin].family) }
+                        r.draw(&ctx, size: size)
                     }
                 }
                 TouchLayer(session: session)

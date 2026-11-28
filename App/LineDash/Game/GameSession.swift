@@ -61,6 +61,11 @@ final class GameSession {
 
     /// Called when a run ends and the result card should appear.
     var onFinish: ((GameSession) -> Void)?
+    // multiplayer: no rival, no result card; the room controller decides what happens after a goal or a death
+    var multiplayer = false
+    private(set) var touchLocked = false          // countdown / waiting to respawn
+    var onMultiplayerEnd: ((Bool) -> Void)?       // true = reached the goal
+    var onFrame: ((Game) -> Void)?                // after every display frame of a play
     var calm: Bool { UIAccessibility.isReduceMotionEnabled }
     var skinHex: UInt32? = nil
 
@@ -109,7 +114,7 @@ final class GameSession {
         switch m {
         case .course(let n):
             g = Game(.stage(n))
-            if let rv = g.c.secs[0].rival { g2 = Game(.stage(n)); bot2 = Bot(rival: rv) }
+            if !multiplayer, let rv = g.c.secs[0].rival { g2 = Game(.stage(n)); bot2 = Bot(rival: rv) }
             AudioEngine.shared.bgm(n >= Stages.normalCount ? .ex : n >= 30 ? .stage2 : .stage1)
         case .endless(let seed):
             if endlessCourse?.seed != seed { endlessCourse = (seed, Builder.buildCourse(.endless(seed: Double(seed)))) }
@@ -136,6 +141,17 @@ final class GameSession {
         AudioEngine.shared.duck(false)
     }
 
+    /// multiplayer: hold the start until the countdown ends, then everyone runs at once
+    func lockForCountdown() { touchLocked = true; showHint = false }
+    func startRunning() { touchLocked = false; showHint = false; if phase == .ready { phase = .run } }
+    /// multiplayer: back on the road a little before the death, waiting for the next touch
+    func multiplayerRespawn() {
+        runnerHidden = false
+        g.respawn()
+        pen = nil; penTouch = nil; touchLocked = false
+        phase = .ready; showHint = true
+    }
+
     func quitRun() {
         AudioEngine.shared.draw(false)
         pen = nil; penTouch = nil
@@ -145,7 +161,7 @@ final class GameSession {
     // MARK: - input (screen points)
 
     func touchBegan(_ id: ObjectIdentifier, _ p: CGPoint) {
-        guard phase == .ready || phase == .run, penTouch == nil else { return }
+        guard phase == .ready || phase == .run, penTouch == nil, !touchLocked else { return }
         penTouch = id; pen = p; penOk = true
         if phase == .ready { phase = .run; showHint = false; AudioEngine.shared.se(.start, vol: 0.45) }
     }
@@ -233,6 +249,7 @@ final class GameSession {
             pops.removeAll { $0.t >= 50 }
         }
         // darkness fades in/out
+        if phase != .demo { onFrame?(g) }
         let target: Double = (phase != .demo && g.section.dark != 0 && phase != .over) ? 1 : 0
         darkA += (target - darkA) * 0.08
         stepParticles()
@@ -271,6 +288,12 @@ final class GameSession {
         guard phase != .over else { return }
         phase = .over
         AudioEngine.shared.draw(false)
+        if multiplayer {
+            let win = g.over?.win == true
+            if !win { touchLocked = true }
+            DispatchQueue.main.async { [weak self] in self?.onMultiplayerEnd?(win) }
+            return
+        }
         AudioEngine.shared.duck(true)
         // called from inside the frame's drawing: hand the result to the UI on the next run loop turn
         DispatchQueue.main.async { [weak self] in if let self { self.onFinish?(self) } }

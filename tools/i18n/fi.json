@@ -126,5 +126,7 @@
   "重力強め": "Vahva painovoima",
   "音を出す": "Ääni päälle",
   "音を消す": "Mykistä",
-  "（復活あり：タイムは記録されない）": " (elvytetty: aikaa ei tallenneta)"
+  "（復活あり：タイムは記録されない）": " (elvytetty: aikaa ei tallenneta)",
+  "この端末では、みんなで遊ぶが制限されています": "”Pelaa yhdessä” on rajoitettu tällä laitteella.",
+  "ホストが部屋を抜けました": "Isäntä poistui huoneesta."
 }

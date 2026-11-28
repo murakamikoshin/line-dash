@@ -126,5 +126,7 @@
   "重力強め": "Gravidade forte",
   "音を出す": "Ativar som",
   "音を消す": "Silenciar",
-  "（復活あり：タイムは記録されない）": " (revivido: tempo não registrado)"
+  "（復活あり：タイムは記録されない）": " (revivido: tempo não registrado)",
+  "この端末では、みんなで遊ぶが制限されています": "\"Jogar juntos\" está restrito neste dispositivo.",
+  "ホストが部屋を抜けました": "O anfitrião saiu da sala."
 }

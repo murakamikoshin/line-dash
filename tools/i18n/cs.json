@@ -126,5 +126,7 @@
   "重力強め": "Silná gravitace",
   "音を出す": "Zapnout zvuk",
   "音を消す": "Ztlumit",
-  "（復活あり：タイムは記録されない）": " (s oživením: čas se nepočítá)"
+  "（復活あり：タイムは記録されない）": " (s oživením: čas se nepočítá)",
+  "この端末では、みんなで遊ぶが制限されています": "„Hrát společně“ je na tomto zařízení omezeno.",
+  "ホストが部屋を抜けました": "Hostitel opustil místnost."
 }

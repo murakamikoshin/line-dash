@@ -126,5 +126,7 @@
  "重力強め": "Heavy gravity",
  "音を出す": "Sound on",
  "音を消す": "Mute",
- "（復活あり：タイムは記録されない）": " (revived: time not recorded)"
+ "（復活あり：タイムは記録されない）": " (revived: time not recorded)",
+ "この端末では、みんなで遊ぶが制限されています": "Multiplayer is restricted on this device.",
+ "ホストが部屋を抜けました": "The host left the room."
 }

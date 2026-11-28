@@ -105,6 +105,8 @@ N = {
     "広告を見て復活（1回だけ）": "result button: watch a rewarded video ad to revive, once per run",
     "許可すると、あなたに合った広告が表示されやすくなります。許可しなくても、すべての機能で遊べます。": "iOS tracking permission dialog text (NSUserTrackingUsageDescription). Neutral, no pressure",
     "リプレイの動画を写真に保存します。": "iOS permission text for saving replay videos to the photo library",
+    "この端末では、みんなで遊ぶが制限されています": "multiplayer: Screen Time / parental settings block multiplayer",
+    "ホストが部屋を抜けました": "multiplayer: shown to guests when the host disconnects",
     "くろ": "colour name: black", "あお": "colour: blue", "みどり": "colour: green",
     "むらさき": "colour: purple", "オレンジ": "colour: orange", "ピンク": "colour: pink",
 }

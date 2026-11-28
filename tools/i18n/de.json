@@ -126,5 +126,7 @@
   "重力強め": "Starke Schwerkraft",
   "音を出す": "Ton an",
   "音を消す": "Stumm",
-  "（復活あり：タイムは記録されない）": " (wiederbelebt: Zeit nicht gewertet)"
+  "（復活あり：タイムは記録されない）": " (wiederbelebt: Zeit nicht gewertet)",
+  "この端末では、みんなで遊ぶが制限されています": "„Zusammen spielen“ ist auf diesem Gerät eingeschränkt.",
+  "ホストが部屋を抜けました": "Der Host hat den Raum verlassen."
 }

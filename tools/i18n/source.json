@@ -110,6 +110,11 @@
   "note": "colour name: black"
  },
  {
+  "key": "この端末では、みんなで遊ぶが制限されています",
+  "en": "Multiplayer is restricted on this device.",
+  "note": "multiplayer: Screen Time / parental settings block multiplayer"
+ },
+ {
   "key": "つながらなかった。もう一度ためしてください",
   "en": "Couldn't connect. Please try again.",
   "note": "multiplayer error"
@@ -318,6 +323,11 @@
   "key": "ホストがいない",
   "en": "No host in this room",
   "note": "multiplayer lobby message"
+ },
+ {
+  "key": "ホストが部屋を抜けました",
+  "en": "The host left the room.",
+  "note": "multiplayer: shown to guests when the host disconnects"
  },
  {
   "key": "ホストの操作を待ってる",

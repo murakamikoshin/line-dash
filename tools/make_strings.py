@@ -72,6 +72,8 @@ T = {
     "広告を見て復活（1回だけ）": "Watch an ad to revive (once)",
     "許可すると、あなたに合った広告が表示されやすくなります。許可しなくても、すべての機能で遊べます。": "If you allow this, ads are more likely to match your interests. You can play everything either way.",
     "リプレイの動画を写真に保存します。": "Saves your replay videos to Photos.",
+    "この端末では、みんなで遊ぶが制限されています": "Multiplayer is restricted on this device.",
+    "ホストが部屋を抜けました": "The host left the room.",
     "くろ": "Black", "あお": "Blue", "みどり": "Green", "むらさき": "Purple", "オレンジ": "Orange", "ピンク": "Pink",
 }
 

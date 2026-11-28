@@ -126,5 +126,7 @@
   "重力強め": "Güçlü yerçekimi",
   "音を出す": "Sesi aç",
   "音を消す": "Sesi kapat",
-  "（復活あり：タイムは記録されない）": " (canlandı: süre kaydedilmez)"
+  "（復活あり：タイムは記録されない）": " (canlandı: süre kaydedilmez)",
+  "この端末では、みんなで遊ぶが制限されています": "Birlikte Oyna bu cihazda kısıtlanmış.",
+  "ホストが部屋を抜けました": "Oda sahibi odadan ayrıldı."
 }

@@ -26,10 +26,12 @@ struct RootView: View {
                     case .endless: EndlessView()
                     case .settings: SettingsView()
                     case .result: ResultView()
+                    case .exShop: ExShopView()
                     case .playing: EmptyView()
                     }
                 }
                 .transition(.opacity)
+                if AdsService.shared.showTrackingPrimer { TrackingPrimerView() }
             }
         }
         .onChange(of: scenePhase) { _, p in

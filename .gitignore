@@ -11,3 +11,5 @@ GoogleService-Info.plist
 store/hi/
 __pycache__/
 store/out/
+LineDashLocal.xcodeproj/
+.local-project.yml

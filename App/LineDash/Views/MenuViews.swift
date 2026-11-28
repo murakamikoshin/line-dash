@@ -60,7 +60,7 @@ struct TitleView: View {
                 .pencil(.plain, height: landscape ? 40 : 48, shadow: 4).disabled(true)
             }
             .padding(.top, 14)
-            Button("EXステージ") { tap(); model.showSelect(ex: true) }
+            Button("EXステージ") { tap(); model.openEx() }
                 .pencil(.dark, height: landscape ? 40 : 48, shadow: 4).padding(.top, landscape ? 8 : 14)
             Text("クリア \(model.clearedCount) / \(AppModel.NC)　/　エンドレス最高 \(model.endlessBest) m")
                 .font(Theme.font(landscape ? 12 : 14, black: false)).foregroundStyle(Theme.sub)
@@ -232,17 +232,17 @@ struct ResultView: View {
                     if r.endless { RankingView(reloadKey: model.rankingReload) }
                     VStack(spacing: 8) {
                         if r.endless {
-                            Button("もう一回") { tap(); model.playEndless() }.pencil(.yellow)
-                            Button("タイトルへ") { tap(); model.showTitle() }.pencil(.plain)
+                            Button("もう一回") { tap(); model.leaveResult { model.playEndless() } }.pencil(.yellow)
+                            Button("タイトルへ") { tap(); model.leaveResult { model.showTitle() } }.pencil(.plain)
                         } else if let st = r.stage {
                             if r.win {
-                                if r.hasNext { Button("次のステージへ") { tap(); model.play(stage: st + 1) }.pencil(.yellow) }
-                                Button("もう一回") { tap(); model.play(stage: st) }.pencil(.plain)
+                                if r.hasNext { Button("次のステージへ") { tap(); model.leaveResult { model.play(stage: st + 1) } }.pencil(.yellow) }
+                                Button("もう一回") { tap(); model.leaveResult { model.play(stage: st) } }.pencil(.plain)
                             } else {
-                                Button("もう一回") { tap(); model.play(stage: st) }.pencil(.yellow)
-                                if r.canRevive { Button("復活する（1回だけ）") { tap(); model.revive() }.pencil(.plain) }
+                                Button("もう一回") { tap(); model.leaveResult { model.play(stage: st) } }.pencil(.yellow)
+                                if r.canRevive { Button(Purchases.shared.removeAds ? "復活する（1回だけ）" : "広告を見て復活（1回だけ）") { tap(); model.revive() }.pencil(.plain) }
                             }
-                            Button("ステージ選択") { tap(); model.showSelect(ex: st >= AppModel.NC) }.pencil(.plain)
+                            Button("ステージ選択") { tap(); model.leaveResult { model.showSelect(ex: st >= AppModel.NC) } }.pencil(.plain)
                         }
                     }
                     .padding(.top, 8)
@@ -310,10 +310,7 @@ struct SettingsView: View {
                 }
                 .padding(.top, 6)
                 Text("ショップ").font(Theme.font(14, black: false)).foregroundStyle(Theme.sub).padding(.top, 14)
-                HStack(spacing: 8) {
-                    Button("広告を消す") {}.pencil(.plain).disabled(true)
-                    Button("EXパック") {}.pencil(.plain).disabled(true)
-                }
+                ShopButtons()
                 Text("フォント：Zen Maru Gothic（SIL Open Font License 1.1）").font(Theme.font(10, black: false)).foregroundStyle(Theme.sub).padding(.top, 14)
             }
             .padding(20)

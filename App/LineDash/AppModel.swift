@@ -6,7 +6,7 @@ import LineDashCore
 @MainActor
 @Observable
 final class AppModel {
-    enum Screen: Equatable { case title, select(ex: Bool), endless, settings, playing, result }
+    enum Screen: Equatable { case title, select(ex: Bool), endless, settings, playing, result, exShop }
 
     var screen: Screen = .title
     let session = GameSession()
@@ -72,7 +72,28 @@ final class AppModel {
         session.quitRun()
         if let n = session.stageIndex { showSelect(ex: n >= Self.NC) } else { showTitle() }
     }
-    func revive() { result = nil; session.revive(); screen = .playing }
+    /// Revive: free for "Remove Ads" buyers (and when no ad could be loaded), otherwise after a rewarded ad.
+    func revive() {
+        Task { @MainActor in
+            if !Purchases.shared.removeAds && AdsService.shared.rewardedReady {
+                guard await AdsService.shared.showRewarded() else { return }
+            }
+            result = nil; session.revive(); screen = .playing
+        }
+    }
+    /// Leaving a result card: an interstitial may play first (every few deaths), then `go` runs.
+    func leaveResult(_ go: @escaping () -> Void) {
+        Task { @MainActor in
+            await AdsService.shared.showInterstitialIfDue()
+            go()
+        }
+    }
+    func openEx() {
+        if Purchases.shared.exPack { showSelect(ex: true) } else {
+            if !session.isDemo { session.startDemo() }
+            screen = .exShop
+        }
+    }
     func toggleSound() { AudioEngine.shared.soundOn.toggle(); soundOn = AudioEngine.shared.soundOn }
 
     // MARK: progress
@@ -128,6 +149,7 @@ final class AppModel {
             DailyNotice.afterEndlessRun()
             result = RunResult(title: Self.deathText(o.why), big: "\(m) m", sub: sub, win: false, canRevive: false, hasNext: false, endless: true, stage: nil)
         }
+        AdsService.shared.countRun(died: o.win == false)
         screen = .result
     }
 

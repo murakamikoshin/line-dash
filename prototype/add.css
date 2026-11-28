@@ -1,0 +1,15 @@
+.mpc{position:fixed;left:0;right:0;top:34%;text-align:center;font-weight:900;font-size:56px;line-height:1.1;pointer-events:none;text-shadow:3px 3px 0 #fff,-3px -3px 0 #fff,3px -3px 0 #fff,-3px 3px 0 #fff}
+.mpc[hidden]{display:none}
+.code{font-size:44px;font-weight:900;letter-spacing:.18em;line-height:1.1;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+select{font:900 17px "Zen Maru Gothic",system-ui,sans-serif;min-height:48px;width:100%;border:3px solid var(--pencil);border-radius:12px;padding:0 12px;margin-top:8px;background:#fff;color:#24242c}
+.sw{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.sw button{width:auto;flex:1 0 30%;min-height:44px;margin:0;padding:0 4px;font-size:13px;white-space:nowrap;background:#fff;display:flex;align-items:center;justify-content:center;gap:6px}
+.sw button.on{background:var(--coin)}
+.sw i{width:14px;height:14px;border-radius:50%;border:2px solid var(--pencil);flex:none}
+.grid button.half{background:repeating-linear-gradient(135deg,#fff 0 6px,#ffe98a 6px 12px)}
+.grid button.ex.half{color:#24242c}
+.bar.pop{animation:barpop .35s}
+@keyframes barpop{40%{transform:scale(1.05,1.9)}}
+.grid button.fresh{animation:tilepop .7s .15s backwards}
+@keyframes tilepop{0%{transform:scale(.55);background:#fff}55%{transform:scale(1.18)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.bar.pop,.grid button.fresh{animation:none}}

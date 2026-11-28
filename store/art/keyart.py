@@ -189,7 +189,7 @@ def sprinter(s0, th):
     hip = (0.0, -21.0); neck = (5.6, -36.6); sh = (4.3, -32.6); head = (8.7, -46.0)
     rear = [hip, (-8.4, -12.6), (-19.4, -9.2)]
     front = [hip, (11.6, -18.6), (16.4, -6.4)]
-    back_arm = [sh, (-5.6, -29.4), (-10.8, -36.6)]
+    back_arm = [sh, (-6.2, -30.4), (-11.6, -22.6)]     # elbow back, forearm swinging down
     front_arm = [sh, (11.4, -27.6), (16.8, -35.2)]
     r_ = th - 2                                   # frame rotation => a couple of degrees of extra forward lean on the page
     fx, fy = rot(front[2], r_)

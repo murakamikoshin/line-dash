@@ -21,7 +21,7 @@ def run():
     hip = (0.0, -21.0); neck = (5.6, -36.6); sh = (4.3, -32.6)
     s = [dashes([(-35, -22, -34), (-41, -20, -25.5), (-36, -23, -17)])]
     s.append(f'<path d="M2.6,-37.6 C-5,-45 -11,-35.5 -18,-40.5 S-27.5,-45.4 -33,-40.6" stroke="{RED}" stroke-width="4.3"/>')
-    s.append(f'<g stroke="{INK}" stroke-width="4">' + pl([sh, (-5.6, -29.4), (-10.8, -36.6)]) + pl([hip, (-8.4, -12.6), (-19.4, -9.2)]) + pl([hip, neck])
+    s.append(f'<g stroke="{INK}" stroke-width="4">' + pl([sh, (-6.2, -30.4), (-11.6, -22.6)]) + pl([hip, (-8.4, -12.6), (-19.4, -9.2)]) + pl([hip, neck])
              + pl([hip, (11.6, -18.6), (16.4, -6.4)]) + pl([sh, (11.4, -27.6), (16.8, -35.2)]) + '</g>')
     s.append(f'<circle cx="8.7" cy="-46" r="8" fill="#fff" stroke="{INK}" stroke-width="4"/>')
     s.append(f'<g stroke="{INK}" stroke-width=".9"><path d="M-22.6,-12.6 q-4.4,2.2 -5.4,7"/><path d="M-25.6,-7 q-3,1.8 -3.6,5.2"/></g>')

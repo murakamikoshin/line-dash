@@ -49,6 +49,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-of
 #title[hidden]{display:none}
 .tTop{text-align:center}
 .snd{position:fixed;top:calc(env(safe-area-inset-top) + 12px);right:12px;width:44px;height:44px;min-height:0;padding:0;margin:0;display:grid;place-items:center;pointer-events:auto;box-shadow:3px 3px 0 var(--pencil)}
+.snd svg{display:block}.snd .x{display:none}.snd.off .w{display:none}.snd.off .x{display:block}
 .tTop h1{font-size:clamp(32px,11.5vw,64px);white-space:nowrap;margin:0;transform:rotate(-2deg);text-shadow:3px 3px 0 #fff,-3px -3px 0 #fff,3px -3px 0 #fff,-3px 3px 0 #fff,5px 5px 0 var(--coin)}
 .tTop p{margin:14px 0 0;font-weight:900;font-size:15px;background:#fff;display:inline-block;padding:2px 10px;border-radius:8px}
 .tBtns{width:100%;max-width:400px;pointer-events:auto}
@@ -132,7 +133,7 @@ ol li.me{color:var(--red)}
 <div class="hint" id="hint" hidden><span>なぞるとスタート。指は離してもOK</span></div>
 
 <div class="ov" id="title">
-  <button id="snd" class="plain snd"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/></svg></button>
+  <button id="snd" class="plain snd"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11"/><path class="x" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button>
   <div class="tTop"><h1>ラインダッシュ</h1></div>
   <div class="tBtns">
     <button id="goSolo" class="bigBtn">ステージ選択へ</button>
@@ -191,6 +192,60 @@ addEventListener('resize',resize);resize();
 
 // ---------- title / course select ----------
 const NC=LD.NORMAL,NALL=LD.SECTIONS.length;
+
+// ---------- audio: bgm (one motif, five arrangements) + se ----------
+const AU=(()=>{
+ const PAD=.5,LEN={title:38.4,stage1:46.82927,stage2:48,ex:40.42104,endless1:60,endless2:60,endless3:60,endless4:60},ENDL=['endless1','endless2','endless3','endless4'],XF=3.75;
+ const SES=['button','start','draw_loop','gameover','goal','hopping','ink_get','land','transform'];
+ let ac=null,master,bgmG,seG,raw={},seBuf={},cur=null,curKey=null,want=null,on=store.get('sound',true),drawG=null,tok=0,last={},olds=[],seq=null;
+ const load=f=>raw[f]||(raw[f]=fetch('audio/'+f).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).catch(()=>null));
+ const dec=ab=>new Promise(res=>{try{const p=ac.decodeAudioData(ab.slice(0),res,()=>res(null));if(p&&p.catch)p.catch(()=>res(null));}catch(e){res(null);}});
+ function init(){
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+  ac=new AC();master=ac.createGain();master.gain.value=on?1:0;master.connect(ac.destination);
+  bgmG=ac.createGain();bgmG.gain.value=.4;bgmG.connect(master);seG=ac.createGain();seG.gain.value=.8;seG.connect(master);
+  SES.forEach(n=>load('se_'+n+'.wav').then(ab=>ab&&dec(ab)).then(b=>{if(!b)return;seBuf[n]=b;
+   if(n==='draw_loop'){const s=ac.createBufferSource();s.buffer=b;s.loop=true;drawG=ac.createGain();drawG.gain.value=0;s.connect(drawG);drawG.connect(seG);s.start();}}));
+  return true;
+ }
+ function unlock(){try{if(!ac&&!init())return;if(ac.state==='suspended'&&!document.hidden)ac.resume();if(want&&want!==curKey)bgm(want);}catch(e){}}
+ const mk=(buf,f)=>{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=buf;s.loop=true;s.loopStart=PAD;s.loopEnd=PAD+LEN[f];s.connect(g);g.connect(bgmG);return{s,g};};
+ async function bgm(key){
+  want=key;if(!ac||key===curKey)return;curKey=key;const my=++tok;seq=null;
+  for(const o of olds.splice(0).concat(cur?[cur]:[])){try{o.g.gain.cancelScheduledValues(ac.currentTime);o.g.gain.setTargetAtTime(0,ac.currentTime,.08);o.s.stop(ac.currentTime+.5);}catch(e){}}cur=null;
+  const f=key==='endless'?ENDL[0]:key,ab=await load(f+'.mp3');const buf=ab&&my===tok?await dec(ab):null;
+  if(my!==tok)return;if(!buf){curKey=null;return;}
+  const n=mk(buf,f),t=ac.currentTime;n.g.gain.value=0;n.g.gain.setTargetAtTime(1,t,.05);n.s.start(t,PAD);cur=n;
+  if(key==='endless')seq={i:0,t0:t,tok:my,busy:false};
+ }
+ // endless: every loop (1 minute) the next tune fades in over the last two bars. All four share tempo, scale, beat and
+ // ending chord, and the new one starts in step, so it sounds like one piece moving on.
+ async function tick(){
+  if(!seq||seq.busy||seq.tok!==tok||!cur)return;const q=seq,f0=ENDL[q.i],at=q.t0+LEN[f0]-XF;
+  if(ac.currentTime<at-12)return;q.busy=true;
+  const f=ENDL[(q.i+1)%ENDL.length],ab=await load(f+'.mp3'),buf=ab&&q.tok===tok?await dec(ab):null;
+  if(q.tok!==tok||seq!==q)return;
+  if(!buf||ac.currentTime>at-.1){q.t0+=LEN[f0];q.busy=false;return;}   // not ready in time: stay on this tune one more round
+  const n=mk(buf,f),o=cur;n.g.gain.setValueAtTime(0,at);n.g.gain.linearRampToValueAtTime(1,at+XF);n.s.start(at,PAD+LEN[f]-XF);
+  o.g.gain.cancelScheduledValues(at);o.g.gain.setValueAtTime(1,at);o.g.gain.linearRampToValueAtTime(0,at+XF);o.s.stop(at+XF+.1);
+  olds.push(o);o.s.onended=()=>{const k=olds.indexOf(o);if(k>=0)olds.splice(k,1);};
+  cur=n;seq={i:(q.i+1)%ENDL.length,t0:q.t0+LEN[f0],tok:q.tok,busy:false};
+ }
+ setInterval(()=>{try{if(ac)tick();}catch(e){}},400);
+ function se(n,vol,rate,gap){
+  if(!ac||!on||!seBuf[n])return;const t=ac.currentTime;if(gap&&t-(last[n]||-9)<gap)return;last[n]=t;
+  const s=ac.createBufferSource(),g=ac.createGain();s.buffer=seBuf[n];if(rate)s.playbackRate.value=rate;g.gain.value=vol==null?1:vol;s.connect(g);g.connect(seG);s.start();
+ }
+ const draw=a=>{if(drawG)drawG.gain.setTargetAtTime(a?.09:0,ac.currentTime,a?.02:.05);};
+ const duck=b=>{if(ac)bgmG.gain.setTargetAtTime(b?.15:.4,ac.currentTime,.15);};
+ function setOn(v){on=v;store.set('sound',v);if(ac)master.gain.setTargetAtTime(v?1:0,ac.currentTime,.03);}
+ for(const ev of['pointerdown','pointerup','touchend','click','keydown'])addEventListener(ev,unlock,true);
+ document.addEventListener('visibilitychange',()=>{if(!ac)return;try{document.hidden?ac.suspend():ac.resume();}catch(e){}});
+ // set up and decode before the first tap, so the music starts the moment the browser allows sound
+ try{if(init()){ac.resume().catch(()=>{});setTimeout(()=>Object.keys(LEN).forEach(k=>load(k+'.mp3')),600);}}catch(e){}
+ return{bgm,se,draw,duck,setOn,get on(){return on;}};
+})();
+const bgmFor=(m,n)=>m==='endless'?'endless':n>=NC?'ex':n>=30?'stage2':'stage1';
 const allClear=()=>{for(let i=0;i<NC;i++)if(cleared[i]==null)return false;return true;};
 const unlocked=n=>n===0||n>=NC||cleared[n-1]!=null;   // EX stages are a separate (paid) pack: always open
 const sname=n=>n<NC?'ステージ'+(n+1):'EX'+(n-NC+1);
@@ -207,10 +262,10 @@ function demoStep(){
  LD.step(g,{x,y:k*(70*Math.sin(x/260)+30*Math.sin(x/97+1))});
  if(g.over)startDemo();
 }
-function showTitle(){state='title';startDemo();hideAll();$('title').hidden=false;
+function showTitle(){state='title';startDemo();hideAll();$('title').hidden=false;AU.bgm('title');AU.duck(false);AU.draw(false);
  const n=Object.keys(cleared).filter(k=>k<NC).length;$('bests').textContent=`クリア ${n} / ${NC}　/　エンドレス最高 ${bests.endless||0} m`;}
 let selEx=false;
-function showSelect(ex){if(typeof ex==='boolean')selEx=ex;state='title';if(!g||!g.demo)startDemo();hideAll();$('select').hidden=false;
+function showSelect(ex){if(typeof ex==='boolean')selEx=ex;state='title';AU.bgm('title');AU.duck(false);AU.draw(false);if(!g||!g.demo)startDemo();hideAll();$('select').hidden=false;
  const pages=$('pages');pages.innerHTML='';$('selTitle').textContent=selEx?'EXステージ':'ステージ選択';
  // world 1 = stages 1-30; world 2 (31-60) slides in from the right once stage 30 is cleared
  const groups=selEx?[[NC,NALL]]:(cleared[29]!=null?[[0,30],[30,NC]]:[[0,30]]);
@@ -226,13 +281,15 @@ function showSelect(ex){if(typeof ex==='boolean')selEx=ex;state='title';if(!g||!
   const next=Object.keys(cleared).filter(k=>k<NC).length>=30?1:0;pages.scrollLeft=next?pages.clientWidth:0;upd();}
  $('selInfo').textContent=selEx?'':groups.length>1?'横にスクロールすると31〜60':'クリアすると次のステージが開く。黄色はクリア済み';
 }
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('button'))AU.se('button',.45);},true);
+const sndIcon=()=>{$('snd').classList.toggle('off',!AU.on);$('snd').setAttribute('aria-label',AU.on?'音を消す':'音を出す');};$('snd').onclick=()=>{AU.setOn(!AU.on);sndIcon();};sndIcon();
 $('goSolo').onclick=()=>showSelect(false);$('goEx').onclick=()=>showSelect(true);
 $('selBack').onclick=showTitle;
 $('goEndless').onclick=()=>start('endless',0);
 $('quit').onclick=()=>mode==='course'?showSelect(stage>=NC):showTitle();
 
 function start(m,n){
- mode=m;
+ mode=m;AU.bgm(bgmFor(m,n));AU.duck(false);
  g2=null;bot2=null;
  if(m==='course'){stage=n;g=LD.newGame({stage:n},0);
   const rv=g.c.secs[0].rival;if(rv){g2=LD.newGame({stage:n},0);bot2=makeBot(ARCH[rv.k],LD.rng(rv.s*7919+rv.k.length*31));}}
@@ -248,7 +305,7 @@ function showBanner(z){$('secName').textContent=mode==='course'?sname(stage):'�
 // ---------- input ----------
 const toWorld=p=>({x:cam.x+p.sx/zoom,y:cam.y+p.sy/zoom});
 cv.addEventListener('pointerdown',e=>{e.preventDefault();if(state!=='ready'&&state!=='run')return;cv.setPointerCapture?.(e.pointerId);
- pen={sx:e.clientX,sy:e.clientY,id:e.pointerId,ok:true};if(state==='ready'){state='run';$('hint').hidden=true;}});
+ pen={sx:e.clientX,sy:e.clientY,id:e.pointerId,ok:true};if(state==='ready'){state='run';$('hint').hidden=true;AU.se('start',.45);}});
 cv.addEventListener('pointermove',e=>{if(pen&&e.pointerId===pen.id){pen.sx=e.clientX;pen.sy=e.clientY;}});
 const up=e=>{if(pen&&e.pointerId===pen.id)pen=null;};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
@@ -257,15 +314,16 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&state!=='title')showTitle();
 // ---------- events / result ----------
 function handleEvents(){
  while(evIdx<g.events.length){const ev=g.events[evIdx++];
-  if(ev.type==='form'){showBanner(ev.z);}
-  else if(ev.type==='bonk'){shake=10;pops.push({x:g.R.x,y:g.R.y-60,t:0,txt:'ゴツン!'});}
-  else if(ev.type==='inkout'){pops.push({x:g.R.x+10,y:g.R.y-64,t:0,txt:'インク切れ!',big:true});}
-  else if(ev.type==='coin'){pops.push({x:g.R.x,y:g.R.y-60,t:0,txt:'+インク'});}
+  if(ev.type==='form'){showBanner(ev.z);AU.se('transform',.45);}
+  else if(ev.type==='bonk'){AU.se('land',.7,.8,.12);shake=10;pops.push({x:g.R.x,y:g.R.y-60,t:0,txt:'ゴツン!'});}
+  
+  else if(ev.type==='coin'){AU.se('ink_get',.35);pops.push({x:g.R.x,y:g.R.y-60,t:0,txt:'+インク'});}
  }
 }
 const meters=()=>Math.max(0,Math.round(g.R.x/10));
 function btn(label,fn,plain){const b=document.createElement('button');b.textContent=label;if(plain)b.className='plain';b.onclick=fn;return b;}
 function finish(){
+ AU.draw(false);AU.duck(true);if(g.over.win)AU.se('goal',.55);else if(!/壁/.test(g.over.why||''))AU.se('gameover',.4);
  state='over';pen=null;$('hint').hidden=true;$('banner').hidden=true;
  const o=g.over,body=$('rBody'),btns=$('rBtns');body.innerHTML='';btns.innerHTML='';$('rank').hidden=true;
  const line=(cls,txt)=>{const d=document.createElement('div');d.className=cls;d.textContent=txt;body.appendChild(d);return d;};
@@ -523,11 +581,13 @@ function loop(now){
  const dt=Math.min(.05,(now-prev)/1000);prev=now;
  if(g&&state==='run'){acc+=dt;
   while(acc>=1/60&&state==='run'){acc-=1/60;
-   const T=window.__LD_TEST,p=T&&T.pen?T.pen(g):(pen?toWorld(pen):null);LD.step(g,p);if(pen&&p)pen.ok=p.ok;handleEvents();
+   const T=window.__LD_TEST,p=T&&T.pen?T.pen(g):(pen?toWorld(pen):null);const R0=g.R,air0=R0.seg?-1:R0.air;LD.step(g,p);if(pen&&p)pen.ok=p.ok;handleEvents();
+   if(!g.over){const hf=g.c.secs[LD.form(g)].hop;if(hf){if(air0<0&&!R0.seg)AU.se('hopping',.35,.94+Math.random()*.12,.08);}}
+   AU.draw(!!(pen&&p&&p.ok&&!g.over));
    if(g2&&!g2.over&&(g2.acc=(g2.acc||0)+1/(g.c.secs[0].rival.slow||1.05))>=1){g2.acc-=1;LD.step(g2,botFrame(bot2,g2));if(g2.over&&g2.over.win&&!g.over)g.over={win:false,why:'赤い棒人間に先を越された…',x:g.R.x,zone:0,t:g.t};}
    if(g.over){
     if(/壁/.test(g.over.why||'')){ // show the crash first, then the result
-     state='dying';pen=null;dying={t0:performance.now()};shake=14;pops.push({x:g.R.x+10,y:g.R.y-64,t:0,txt:'ゴンッ!',big:true});
+     state='dying';AU.draw(false);AU.se('gameover',.4);pen=null;dying={t0:performance.now()};shake=14;pops.push({x:g.R.x+10,y:g.R.y-64,t:0,txt:'ゴンッ!',big:true});
      const gg=g;setTimeout(()=>{dying=null;if(state==='dying'&&g===gg)finish();},750);
     }else finish();
     break;}

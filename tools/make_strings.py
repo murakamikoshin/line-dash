@@ -20,7 +20,7 @@ T = {
     "復活する（1回だけ）": "Revive (once)", "インク少なめ": "Less ink", "ステージ選択": "Stages",
     "今日のコース %lld/%lld（朝5時に変わる）　今日のベスト %lld m　/　歴代 %lld m":
         "Today's course %2$lld/%1$lld (changes daily at 5:00 JST)  Today's best %3$lld m  /  All-time %4$lld m",
-    "ステージ選択へ": "Play stages", "ラインダッシュ": "Line Dash", "奈落に落ちた…": "Fell into the abyss…",
+    "ステージ選択へ": "Play stages", "なぞってラン": "Nazotte Run", "奈落に落ちた…": "Fell into the abyss…",
     "次のステージへ": "Next stage", "トゲに刺さった…": "Hit a spike…", "自己ベスト更新！": "New best!",
     "トゲの谷に落ちた…": "Fell into the spike pit…", "全ステージクリア！": "All stages cleared!",
     "天井のトゲに刺さった…": "Hit the spiked ceiling…", "赤い棒人間に先を越された…": "The red runner got there first…",

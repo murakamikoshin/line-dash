@@ -3,7 +3,7 @@ import UserNotifications
 /// "Today's course is ready": one local notification a day. Permission is asked only after the first endless run.
 enum DailyNotice {
     static let hour = 18   // local time; the course itself changes at 5:00 JST
-    static let id = "linedash.daily"
+    static let id = "nazotterun.daily"
 
     static func afterEndlessRun() {
         let c = UNUserNotificationCenter.current()

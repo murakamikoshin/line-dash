@@ -171,6 +171,16 @@
         }
       }
     },
+    "なぞってラン": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        }
+      }
+    },
     "なぞるとスタート。指は離してもOK": {
       "localizations": {
         "en": {
@@ -477,16 +487,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pogo"
-          }
-        }
-      }
-    },
-    "ラインダッシュ": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Line Dash"
           }
         }
       }

@@ -36,12 +36,12 @@ struct TitleView: View {
     private var titleText: some View {
         let size: CGFloat = landscape ? 46 : min(64, max(32, UIScreen.main.bounds.width * 0.115))
         return ZStack {
-            Text("ラインダッシュ").font(Theme.font(size)).foregroundStyle(Theme.coin).offset(x: 5, y: 5)
+            Text("なぞってラン").font(Theme.font(size)).foregroundStyle(Theme.coin).offset(x: 5, y: 5)
             ForEach(0..<4) { i in
-                Text("ラインダッシュ").font(Theme.font(size)).foregroundStyle(.white)
+                Text("なぞってラン").font(Theme.font(size)).foregroundStyle(.white)
                     .offset(x: i % 2 == 0 ? 3 : -3, y: i < 2 ? 3 : -3)
             }
-            Text("ラインダッシュ").font(Theme.font(size)).foregroundStyle(Theme.pencil)
+            Text("なぞってラン").font(Theme.font(size)).foregroundStyle(Theme.pencil)
         }
         .lineLimit(1).fixedSize()
         .rotationEffect(.degrees(-2))

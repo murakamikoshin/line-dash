@@ -118,7 +118,7 @@ final class AudioEngine {
     private var cache: [String: Track] = [:]
     private var cacheOrder: [String] = []
     private var waiters: [String: [(Track?) -> Void]] = [:]
-    private let decodeQueue = DispatchQueue(label: "linedash.audio.decode", qos: .userInitiated)
+    private let decodeQueue = DispatchQueue(label: "nazotterun.audio.decode", qos: .userInitiated)
     private var timer: DispatchSourceTimer?
     private var timerInterval = 0.0
     private var lastTick = 0.0

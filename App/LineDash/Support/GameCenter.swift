@@ -8,8 +8,8 @@ import Observation
 @Observable
 final class GameCenter {
     static let shared = GameCenter()
-    static let dailyID = "linedash.endless.daily"
-    static let allTimeID = "linedash.endless.alltime"
+    static let dailyID = "nazotterun.endless.daily"
+    static let allTimeID = "nazotterun.endless.alltime"
     /// Longest possible endless run is ~15,000 m (100 sections); anything far beyond is not a real score.
     static let maxMeters = 20_000
 

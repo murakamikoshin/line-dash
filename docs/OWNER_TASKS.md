@@ -1,4 +1,4 @@
-# Koshin にお願いする作業（ラインダッシュ）
+# Koshin にお願いする作業（なぞってラン）
 
 上から順に進めると、TestFlight で遊べるようになります。ブラウザの操作は Claude が直前まで開けるので、ログインのところだけお願いします。
 
@@ -6,10 +6,10 @@
 1. https://appstoreconnect.apple.com/apps を開き、左上の「＋」→「新規 App」を押す。
 2. 入力する内容：
    - プラットフォーム：iOS
-   - 名前：仮で「ラインダッシュ」（後で変えられる。名前の候補は下の「名前について」を参照）
+   - 名前：なぞってラン（英語は Nazotte Run）
    - プライマリ言語：日本語
-   - バンドルID：`com.koshin.linedash`（一覧に無ければ、developer.apple.com の Identifiers で「＋」→ App IDs → 説明「LineDash」、Bundle ID「com.koshin.linedash」、Capabilities で **Game Center** に印を付けて登録）
-   - SKU：`linedash`
+   - バンドルID：`com.koshin.nazotterun`（一覧に無ければ、developer.apple.com の Identifiers で「＋」→ App IDs → 説明「NazotteRun」、Bundle ID「com.koshin.nazotterun」、Capabilities で **Game Center** に印を付けて登録）
+   - SKU：`nazotterun`
 3. 作ったアプリのページで「サービス」タブ → 「Game Center」を開き、Game Center を有効にする。
 
 ## 2. ランキング（Game Center のリーダーボード）を2つ作る
@@ -19,7 +19,7 @@
 |---|---|---|
 | 種類 | 繰り返しリーダーボード（Recurring） | クラシック |
 | 参照名 | Endless Today | Endless All Time |
-| リーダーボード ID | `linedash.endless.daily` | `linedash.endless.alltime` |
+| リーダーボード ID | `nazotterun.endless.daily` | `nazotterun.endless.alltime` |
 | スコアの形式 | 整数 | 整数 |
 | 並び順 | 高い順 | 高い順 |
 | スコアの範囲 | 0〜20000 | 0〜20000 |
@@ -44,7 +44,7 @@
 Claude が `native-app` ブランチを GitHub に push して、Actions の「Core tests」と「TestFlight」を1本ずつ動かします。
 
 ## 名前について
-- 「ラインダッシュ」は、App Store に同じ名前のアプリは見当たらなかった。ただし、次の点が気になる。
+- 2026-11-28 に「なぞってラン」に決定(旧仮題「ラインダッシュ」は LINE やチョークダッシュDX と紛らわしいため)。以下は検討時のメモ。
   - 「LINE」（メッセージアプリ）のゲームと間違えられやすい。
   - 「チョークダッシュDX」（黒板に線を描いて棒人間をゴールへ導くゲーム）と名前も中身も近い。
 - 出す前に名前を決めたい。候補（まだ被りは確認していない）：「えんぴつダッシュ」「ノートランナー」「なぞってラン」「らくがきランナー」。

@@ -42,7 +42,7 @@ targets:
           - UIInterfaceOrientationPortraitUpsideDown
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
-        CFBundleDisplayName: ラインダッシュ
+        CFBundleDisplayName: なぞってラン
         CFBundleLocalizations: [ja, en]
         CFBundleDevelopmentRegion: ja
         CFBundleShortVersionString: $(MARKETING_VERSION)
@@ -50,7 +50,7 @@ targets:
         LSApplicationCategoryType: public.app-category.action-games
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.koshin.linedash
+        PRODUCT_BUNDLE_IDENTIFIER: com.koshin.nazotterun
         DEVELOPMENT_TEAM: 49Q2CLPBWK
         CODE_SIGN_STYLE: Automatic
         PRODUCT_NAME: LineDash

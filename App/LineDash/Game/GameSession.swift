@@ -82,7 +82,7 @@ final class GameSession {
         phase = .demo
         demoNext = 6; demoX0 = g.R.x + 140; demoX = g.R.x + 100; demoK = 0
         cam = CGPoint(x: g.R.x - vw * 0.3, y: -vh * 0.52)
-        darkA = 0; pops = []; shake = 0; particles = []; runnerHidden = false; showHint = false; pen = nil
+        darkA = 0; pops = []; shake = 0; particles = []; runnerHidden = false; showHint = false; pen = nil; penTouch = nil
     }
 
     private func demoStep() {
@@ -100,6 +100,7 @@ final class GameSession {
         if g.over != nil { startDemo() }
     }
 
+    static let maxViewWidth = 1000.0
     static func zoomFor(_ s: LineDashCore.Section) -> Double { max(0.76, min(1, 1 - (s.speed - 4) * 0.048)) }
 
     func start(_ m: Mode) {
@@ -119,7 +120,7 @@ final class GameSession {
         }
         AudioEngine.shared.duck(false)
         phase = .ready
-        evIdx = 0; pops = []; shake = 0; particles = []; runnerHidden = false; pen = nil; showHint = true
+        evIdx = 0; pops = []; shake = 0; particles = []; runnerHidden = false; pen = nil; penTouch = nil; showHint = true
         darkA = g.c.secs[g.zone].dark != 0 ? 1 : 0
         zoomMul = Self.zoomFor(g.c.secs[g.zone])
         cam = CGPoint(x: g.R.x - vw * 0.2, y: g.R.y - vh * 0.5)
@@ -137,7 +138,7 @@ final class GameSession {
 
     func quitRun() {
         AudioEngine.shared.draw(false)
-        pen = nil
+        pen = nil; penTouch = nil
         phase = .over
     }
 
@@ -168,14 +169,17 @@ final class GameSession {
         }
         orientationLandscape = o
         zoomBase = max(0.5, min(1.1, min(W / 640, H / 640)))
+        // never show more than ~1000 world units across (landscape / iPad see ahead, but not twice the reach)
+        zoomBase = max(zoomBase, W / Self.maxViewWidth)
     }
 
     func tick(_ t: TimeInterval) {
+        if let p = prev, t <= p { return }   // the same display frame drawn twice: don't advance anything
         now = t
         let dt = min(0.05, t - (prev ?? t)); prev = t
         if phase == .run {
             acc += dt
-            while acc >= 1.0 / 60 && phase == .run {
+            while acc >= 1.0 / 60 - 0.001 && phase == .run {   // 1 ms slack: frame times jitter around 1/60
                 acc -= 1.0 / 60
                 let p = pen.map(toWorld)
                 let hadSeg = g.R.seg != nil
@@ -208,7 +212,7 @@ final class GameSession {
         } else if phase == .demo {
             acc += dt
             var n = 0
-            while acc >= 1.0 / 60 && n < 4 { acc -= 1.0 / 60; n += 1; demoStep() }
+            while acc >= 1.0 / 60 - 0.001 && n < 4 { acc -= 1.0 / 60; n += 1; demoStep() }
             cam.x += (CGFloat(g.R.x - vw * 0.3) - cam.x) * 0.25
             cam.y += (CGFloat(-vh * 0.52) - cam.y) * 0.2
         } else { acc = 0 }
@@ -268,7 +272,8 @@ final class GameSession {
         phase = .over
         AudioEngine.shared.draw(false)
         AudioEngine.shared.duck(true)
-        onFinish?(self)
+        // called from inside the frame's drawing: hand the result to the UI on the next run loop turn
+        DispatchQueue.main.async { [weak self] in if let self { self.onFinish?(self) } }
     }
 
     // MARK: - effects (add.js FX)
@@ -297,8 +302,8 @@ final class GameSession {
     }
     private func fxBottle() {
         Haptics.play(.bottle)
-        barPop = Date()
         if calm { return }
+        barPop = Date()
         let R = g.R
         for i in 0..<10 {
             let a = Double(i) / 10 * 6.283

@@ -45,7 +45,7 @@ struct GameRenderer {
             var p = Path()
             for sg in g.segs where !(sg.bx < x0 || sg.ax > x1) { p.move(to: CGPoint(x: sg.ax, y: sg.ay)); p.addLine(to: CGPoint(x: sg.bx, y: sg.by)) }
             ctx.stroke(p, with: .color(Theme.pencil), style: round)
-            drawRunner(&ctx, g, color: Self.pencilHex, isPlayer: true)
+            drawRunner(&ctx, g, color: s.skinHex ?? Self.pencilHex, isPlayer: true)
             return
         }
         // pits: no-draw zones
@@ -112,7 +112,7 @@ struct GameRenderer {
         // spikes
         var lo = 0, hi = c.spikes.count
         while lo < hi { let m = (lo + hi) >> 1; if c.spikes[m].x < x0 { lo = m + 1 } else { hi = m } }
-        var spikePath = Path()
+        let spikeStroke = StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round)
         var si = lo
         while si < c.spikes.count {
             let s0 = c.spikes[si]; si += 1
@@ -121,15 +121,16 @@ struct GameRenderer {
             if sy < y0 - 40 || sy > y1 + 40 { continue }
             if sy < g.ceilAt(s0.x) + 14 || sy > g.floorAt(s0.x) - 14 { continue }
             let n = 16
+            var spikePath = Path()
             for i in 0..<n {
                 let ang = Double(i) / Double(n) * Double.pi * 2 + g.t * 1.2, rr = i % 2 != 0 ? s0.r * 0.55 : s0.r + 6
                 let pt = CGPoint(x: s0.x + cos(ang) * rr, y: sy + sin(ang) * rr)
                 if i == 0 { spikePath.move(to: pt) } else { spikePath.addLine(to: pt) }
             }
             spikePath.closeSubpath()
+            ctx.fill(spikePath, with: .color(Theme.red))   // each spike in turn, so an overlapping one covers the outline
+            ctx.stroke(spikePath, with: .color(Theme.pencil), style: spikeStroke)
         }
-        ctx.fill(spikePath, with: .color(Theme.red))
-        ctx.stroke(spikePath, with: .color(Theme.pencil), lineWidth: 2)
         // drawn lines
         func isIce(_ sg: Seg) -> Bool { c.secs[g.zoneAt(sg.ax)].ice }
         var lines = Path()
@@ -160,10 +161,10 @@ struct GameRenderer {
                     tx += 110
                 }
             }
-            ctx.fill(tw, with: .color(.white)); ctx.stroke(tw, with: .color(Color(hex: 0x5aa9e6)), lineWidth: 1)
+            ctx.fill(tw, with: .color(.white)); ctx.stroke(tw, with: .color(Color(hex: 0x5aa9e6)), style: StrokeStyle(lineWidth: 1, lineCap: .round, lineJoin: .round))
         }
         // fading lines stay solid, then the oldest end turns red and gets eaten away
-        for sg in g.segs where sg.fade != 0 && !(sg.bx < x0 || sg.ax > x1) && !isIce(sg) {
+        for sg in g.segs where sg.fade != 0 && !(sg.bx < x0 || sg.ax > x1) {
             let left = sg.fade - (g.t - sg.born)
             var p = Path(); p.move(to: CGPoint(x: sg.ax, y: sg.ay)); p.addLine(to: CGPoint(x: sg.bx, y: sg.by))
             if left < 0.35 {
@@ -175,7 +176,7 @@ struct GameRenderer {
             let rx = R.x + g.reach()
             ctx.fill(Path(CGRect(x: rx, y: y0, width: max(0, x1 - rx), height: vh)), with: .color(Color(hex: 0x24242c, alpha: 0.06)))
             var l = Path(); l.move(to: CGPoint(x: rx, y: y0)); l.addLine(to: CGPoint(x: rx, y: y1))
-            ctx.stroke(l, with: .color(Theme.pencil.opacity(0.3)), style: StrokeStyle(lineWidth: 2, dash: [10, 10]))
+            ctx.stroke(l, with: .color(Theme.pencil.opacity(0.3)), style: StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round, dash: [10, 10]))
         }
         // the rival: its own colour for both the line and the stickman, playing the same stage with its own drawing
         if let g2 = s.g2 {
@@ -183,7 +184,7 @@ struct GameRenderer {
             rc.opacity = 0.5
             var p = Path()
             for q in g2.segs where !(q.bx < x0 || q.ax > x1) { p.move(to: CGPoint(x: q.ax, y: q.ay)); p.addLine(to: CGPoint(x: q.bx, y: q.by)) }
-            rc.stroke(p, with: .color(Theme.rival), lineWidth: 3)
+            rc.stroke(p, with: .color(Theme.rival), style: StrokeStyle(lineWidth: 3, lineCap: .round, lineJoin: .round))
             if !(g2.over != nil && g2.over!.win == false) { drawRunner(&rc, g2, color: 0xe0245e, isPlayer: false) }
             let d = Int(JS.round((g2.R.x - R.x) / 10))
             if g2.R.x > x1 - 40 { rivalTag(&ctx, right: true, d: d) } else if g2.R.x < x0 + 40 { rivalTag(&ctx, right: false, d: d) }
@@ -263,8 +264,8 @@ struct GameRenderer {
             let handle = Path(roundedRect: CGRect(x: hx - 3, y: hy - 3, width: 11, height: 6), cornerRadius: 2)
             c.fill(handle, with: .color(Color(hex: 0x5b6170))); c.stroke(handle, with: .color(col), lineWidth: 2)
             var headP = line([(hx + 7, hy - 3), (hx + 12, hy - 6.5), (hx + 12, hy + 6.5), (hx + 7, hy + 3)]); headP.closeSubpath()
-            c.fill(headP, with: .color(Color(hex: 0x8a90a0))); c.stroke(headP, with: .color(col), lineWidth: 2)
-            c.stroke(line([(hx + 13.5, hy - 5.5), (hx + 13.5, hy + 5.5)]), with: .color(Theme.coin), lineWidth: 3)
+            c.fill(headP, with: .color(Color(hex: 0x8a90a0))); c.stroke(headP, with: .color(col), style: StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round))
+            c.stroke(line([(hx + 13.5, hy - 5.5), (hx + 13.5, hy + 5.5)]), with: .color(Theme.coin), style: StrokeStyle(lineWidth: 3, lineCap: .round))
             c.fill(Path(CGRect(x: hx, y: hy - 4.5, width: 3, height: 1.5)), with: .color(Theme.red))
         }
         if scarf {
@@ -354,7 +355,7 @@ struct GameRenderer {
             legs.addPath(line([(-4, -28), (cr2.0 + 3, (cr2.1 - 28) / 2 - 2), cr2]))
             legs.addPath(line([(-4, -28), (4, -44)]))
             legs.addPath(line([(2, -40), (12, -32)]))
-            c.stroke(legs, with: .color(col), style: StrokeStyle(lineWidth: 4, lineCap: .round))
+            c.stroke(legs, with: .color(col), style: StrokeStyle(lineWidth: 4, lineCap: .round, lineJoin: .round))
             let head = circle(7, -52, 8)
             c.fill(head, with: .color(.white)); c.stroke(head, with: .color(col), lineWidth: 4)
         case "car":
@@ -369,7 +370,7 @@ struct GameRenderer {
             if R.sp > 12 {
                 var sl = Path()
                 for yy in [-30.0, -20, -12] { sl.addPath(line([(-36, yy), (-56 - Double.random(in: 0..<10), yy)])) }
-                c.stroke(sl, with: .color(col), lineWidth: 2)
+                c.stroke(sl, with: .color(col), style: StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round))
             }
         default:
             let lean = a * 0.5 + (id == "run" ? 0.22 : 0) + (R.sp > 8 ? 0.1 : 0)
@@ -377,7 +378,7 @@ struct GameRenderer {
             if id == "run" {
                 var sl = Path()
                 for yy in [-40.0, -28, -16] { sl.addPath(line([(-20, yy), (-38, yy)])) }
-                c.stroke(sl, with: .color(col), lineWidth: 2)
+                c.stroke(sl, with: .color(col), style: StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round))
             }
         }
     }

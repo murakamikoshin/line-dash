@@ -118,7 +118,7 @@ final class AudioEngine {
     private var cache: [String: Track] = [:]
     private var cacheOrder: [String] = []
     private var waiters: [String: [(Track?) -> Void]] = [:]
-    private let decodeQueue = DispatchQueue(label: "nazotterun.audio.decode", qos: .userInitiated)
+    private let decodeQueue = DispatchQueue(label: "nazotterun.audio.decode", qos: .utility)
     private var timer: DispatchSourceTimer?
     private var timerInterval = 0.0
     private var lastTick = 0.0
@@ -142,7 +142,10 @@ final class AudioEngine {
         let nc = NotificationCenter.default
         observers.append(nc.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] n in
             let type = (n.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt).flatMap(AVAudioSession.InterruptionType.init)
-            MainActor.assumeIsolated { if type == .ended { self?.scheduleRebuild() } }
+            MainActor.assumeIsolated {
+                // an interruption can stop players without an .ended ever arriving (ambient audio): rebuild on .began too
+                if type == .began { self?.needsRebuild = true } else if type == .ended { self?.scheduleRebuild() }
+            }
         })
         observers.append(nc.addObserver(forName: AVAudioSession.mediaServicesWereResetNotification, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated {
@@ -181,11 +184,14 @@ final class AudioEngine {
     /// Switch BGM. No-op if `key` is already playing (or loading).
     func bgm(_ key: BGM) {
         wanted = key
-        guard started, key != curKey else { return }
+        guard started else { return }
+        if needsRebuild && !inBackground { rebuild(); return }
+        guard key != curKey else { return }
         switchTo(key, endlessIdx: 0)
     }
 
     func se(_ s: SE, vol: Double = 1, rate: Double = 1, gap: Double = 0) {
+        if started, needsRebuild, !inBackground { rebuild() }
         guard started, on, engine.isRunning, let buf = seBuf[s], !sePool.isEmpty else { return }
         let t = AudioEngine.now()
         if gap > 0, t - (lastSE[s] ?? -9) < gap { return }
@@ -194,7 +200,7 @@ final class AudioEngine {
         let v = sePool.first(where: { !$0.busy }) ?? sePool.min(by: { $0.startedAt < $1.startedAt })!
         v.gen += 1
         let g = v.gen
-        v.player.stop()
+        if v.busy { v.player.stop() }   // only when cutting a sound that is still playing
         v.player.volume = Float(min(max(vol, 0), 1))
         v.varispeed.rate = Float(min(max(rate, 0.25), 4))
         v.busy = true

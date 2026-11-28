@@ -13,7 +13,6 @@ targets:
     platform: iOS
     sources:
       - path: App/LineDash
-        excludes: ["Resources/Fonts/OFL.txt"]
       # BGM と効果音。フォルダのまま入れて、audio/<名前> で読む
       - path: prototype/audio
         type: folder
@@ -30,7 +29,8 @@ targets:
         UIAppFonts: [ZenMaruGothic-Medium.ttf, ZenMaruGothic-Black.ttf]
         ITSAppUsesNonExemptEncryption: false
         UILaunchScreen:
-          UIColorName: ""
+          UIColorName: LaunchBackground
+        UIUserInterfaceStyle: Light
         UIRequiresFullScreen: true
         UIStatusBarHidden: false
         UISupportedInterfaceOrientations:

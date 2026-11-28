@@ -34,6 +34,7 @@ T = {
     "ランキングを読み込めなかった": "Couldn't load the ranking.", "今日はまだ誰も登録してない": "No scores today yet.",
     "まだ誰も登録してない": "No scores yet.", "あなたは %lld位 / %lld人": "You: #%lld of %lld", "%lld. %@": "%lld. %@",
     "今日のコース": "Today's course", "エンドレスのコースが新しくなった。今日の1位をねらおう": "A new endless course is out. Go for today's #1!",
+    "フォント：Zen Maru Gothic（SIL Open Font License 1.1）": "Font: Zen Maru Gothic (SIL Open Font License 1.1)",
     "くろ": "Black", "あお": "Blue", "みどり": "Green", "むらさき": "Purple", "オレンジ": "Orange", "ピンク": "Pink",
 }
 

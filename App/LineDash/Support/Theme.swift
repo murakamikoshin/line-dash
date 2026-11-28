@@ -56,7 +56,7 @@ struct PencilButtonStyle: ButtonStyle {
             .background(Group { if shadow > 0 { RoundedRectangle(cornerRadius: 12).fill(Theme.pencil).offset(x: shadow, y: shadow) } })
             .background(RoundedRectangle(cornerRadius: 12).fill(bg))
             .overlay(RoundedRectangle(cornerRadius: 12).stroke(Theme.pencil, lineWidth: 3))
-            .opacity(enabled ? (configuration.isPressed ? 0.75 : 1) : 0.35)
+            .opacity(configuration.isPressed && enabled ? 0.75 : 1)   // disabled buttons keep full ink, like the prototype
             .contentShape(Rectangle())
     }
 }

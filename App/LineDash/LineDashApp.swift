@@ -14,7 +14,7 @@ struct LineDashApp: App {
         WindowGroup {
             RootView()
                 .environment(model)
-                .onAppear { AudioEngine.shared.bgm(.title) }
+                .onAppear { AudioEngine.shared.bgm(.title); GameCenter.shared.presentPendingSignIn() }
         }
     }
 }

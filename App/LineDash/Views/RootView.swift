@@ -11,11 +11,16 @@ struct RootView: View {
         GeometryReader { geo in
             let landscape = geo.size.width > geo.size.height && geo.size.height < 520
             ZStack {
-                GameCanvas(session: model.session, showHUD: model.screen == .playing, onQuit: { model.quit() })
-                    .ignoresSafeArea()
+                GameCanvas(session: model.session).ignoresSafeArea()
+                // the HUD stays under the result card (only its quit button hides), and keeps clear of the notch
+                if model.screen == .playing || model.screen == .result {
+                    TimelineView(.animation(minimumInterval: 1.0 / 60)) { tl in
+                        HUDView(session: model.session, date: tl.date, onQuit: { model.quit() })
+                    }
+                }
                 Group {
                     switch model.screen {
-                    case .title: TitleView(landscape: landscape)
+                    case .title: TitleView(landscape: landscape, size: geo.size)
                     case .select(let ex): SelectView(ex: ex, landscape: landscape)
                     case .endless: EndlessView()
                     case .settings: SettingsView()
@@ -30,20 +35,19 @@ struct RootView: View {
             switch p {
             case .background: model.session.pauseForBackground(); AudioEngine.shared.appDidEnterBackground()
             case .active: AudioEngine.shared.appWillEnterForeground()
-            default: break
+            default: model.session.pauseForBackground()   // notification / control centre: wait for the next touch
             }
         }
+        .defersSystemGestures(on: model.screen == .playing ? .all : [])
         .statusBarHidden(model.screen == .playing)
         .persistentSystemOverlays(.hidden)
     }
 }
 
-/// Canvas + touches + HUD, redrawn every display frame (60 Hz, the engine's step rate).
+/// Canvas + touches, redrawn every display frame (60 Hz, the engine's step rate).
 @MainActor
 struct GameCanvas: View {
     let session: GameSession
-    let showHUD: Bool
-    let onQuit: () -> Void
 
     var body: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 60)) { tl in
@@ -56,7 +60,6 @@ struct GameCanvas: View {
                     }
                 }
                 TouchLayer(session: session)
-                if showHUD { HUDView(session: session, date: tl.date, onQuit: onQuit) }
             }
         }
     }
@@ -84,6 +87,7 @@ struct HUDView: View {
                 Text(chip).font(Theme.font(13)).foregroundStyle(.white).lineLimit(1)
                     .padding(.horizontal, 8).padding(.vertical, 2)
                     .background(RoundedRectangle(cornerRadius: 8).fill(Theme.pencil))
+                    .allowsHitTesting(false)
                 HStack(spacing: 6) {
                     Text("インク").font(Theme.font(13)).foregroundStyle(Theme.pencil)
                     GeometryReader { b in
@@ -92,11 +96,13 @@ struct HUDView: View {
                             Rectangle().fill(low ? Theme.red : Theme.ink).frame(width: b.size.width * frac)
                         }
                         .clipShape(RoundedRectangle(cornerRadius: 8))
-                        .overlay(RoundedRectangle(cornerRadius: 8).stroke(lock ? Theme.red : Theme.pencil, lineWidth: 2).opacity(blink ? 0.35 : 1))
+                        .overlay(RoundedRectangle(cornerRadius: 8).stroke(lock ? Theme.red : Theme.pencil, lineWidth: 2))
+                        .opacity(blink ? 0.35 : 1)
                     }
                     .frame(height: 12)
                     .scaleEffect(x: 1 + (pop - 1) * 0.05 / 0.9, y: pop, anchor: .center)
                 }
+                .allowsHitTesting(false)
                 if case .endless = session.mode {
                     Text("\(session.meters) m").font(Theme.font(16)).monospacedDigit().foregroundStyle(Theme.pencil)
                         .frame(minWidth: 70, alignment: .trailing)

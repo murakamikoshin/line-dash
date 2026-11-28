@@ -98,6 +98,7 @@ final class AppModel {
                     if prev == nil { cleared[st] = o.t; assist.insert(st) }
                     sub += String(localized: "（復活あり：タイムは記録されない）")
                 } else if assist.contains(st) {
+                    if let prev, o.t < prev { sub = String(localized: "自己ベスト更新！") + " " + sub }
                     cleared[st] = o.t; assist.remove(st); freshTile = st
                 } else if prev == nil {
                     cleared[st] = o.t; freshTile = st

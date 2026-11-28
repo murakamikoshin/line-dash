@@ -24,19 +24,25 @@ final class GameCenter {
     private(set) var state: State = .idle
     private var loadToken = 0
 
+    /// Sign-in sheet handed over before a window existed; shown by `presentPendingSignIn()` once the UI is up.
+    private var pendingSignIn: UIViewController? = nil
+
     func authenticate() {
         GKLocalPlayer.local.authenticateHandler = { [weak self] vc, _ in
-            MainActor.assumeIsolated {
-                if let vc { Self.present(vc) }
-                self?.authenticated = GKLocalPlayer.local.isAuthenticated
+            Task { @MainActor in
+                guard let self else { return }
+                if let vc { self.pendingSignIn = vc; self.presentPendingSignIn() }
+                self.authenticated = GKLocalPlayer.local.isAuthenticated
             }
         }
     }
 
-    private static func present(_ vc: UIViewController) {
-        guard let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first,
+    func presentPendingSignIn() {
+        guard let vc = pendingSignIn,
+              let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first(where: { $0.activationState == .foregroundActive }),
               var top = scene.windows.first(where: \.isKeyWindow)?.rootViewController else { return }
         while let p = top.presentedViewController { top = p }
+        pendingSignIn = nil
         top.present(vc, animated: true)
     }
 

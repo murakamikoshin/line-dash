@@ -1,6 +1,7 @@
 import UIKit
 
 /// One place for vibration (the prototype's `haptic()`), honouring the setting.
+@MainActor
 enum Haptics {
     enum Kind { case death, goal, bottle, test }
     static func play(_ k: Kind) {

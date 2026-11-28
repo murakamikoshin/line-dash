@@ -7,6 +7,7 @@ import LineDashCore
 struct TitleView: View {
     @Environment(AppModel.self) private var model
     let landscape: Bool
+    let size: CGSize
 
     var body: some View {
         ZStack(alignment: .topTrailing) {
@@ -19,7 +20,7 @@ struct TitleView: View {
                 .padding(.horizontal, 24).padding(.top, 14).padding(.bottom, 12)
             } else {
                 VStack {
-                    titleText.padding(.top, UIScreen.main.bounds.height * 0.09)
+                    titleText.padding(.top, size.height * 0.09)
                     Spacer()
                     buttons.frame(maxWidth: 400).padding(.bottom, 28)
                 }
@@ -34,7 +35,7 @@ struct TitleView: View {
     }
 
     private var titleText: some View {
-        let size: CGFloat = landscape ? 46 : min(64, max(32, UIScreen.main.bounds.width * 0.115))
+        let size: CGFloat = landscape ? 46 : min(64, max(32, size.width * 0.115))
         return ZStack {
             Text("なぞってラン").font(Theme.font(size)).foregroundStyle(Theme.coin).offset(x: 5, y: 5)
             ForEach(0..<4) { i in
@@ -58,7 +59,7 @@ struct TitleView: View {
                 }
                 .pencil(.plain, height: landscape ? 40 : 48, shadow: 4).disabled(true)
             }
-            .padding(.top, 6)
+            .padding(.top, 14)
             Button("EXステージ") { tap(); model.showSelect(ex: true) }
                 .pencil(.dark, height: landscape ? 40 : 48, shadow: 4).padding(.top, landscape ? 8 : 14)
             Text("クリア \(model.clearedCount) / \(AppModel.NC)　/　エンドレス最高 \(model.endlessBest) m")
@@ -96,7 +97,7 @@ struct SelectView: View {
     var body: some View {
         let groups: [Range<Int>] = ex ? [AppModel.NC..<AppModel.NALL] : (model.cleared[29] != nil ? [0..<30, 30..<AppModel.NC] : [0..<30])
         let cols = landscape ? 10 : 5
-        ScrollView {
+        CenteredScroll {
             Card(maxWidth: landscape ? 780 : 520) {
                 CardHeader(title: ex ? String(localized: "EXステージ") : String(localized: "ステージ選択")) { model.showTitle() }
                 if !ex {
@@ -194,10 +195,26 @@ struct TilePop: ViewModifier {
     let active: Bool
     @State private var scale: CGFloat = 1
     func body(content: Content) -> some View {
-        content.scaleEffect(scale).onAppear {
-            guard active else { return }
-            scale = 0.55
-            withAnimation(.spring(response: 0.45, dampingFraction: 0.45).delay(0.15)) { scale = 1 }
+        content.scaleEffect(scale)
+            .onAppear { if active { run() } }
+            .onChange(of: active) { _, a in if a { run() } }
+    }
+    /// add.css tilepop: 0.7 s after a 0.15 s delay, scale .55 -> 1.18 (55%) -> 1
+    private func run() {
+        scale = 0.55
+        withAnimation(.easeOut(duration: 0.385).delay(0.15)) { scale = 1.18 }
+        withAnimation(.easeInOut(duration: 0.315).delay(0.535)) { scale = 1 }
+    }
+}
+
+/// The prototype's `.ov`: the card sits in the middle, and scrolls when it is taller than the screen.
+struct CenteredScroll<Content: View>: View {
+    @ViewBuilder var content: Content
+    var body: some View {
+        GeometryReader { g in
+            ScrollView {
+                content.frame(maxWidth: .infinity, minHeight: g.size.height)
+            }
         }
     }
 }
@@ -207,11 +224,11 @@ struct ResultView: View {
     @Environment(AppModel.self) private var model
     var body: some View {
         if let r = model.result {
-            ScrollView {
+            CenteredScroll {
                 Card {
                     Text(r.title).font(Theme.font(28)).foregroundStyle(Theme.pencil).padding(.bottom, 8)
                     Text(r.big).font(Theme.font(44)).monospacedDigit().foregroundStyle(Theme.pencil)
-                    Text(r.sub).font(Theme.font(14, black: false)).foregroundStyle(Theme.sub).padding(.top, 6)
+                    Text(r.sub).font(Theme.font(14, black: false)).foregroundStyle(Theme.sub)
                     if r.endless { RankingView(reloadKey: model.rankingReload) }
                     VStack(spacing: 8) {
                         if r.endless {
@@ -246,7 +263,7 @@ struct EndlessView: View {
     @Environment(AppModel.self) private var model
     var body: some View {
         let day = Daily.key()
-        ScrollView {
+        CenteredScroll {
             Card {
                 CardHeader(title: String(localized: "エンドレス")) { model.showTitle() }
                 Text("今日のコース \(day % 10000 / 100)/\(day % 100)（朝5時に変わる）　今日のベスト \(model.dayBest) m　/　歴代 \(model.endlessBest) m")
@@ -267,7 +284,7 @@ struct SettingsView: View {
     @Environment(AppModel.self) private var model
     var body: some View {
         @Bindable var m = model
-        ScrollView {
+        CenteredScroll {
             Card {
                 CardHeader(title: String(localized: "設定")) { model.showTitle() }
                 Text("キャラの色").font(Theme.font(14, black: false)).foregroundStyle(Theme.sub).padding(.top, 10)
@@ -297,6 +314,7 @@ struct SettingsView: View {
                     Button("広告を消す") {}.pencil(.plain).disabled(true)
                     Button("EXパック") {}.pencil(.plain).disabled(true)
                 }
+                Text("フォント：Zen Maru Gothic（SIL Open Font License 1.1）").font(Theme.font(10, black: false)).foregroundStyle(Theme.sub).padding(.top, 14)
             }
             .padding(20)
             .frame(maxWidth: .infinity)

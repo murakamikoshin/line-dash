@@ -115,6 +115,7 @@ window.render=async function(t){
   else if(c.kind==='speedo'&&!end){ // the runner's real speed in the take, as a gauge
    const M=window.META[cut.take],q=M.frames[clamp(frameAt(cut,t),0,M.frames.length-1)];
    let sp=q.sp;if(q.air){let j=clamp(frameAt(cut,t),0,M.frames.length-1);while(j>0&&M.frames[j].air)j--;sp=M.frames[j].sp;}
+   if(c.peak){const a=clamp(frameAt(cut,Math.max(c.t0,cut.t0)),0,M.frames.length-1),b=clamp(frameAt(cut,t),0,M.frames.length-1);for(let j=a;j<=b;j++)if(!M.frames[j].air)sp=Math.max(sp,M.frames[j].sp);}
    const u=clamp((sp-c.min)/(c.max-c.min),0,1);
    html+=`<div class="speedo" style="top:${c.y}px;opacity:${p.o};transform:scale(${p.s}) rotate(${rot}deg);transform-origin:0 50%">スピード<div class="bar"><div class="fill" style="width:${(8+92*u).toFixed(1)}%"></div></div></div>`;}
   else if(c.kind==='chip'){const sl=easeOut((t-c.t0)/.3);html+=`<div class="chip" style="top:${c.y}px;background:${c.bg};opacity:${p.o};transform:translateX(${(1-sl)*700}px) rotate(${rot}deg)">${c.html}</div>`;}

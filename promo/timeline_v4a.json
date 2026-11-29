@@ -1,0 +1,356 @@
+{
+ "fps": 60,
+ "duration": 27.0,
+ "cuts": [
+  {
+   "t0": 0,
+   "t1": 2.6,
+   "take": "jump17",
+   "map": [
+    [
+     0,
+     515
+    ],
+    [
+     1.0,
+     550
+    ],
+    [
+     2.6,
+     553
+    ]
+   ],
+   "flash": false,
+   "punch": false,
+   "whoosh": false,
+   "zoom": 1.2,
+   "xAt": 0.3,
+   "yAt": 0.45,
+   "noPencil": true
+  },
+  {
+   "t0": 2.6,
+   "t1": 6.2,
+   "take": "fail17",
+   "map": [
+    [
+     2.6,
+     330
+    ],
+    [
+     6.2,
+     548
+    ]
+   ],
+   "flash": false,
+   "punch": false,
+   "whoosh": false,
+   "zoom": 1.2,
+   "follow": "mid",
+   "xAt": 0.44,
+   "yAt": 0.45
+  },
+  {
+   "t0": 6.2,
+   "t1": 10.7,
+   "take": "fail17",
+   "map": [
+    [
+     6.2,
+     548
+    ],
+    [
+     7.4,
+     558
+    ],
+    [
+     9.6,
+     585
+    ],
+    [
+     10.7,
+     620
+    ]
+   ],
+   "flash": false,
+   "punch": false,
+   "whoosh": false,
+   "noPencil": true,
+   "zoomKeys": [
+    [
+     6.2,
+     1.5
+    ],
+    [
+     7.3,
+     1.9
+    ],
+    [
+     10.7,
+     2.1
+    ]
+   ],
+   "xAt": 0.5,
+   "yAt": 0.45,
+   "shake": [
+    7.4,
+    0.35
+   ]
+  },
+  {
+   "t0": 10.7,
+   "t1": 17.6,
+   "take": "jump17",
+   "map": [
+    [
+     10.7,
+     430
+    ],
+    [
+     12.7,
+     548
+    ],
+    [
+     15.6,
+     578
+    ],
+    [
+     17.6,
+     640
+    ]
+   ],
+   "flash": false,
+   "punch": false,
+   "whoosh": false,
+   "zoom": 1.2,
+   "xAt": 0.38,
+   "yAt": 0.45,
+   "noPencil": true,
+   "zoomKeys": [
+    [
+     10.7,
+     1.2
+    ],
+    [
+     12.6,
+     1.2
+    ],
+    [
+     13.4,
+     1.35
+    ],
+    [
+     15.8,
+     1.35
+    ],
+    [
+     17.6,
+     1.2
+    ]
+   ]
+  },
+  {
+   "t0": 17.6,
+   "t1": 19.8,
+   "take": "t41",
+   "map": [
+    [
+     17.6,
+     280
+    ],
+    [
+     19.8,
+     412
+    ]
+   ],
+   "flash": false,
+   "punch": false,
+   "whoosh": false,
+   "zoom": 1.25,
+   "follow": "mid",
+   "xAt": 0.44,
+   "yAt": 0.45
+  },
+  {
+   "t0": 19.8,
+   "t1": 22.0,
+   "take": "t6",
+   "map": [
+    [
+     19.8,
+     280
+    ],
+    [
+     22.0,
+     412
+    ]
+   ],
+   "flash": false,
+   "punch": false,
+   "whoosh": false,
+   "zoom": 1.2,
+   "follow": "mid",
+   "xAt": 0.44,
+   "yAt": 0.45
+  },
+  {
+   "t0": 22.0,
+   "t1": 27.0,
+   "end": true,
+   "flash": false,
+   "whoosh": false
+  }
+ ],
+ "caps": [
+  {
+   "kind": "sub",
+   "t0": 0.15,
+   "t1": 2.55,
+   "y": 1300,
+   "html": "これ、<span class='y'>届く</span>のだ……？"
+  },
+  {
+   "kind": "sub",
+   "t0": 2.7,
+   "t1": 5.8,
+   "y": 1300,
+   "html": "線を描くだけ？<br><span class='y'>楽勝</span>なのだ〜"
+  },
+  {
+   "kind": "sub",
+   "t0": 5.85,
+   "t1": 7.6,
+   "y": 1300,
+   "html": "ちょ、<br><span class='y'>止まらない</span>のだ！？"
+  },
+  {
+   "kind": "sub",
+   "t0": 8.0,
+   "t1": 8.85,
+   "y": 1300,
+   "html": "……え"
+  },
+  {
+   "kind": "sub",
+   "t0": 8.9,
+   "t1": 10.6,
+   "y": 1300,
+   "html": "<span class='p'>バラバラ</span>なのだ……"
+  },
+  {
+   "kind": "speedo",
+   "t0": 10.8,
+   "t1": 17.5,
+   "y": 330,
+   "min": 8.5,
+   "max": 17.5,
+   "rot": -3
+  },
+  {
+   "kind": "sub",
+   "t0": 10.8,
+   "t1": 11.9,
+   "y": 1300,
+   "html": "今度こそ……"
+  },
+  {
+   "kind": "sub",
+   "t0": 11.95,
+   "t1": 13.3,
+   "y": 1300,
+   "html": "<span class='y'>速い速い速い</span>！"
+  },
+  {
+   "kind": "sub",
+   "t0": 15.5,
+   "t1": 17.5,
+   "y": 1300,
+   "html": "と、<span class='y'>届いた</span>のだーっ！！"
+  },
+  {
+   "kind": "sub",
+   "t0": 17.8,
+   "t1": 21.95,
+   "y": 1300,
+   "html": "……え、まだ<br><span class='y'>60ステージ</span>もあるのだ？"
+  }
+ ],
+ "flashes": [
+  [
+   7.4,
+   0.3,
+   0.25,
+   "#ff3b30"
+  ]
+ ],
+ "endcard": {
+  "title": "なぞってラン",
+  "tagline": "キミは、<span class='y'>届く</span>のだ？",
+  "badge": "App Storeで 無料"
+ },
+ "voice": [
+  {
+   "file": "c1",
+   "t": 0.15
+  },
+  {
+   "file": "c2",
+   "t": 2.7
+  },
+  {
+   "file": "c3",
+   "t": 5.85
+  },
+  {
+   "file": "c4",
+   "t": 8.0
+  },
+  {
+   "file": "c5",
+   "t": 8.9
+  },
+  {
+   "file": "c6",
+   "t": 10.8
+  },
+  {
+   "file": "c7",
+   "t": 11.95
+  },
+  {
+   "file": "c8",
+   "t": 15.5
+  },
+  {
+   "file": "c9",
+   "t": 17.8
+  },
+  {
+   "file": "c10",
+   "t": 22.4
+  }
+ ],
+ "bgm": {
+  "file": "stage1.mp3",
+  "vol": 0.45,
+  "offset": 0.5,
+  "fadeOut": 1.8
+ },
+ "sfx": [
+  {
+   "se": "button",
+   "t": 22.2,
+   "gain": 0.25
+  },
+  {
+   "se": "transform",
+   "t": 22.4,
+   "gain": 0.3
+  },
+  {
+   "se": "ink_get",
+   "t": 23.5,
+   "gain": 0.4
+  }
+ ]
+}

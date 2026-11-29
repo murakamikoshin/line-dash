@@ -18,11 +18,12 @@ for(const tk of takes){
  await pg.clock.install({time:new Date('2026-12-01T10:00:00')});
  await pg.addInitScript(`localStorage.setItem('ld3-cleared',JSON.stringify(Object.fromEntries([...Array(80).keys()].map(i=>[i,30]))));localStorage.setItem('ld3-sound','false');window.__LD_TEST={pen:null};window.__LOG=[];window.__PEN=null;
   addEventListener('DOMContentLoaded',()=>{const st=document.createElement('style');st.textContent='.hint{display:none!important}'+(${tk.hud?'false':'true'}?'.hud{display:none!important}':'')+(${tk.noResult?'true':'false'}?'#result{display:none!important}':'');document.head.appendChild(st);});`);
+ if(tk.stairs)await pg.addInitScript({path:path.join(here,'tools/stairs.js')});
  await pg.clock.pauseAt(new Date('2026-12-01T10:00:01'));await pg.goto(PAGE);await pg.clock.runFor(800);
- await pg.evaluate(([k,seed])=>{
+ await pg.evaluate(([k,seed,st])=>{
   for(const f of['se','draw','duck','bgm']){const o=__AU[f];__AU[f]=function(...a){window.__LOG.push({t:performance.now(),f,a});return o.apply(this,a);};}
-  let bot=null,gg=null;window.__LD_TEST.pen=(g)=>{if(g!==gg){gg=g;bot=makeBot(ARCH[k],LD.rng(seed));}const p=botFrame(bot,g);window.__PEN=p?{x:p.x,y:p.y,ok:p.ok!==false}:null;return p;};
- },[tk.bot||'expert',tk.seed||3]);
+  let bot=null,gg=null,sp=null;window.__LD_TEST.pen=(g)=>{if(g!==gg){gg=g;bot=makeBot(ARCH[k],LD.rng(seed));sp=st?makeStairs(st,(g)=>botFrame(bot,g)):null;}const p=sp?sp(g,bot):botFrame(bot,g);window.__PEN=p?{x:p.x,y:p.y,ok:p.ok!==false}:null;return p;};
+ },[tk.bot||'expert',tk.seed||3,tk.stairs||null]);
  const n=tk.stage;
  await pg.evaluate(n=>{document.getElementById(n>=60?'goEx':'goSolo').click();const bs=[...document.querySelectorAll('.grid button')];bs[n>=60?n-60:n].click();},n);
  await pg.clock.runFor(300);

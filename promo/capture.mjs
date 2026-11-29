@@ -33,14 +33,17 @@ for(const tk of takes){
  for(let i=0;i<total;i++){
   await pg.clock.runFor(1000/FPS);
   const m=await pg.evaluate(()=>{const A=window.__LD_TEST.api,g=A.g,c=A.cam,z=A.zoom(),P=window.__PEN;
-   return {st:A.state,x:g.R.x,px:P?(P.x-c.x)*z:null,py:P?(P.y-c.y)*z:null,rx:(g.R.x-c.x)*z,ry:(g.R.y-c.y)*z,z,over:g.over?{win:g.over.win,why:g.over.why||''}:null,t:g.t};});
+   return {st:A.state,x:g.R.x,px:P?(P.x-c.x)*z:null,py:P?(P.y-c.y)*z:null,rx:(g.R.x-c.x)*z,ry:(g.R.y-c.y)*z,z,over:g.over?{win:g.over.win,why:g.over.why||''}:null,t:g.t,sp:+g.R.sp.toFixed(2),air:!g.R.seg,ry0:g.R.y};});
   frames.push(m);
   if(!scout&&i>=(tk.from||0))await pg.screenshot({path:path.join(dir,String(i).padStart(5,'0')+'.jpg'),type:'jpeg',quality:93});
   if(m.over&&endAt===null)endAt=i;
   if(endAt!==null&&i-endAt>FPS*(tk.tail??1.2))break;
  }
  const log=await pg.evaluate(()=>window.__LOG);const last=frames[frames.length-1];
- const res={name:tk.name,stage:n,bot:tk.bot,seed:tk.seed,frames:frames.length,endFrame:endAt,over:last.over,dist:Math.round(last.x/10)};
+ // flights: frames off the line, with the speed at take-off and the drop/rise (for picking jump shots)
+ const jumps=[];for(let i=0,s=-1;i<frames.length;i++){const a=frames[i].air&&frames[i].st==='run';if(a&&s<0)s=i;if((!a||i===frames.length-1)&&s>=0){if(i-s>=20)jumps.push({f:s,len:i-s,sp:frames[Math.max(0,s-1)].sp,dx:Math.round(frames[i-1].x-frames[s].x),acc:+(frames[Math.max(0,s-1)].sp-frames[Math.max(0,s-90)].sp).toFixed(1)});s=-1;}}
+ const label=await pg.evaluate(()=>window.__LD_TEST.api.g.c.secs.map(q=>q.label).join(' / '));
+ const res={name:tk.name,stage:n,label,bot:tk.bot,seed:tk.seed,frames:frames.length,endFrame:endAt,over:last.over,dist:Math.round(last.x/10),jumps};
  console.log(JSON.stringify(res));
  if(!scout)fs.writeFileSync(path.join(dir,'meta.json'),JSON.stringify({...res,fps:FPS,t0,frames,log:log.map(e=>({...e,fr:(e.t-t0)/1000*FPS}))}));
  await pg.close();

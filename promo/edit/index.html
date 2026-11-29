@@ -14,9 +14,13 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#fff}
 .cap span{display:inline-block}
 .head{font-size:132px;color:#fff;-webkit-text-stroke:26px #1d1d1f;paint-order:stroke fill;filter:drop-shadow(0 12px 0 #1d1d1f)}
 .head .y{color:#ffd400}.head .p{color:#ff5c8a}.head .g{color:#8fdc5a}
-.sub{font-family:Zen;font-size:56px;color:#fff;-webkit-text-stroke:14px #2f6b1f;paint-order:stroke fill}
-.subbox{position:absolute;left:50%;transform-origin:50% 50%;padding:16px 34px 22px;border-radius:30px;background:#7cc84a;border:6px solid #1d1d1f;box-shadow:0 10px 0 #1d1d1f;white-space:nowrap;text-align:center;line-height:1.3}
+.sub{font-family:Zen;font-size:92px;color:#fff;-webkit-text-stroke:20px #1d1d1f;paint-order:stroke fill;filter:drop-shadow(0 8px 0 #1d1d1f)}
+.sub .y{color:#ffd400}.sub .p{color:#ff5c8a}
+.subbox{position:absolute;left:50%;transform-origin:50% 50%;white-space:nowrap;text-align:center;line-height:1.25}
 .tag{position:absolute;font-family:Zen;font-size:84px;color:#1d1d1f;background:#ffd400;border:8px solid #1d1d1f;border-radius:26px;padding:6px 34px 14px;box-shadow:0 12px 0 #1d1d1f;white-space:nowrap}
+.speedo{position:absolute;left:70px;width:560px;font-family:Zen;font-size:52px;color:#1d1d1f;background:#fff;border:8px solid #1d1d1f;border-radius:26px;padding:10px 26px 22px;box-shadow:0 12px 0 #1d1d1f}
+.speedo .bar{margin-top:8px;height:40px;border:6px solid #1d1d1f;border-radius:14px;overflow:hidden;background:#eee}
+.speedo .fill{height:100%;background:linear-gradient(90deg,#8fdc5a,#ffd400 55%,#ff3b30)}
 .chip{position:absolute;left:80px;font-family:Zen;font-size:70px;color:#1d1d1f;border:8px solid #1d1d1f;border-radius:34px;padding:16px 40px 24px;box-shadow:0 14px 0 #1d1d1f;white-space:nowrap}
 .chip b{font-size:96px}
 #end{position:absolute;inset:0;display:none;overflow:hidden;
@@ -108,6 +112,11 @@ window.render=async function(t){
   if(c.kind==='head'){html+=`<div class="cap head" style="top:${c.y}px;font-size:${c.size||132}px;opacity:${p.o};transform:scale(${p.s}) rotate(${rot+wob}deg);transform-origin:50% 50%">${c.html}</div>`;}
   else if(c.kind==='sub'){html+=`<div class="subbox" style="top:${c.y||1330}px;opacity:${p.o};transform:translateX(-50%) scale(${.9+.1*p.s})"><span class="sub">${c.html}</span></div>`;}
   else if(c.kind==='tag'){html+=`<div class="tag" style="left:${c.x}px;top:${c.y}px;background:${c.bg||'#ffd400'};opacity:${p.o};transform:scale(${p.s}) rotate(${rot}deg);transform-origin:0 50%">${c.html}</div>`;}
+  else if(c.kind==='speedo'&&!end){ // the runner's real speed in the take, as a gauge
+   const M=window.META[cut.take],q=M.frames[clamp(frameAt(cut,t),0,M.frames.length-1)];
+   let sp=q.sp;if(q.air){let j=clamp(frameAt(cut,t),0,M.frames.length-1);while(j>0&&M.frames[j].air)j--;sp=M.frames[j].sp;}
+   const u=clamp((sp-c.min)/(c.max-c.min),0,1);
+   html+=`<div class="speedo" style="top:${c.y}px;opacity:${p.o};transform:scale(${p.s}) rotate(${rot}deg);transform-origin:0 50%">スピード<div class="bar"><div class="fill" style="width:${(8+92*u).toFixed(1)}%"></div></div></div>`;}
   else if(c.kind==='chip'){const sl=easeOut((t-c.t0)/.3);html+=`<div class="chip" style="top:${c.y}px;background:${c.bg};opacity:${p.o};transform:translateX(${(1-sl)*700}px) rotate(${rot}deg)">${c.html}</div>`;}
  }
  caps.innerHTML=html;

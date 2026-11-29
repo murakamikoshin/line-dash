@@ -9,22 +9,22 @@
    "map": [
     [
      0,
-     535
+     515
     ],
     [
-     0.9,
-     560
+     1.0,
+     550
     ],
     [
      2.6,
-     566
+     553
     ]
    ],
    "flash": false,
    "punch": false,
    "whoosh": false,
-   "zoom": 1.5,
-   "xAt": 0.42,
+   "zoom": 1.2,
+   "xAt": 0.3,
    "yAt": 0.45,
    "noPencil": true
   },

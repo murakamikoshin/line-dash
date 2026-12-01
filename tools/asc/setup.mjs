@@ -104,7 +104,7 @@ if (step("text")) {
   const existing = await versionLocalizations();
   for (const l of langs) {
     const m = copy(l).meta, locale = LOCALES[l];
-    const attrs = { description: m.description, keywords: m.keywords, promotionalText: m.promo, supportUrl: `${SITE}/contact/`, marketingUrl: null };
+    const attrs = { description: m.description, keywords: m.keywords, promotionalText: m.promo, supportUrl: `${SITE}/contact/`, marketingUrl: "https://koshinstudio.com/" };
     const ex = existing.find(e => e.attributes.locale === locale);
     await attempt(`text ${locale}`, () => ex
       ? patch(`/v1/appStoreVersionLocalizations/${ex.id}`, { data: { type: "appStoreVersionLocalizations", id: ex.id, attributes: attrs } })

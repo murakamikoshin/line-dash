@@ -15,6 +15,16 @@ final class Store {
         get { Set((d.array(forKey: "ld3-assist2") as? [Int]) ?? []) }
         set { d.set(Array(newValue).sorted(), forKey: "ld3-assist2") }
     }
+    /// stages passed with "watch an ad to skip": the next one is open, but they stay uncleared
+    var skipped: Set<Int> {
+        get { Set((d.array(forKey: "ld3-skipped") as? [Int]) ?? []) }
+        set { d.set(Array(newValue).sorted(), forKey: "ld3-skipped") }
+    }
+    /// deaths on a stage that is not cleared yet (for the skip offer)
+    var fails: [Int: Int] {
+        get { (d.dictionary(forKey: "ld3-fails") as? [String: Int] ?? [:]).reduce(into: [:]) { r, kv in if let k = Int(kv.key) { r[k] = kv.value } } }
+        set { d.set(newValue.reduce(into: [String: Int]()) { $0[String($1.key)] = $1.value }, forKey: "ld3-fails") }
+    }
     var endlessBest: Int {
         get { d.integer(forKey: "ld3-bests-endless") }
         set { d.set(newValue, forKey: "ld3-bests-endless") }

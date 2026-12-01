@@ -4,7 +4,7 @@
 //   info     : app name / subtitle / privacy URL per locale, categories (Games > Action, Casual)
 //   text     : description / keywords / promotional text / support URL per locale
 //   shots    : screenshots per locale (iPhone 6.9" 1290x2796 -> APP_IPHONE_67, iPad 13" 2048x2732 -> APP_IPAD_PRO_3GEN_129)
-//   iap      : the two non-consumables (name, description, price, availability)
+//   iap      : the three non-consumables (name, description, price, availability)
 //   review   : App Review contact copied from another app of the same account (never printed: the repo is public)
 // Usage: ASC_KEY_ID=… ASC_ISSUER_ID=… ASC_KEY_PATH=… node tools/asc/setup.mjs [--only=text,shots] [--locales=ja,en]
 // Never log personal data (contact names, phone, email): GitHub Actions logs of this public repo are public.
@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../..");
 const BUNDLE = "com.koshin.nazotterun";
-const VERSION = "1.0.0";
+const VERSION = "1.0.1";
 const SITE = "https://koshinstudio.com/nazotterun";
 const args = Object.fromEntries(process.argv.slice(2).map(a => a.replace(/^--/, "").split("=")));
 const ONLY = args.only ? new Set(args.only.split(",")) : null;
@@ -157,6 +157,8 @@ if (step("iap")) {
       ja: ["広告を消す", "全画面広告が出なくなり、復活も広告なしで使えます"], en: ["Remove Ads", "No interstitial ads; revive without watching ads"] },
     { productId: "com.koshin.nazotterun.expack", ref: "EX Pack", yen: "300",
       ja: ["EXパック", "EXステージ20（ライバルとのレースを含む）"], en: ["EX Pack", "20 EX stages, including rival races"] },
+    { productId: "com.koshin.nazotterun.bundle", ref: "Remove Ads + EX Pack", yen: "500",
+      ja: ["広告を消す＋EXパック", "広告を消すとEXパックの、お得なセットです"], en: ["Remove Ads + EX Pack", "Both items together at a lower price"] },
   ];
   const have = (await get(`/v1/apps/${app.id}/inAppPurchasesV2?limit=50`)).data;
   const territories = (await get("/v1/territories?limit=200")).data.map(t => ({ type: "territories", id: t.id }));

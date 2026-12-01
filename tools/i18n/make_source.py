@@ -8,6 +8,9 @@ s = open(os.path.join(here, "..", "make_strings.py"), encoding="utf-8").read()
 T = eval(s[s.index("T = {") + 4:s.index("\n}\n") + 2])
 
 N = {
+    "広告を見て次のステージへ": "result button after several deaths on one stage: watch a rewarded ad to open the next stage",
+    "EX1をおためし（1回）": "shop button: play the first EX stage once for free",
+    "広告を見てEX1をおためし（1回）": "shop button: watch a rewarded ad to play the first EX stage once",
     "+インク": "popup when the runner picks up an ink bottle (short)",
     "50kg": "label painted on a weight on the runner's head (keep as is)",
     "EX%lld": "extra stage name, e.g. EX3 (keep 'EX')",

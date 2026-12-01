@@ -12,6 +12,14 @@ final class AppModel {
     let session = GameSession()
     var cleared: [Int: Double] = Store.shared.cleared
     var assist: Set<Int> = Store.shared.assist
+    var skipped: Set<Int> = Store.shared.skipped
+    private var fails: [Int: Int] = Store.shared.fails
+    /// deaths on an uncleared stage before the result card offers to skip it
+    static let failsBeforeSkip = 5
+    /// one run of EX1 without the EX Pack (after a rewarded ad)
+    private var exTrialGranted = false
+    /// "Remove Ads" is offered on this result card (right after an interstitial)
+    var showRemoveAdsOffer = false
     var endlessBest = Store.shared.endlessBest
     var dayBest = 0
     var rankingReload = 0               // bumps after an endless score was sent
@@ -52,6 +60,7 @@ final class AppModel {
         var sub: String
         var win: Bool
         var canRevive: Bool
+        var canSkip = false
         var hasNext: Bool
         var endless: Bool
         var stage: Int?
@@ -81,6 +90,7 @@ final class AppModel {
         screen = .title
     }
     func showSelect(ex: Bool) {
+        if ex && !Purchases.shared.exPack { openEx(); return }   // after the EX1 trial: back to the shop
         if !session.isDemo { session.startDemo() }
         AudioEngine.shared.bgm(.title); AudioEngine.shared.duck(false); AudioEngine.shared.draw(false)
         screen = .select(ex: ex)
@@ -96,7 +106,41 @@ final class AppModel {
         if !session.isDemo { session.startDemo() }
         screen = .settings
     }
-    func play(stage n: Int) { result = nil; session.start(.course(n)); screen = .playing }
+    func play(stage n: Int) {
+        if n >= Self.NC && !Purchases.shared.exPack {   // only the one trial run
+            guard exTrialGranted, n == Self.NC else { openEx(); return }
+            exTrialGranted = false
+        }
+        result = nil; session.start(.course(n)); screen = .playing
+    }
+    /// Skip: opens the next stage (this one stays uncleared). Free for "Remove Ads" buyers, otherwise after a rewarded ad.
+    var skipNeedsAd: Bool { !Purchases.shared.removeAds }
+    var skipAvailable: Bool { Purchases.shared.removeAds || AdsService.shared.rewardedReady }
+    func skipStage() {
+        guard !resultBusy, let st = result?.stage, st + 1 < Self.NC else { return }
+        resultBusy = true
+        Task { @MainActor in
+            defer { resultBusy = false }
+            AdsService.shared.dropExpired()
+            if skipNeedsAd { guard await AdsService.shared.showRewarded() else { return } }
+            skipped.insert(st); Store.shared.skipped = skipped
+            fails[st] = nil; Store.shared.fails = fails
+            play(stage: st + 1)
+        }
+    }
+    /// EX1 once without the EX Pack.
+    var exTrialAvailable: Bool { !Purchases.shared.exPack && (Purchases.shared.removeAds || AdsService.shared.rewardedReady) }
+    func playExTrial() {
+        guard !resultBusy else { return }
+        resultBusy = true
+        Task { @MainActor in
+            defer { resultBusy = false }
+            AdsService.shared.dropExpired()
+            if !Purchases.shared.removeAds { guard await AdsService.shared.showRewarded() else { return } }
+            exTrialGranted = true
+            play(stage: Self.NC)
+        }
+    }
     func playEndless() { result = nil; session.start(.endless(seed: Daily.key())); screen = .playing }
     func quit() {
         session.quitRun()
@@ -205,7 +249,7 @@ final class AppModel {
 
     // MARK: progress
 
-    func unlocked(_ n: Int) -> Bool { n == 0 || n >= Self.NC || cleared[n - 1] != nil }   // EX stages are a separate pack: always open
+    func unlocked(_ n: Int) -> Bool { n == 0 || n >= Self.NC || cleared[n - 1] != nil || skipped.contains(n - 1) }   // EX stages are a separate pack: always open
     func stageName(_ n: Int) -> String {
         n < Self.NC ? String(localized: "ステージ\(n + 1)") : String(localized: "EX\(n - Self.NC + 1)")
     }
@@ -235,15 +279,20 @@ final class AppModel {
                     sub = String(localized: "自己ベスト更新！") + " " + sub
                 }
                 Store.shared.cleared = cleared; Store.shared.assist = assist
+                if fails[st] != nil { fails[st] = nil; Store.shared.fails = fails }
+                if skipped.remove(st) != nil { Store.shared.skipped = skipped }
                 if st + 1 < Self.NALL && unlocked(st + 1) {
                     if st + 1 != Self.NC { hasNext = true } else { sub += "\n" + String(localized: "全ステージクリア！") }
                 } else if st + 1 >= Self.NALL { sub += "\n" + String(localized: "EX全部クリア！") }
             } else {
+                if cleared[st] == nil { fails[st, default: 0] += 1; Store.shared.fails = fails }
                 title = Self.deathText(o.why)
                 big = String(localized: "あと \(s.metersLeft) m")
             }
             let canRevive = !o.win && !s.revived && o.why != .rival
-            result = RunResult(title: title, big: big, sub: sub, win: o.win, canRevive: canRevive, hasNext: hasNext, endless: false, stage: st,
+            // stuck: offer to open the next stage (not for the last main stage; EX stages are always open)
+            let canSkip = !o.win && st + 1 < Self.NC && !unlocked(st + 1) && fails[st, default: 0] >= Self.failsBeforeSkip
+            result = RunResult(title: title, big: big, sub: sub, win: o.win, canRevive: canRevive, canSkip: canSkip, hasNext: hasNext, endless: false, stage: st,
                                replay: s.replayable ? s.recording : nil)
         } else {
             let m = s.meters
@@ -257,7 +306,9 @@ final class AppModel {
             DailyNotice.afterEndlessRun()
             result = RunResult(title: Self.deathText(o.why), big: "\(m) m", sub: sub, win: false, canRevive: false, hasNext: false, endless: true, stage: nil)
         }
-        AdsService.shared.countRun(died: o.win == false)
+        AdsService.shared.countRun()
+        showRemoveAdsOffer = AdsService.shared.offerRemoveAds && !Purchases.shared.removeAds && Purchases.shared.price(Purchases.removeAdsID) != nil
+        AdsService.shared.offerRemoveAds = false
         adOfferedThisResult = false
         screen = .result
     }

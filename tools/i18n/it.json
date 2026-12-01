@@ -128,5 +128,8 @@
   "音を消す": "Silenzia",
   "（復活あり：タイムは記録されない）": " (rianimato: tempo non registrato)",
   "この端末では、みんなで遊ぶが制限されています": "\"Gioca insieme\" è limitato su questo dispositivo.",
-  "ホストが部屋を抜けました": "L'host ha lasciato la stanza."
+  "ホストが部屋を抜けました": "L'host ha lasciato la stanza.",
+  "広告を見て次のステージへ": "Guarda un annuncio – Livello successivo",
+  "EX1をおためし（1回）": "Prova EX1 (1 volta)",
+  "広告を見てEX1をおためし（1回）": "Guarda un annuncio – Prova EX1 (1 volta)"
 }

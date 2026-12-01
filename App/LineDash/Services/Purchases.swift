@@ -1,23 +1,28 @@
 import StoreKit
 import Observation
 
-/// In-app purchases with StoreKit 2: two non-consumables.
+/// In-app purchases with StoreKit 2: three non-consumables.
 /// - Remove Ads: no interstitials, and revive without watching an ad.
 /// - EX Pack: the 20 EX stages (playable without clearing the main stages).
+/// - Bundle: both of the above (offered only to players who own neither).
 @MainActor
 @Observable
 final class Purchases {
     static let shared = Purchases()
     static let removeAdsID = "com.koshin.nazotterun.removeads"
     static let exPackID = "com.koshin.nazotterun.expack"
+    static let bundleID = "com.koshin.nazotterun.bundle"
 
     private(set) var products: [String: Product] = [:]
     private(set) var owned: Set<String> = Set(UserDefaults.standard.stringArray(forKey: "iap.owned") ?? [])
     private(set) var busy = false
     var lastError: String? = nil
 
-    var removeAds: Bool { owned.contains(Self.removeAdsID) }
-    var exPack: Bool { owned.contains(Self.exPackID) }
+    var bundle: Bool { owned.contains(Self.bundleID) }
+    var removeAds: Bool { owned.contains(Self.removeAdsID) || bundle }
+    var exPack: Bool { owned.contains(Self.exPackID) || bundle }
+    /// the bundle is a better deal only while neither item is owned (and the store knows it)
+    var bundleOffered: Bool { !removeAds && !exPack && products[Self.bundleID] != nil }
     private var updates: Task<Void, Never>? = nil
 
     func start() {
@@ -30,7 +35,7 @@ final class Purchases {
     }
 
     func loadProducts() async {
-        guard let list = try? await Product.products(for: [Self.removeAdsID, Self.exPackID]) else { return }
+        guard let list = try? await Product.products(for: [Self.removeAdsID, Self.exPackID, Self.bundleID]) else { return }
         products = Dictionary(uniqueKeysWithValues: list.map { ($0.id, $0) })
     }
 

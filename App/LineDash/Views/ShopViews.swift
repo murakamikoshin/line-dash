@@ -10,6 +10,7 @@ struct ShopButtons: View {
                 buy(Purchases.removeAdsID, "広告を消す", owned: iap.removeAds)
                 buy(Purchases.exPackID, "EXパック", owned: iap.exPack)
             }
+            if iap.bundleOffered { BundleButton() }
             Button("購入を復元") { AudioEngine.shared.se(.button, vol: 0.45); Task { await iap.restore() } }
                 .pencil(.plain, height: 40, font: 14).disabled(iap.busy)
             if AdsService.shared.privacyOptionsRequired {
@@ -34,6 +35,25 @@ struct ShopButtons: View {
     }
 }
 
+/// Remove Ads + EX Pack in one purchase.
+@MainActor
+struct BundleButton: View {
+    var then: () -> Void = {}
+    private var iap: Purchases { Purchases.shared }
+    var body: some View {
+        Button {
+            AudioEngine.shared.se(.button, vol: 0.45)
+            Task { if await iap.buy(Purchases.bundleID) { then() } }
+        } label: {
+            VStack(spacing: 0) {
+                Text(String(localized: "広告を消す") + "＋" + String(localized: "EXパック"))
+                Text(iap.price(Purchases.bundleID) ?? "…").font(Theme.font(11, black: false))
+            }
+        }
+        .pencil(.plain, height: 52).disabled(iap.busy)
+    }
+}
+
 /// Shown when "EXステージ" is tapped without the EX Pack.
 @MainActor
 struct ExShopView: View {
@@ -52,6 +72,13 @@ struct ExShopView: View {
                     Text(String(localized: "EXパックを買う") + (iap.price(Purchases.exPackID).map { "（\($0)）" } ?? ""))
                 }
                 .pencil(.yellow).padding(.top, 10).disabled(iap.busy)
+                if iap.bundleOffered { BundleButton { model.showSelect(ex: true) }.padding(.top, 6) }
+                if model.exTrialAvailable {
+                    Button(iap.removeAds ? "EX1をおためし（1回）" : "広告を見てEX1をおためし（1回）") {
+                        AudioEngine.shared.se(.button, vol: 0.45); model.playExTrial()
+                    }
+                    .pencil(.plain).padding(.top, 6).disabled(model.resultBusy || iap.busy)
+                }
                 Button("購入を復元") {
                     AudioEngine.shared.se(.button, vol: 0.45)
                     Task { await iap.restore(); if iap.exPack { model.showSelect(ex: true) } }

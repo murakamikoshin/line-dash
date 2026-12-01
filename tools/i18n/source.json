@@ -60,6 +60,11 @@
   "note": "extra stage name, e.g. EX3 (keep 'EX')"
  },
  {
+  "key": "EX1をおためし（1回）",
+  "en": "Try EX1 (once)",
+  "note": "shop button: play the first EX stage once for free"
+ },
+ {
   "key": "EXステージ",
   "en": "EX Stages",
   "note": "title button / screen title for the extra stages"
@@ -455,9 +460,19 @@
   "note": "shop button: remove ads"
  },
  {
+  "key": "広告を見てEX1をおためし（1回）",
+  "en": "Watch an ad – Try EX1 (once)",
+  "note": "shop button: watch a rewarded ad to play the first EX stage once"
+ },
+ {
   "key": "広告を見て復活（1回だけ）",
   "en": "Watch an ad to revive (once)",
   "note": "result button: watch a rewarded video ad to revive, once per run"
+ },
+ {
+  "key": "広告を見て次のステージへ",
+  "en": "Watch an ad – Next stage",
+  "note": "result button after several deaths on one stage: watch a rewarded ad to open the next stage"
  },
  {
   "key": "復活する（1回だけ）",

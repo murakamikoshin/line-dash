@@ -5,8 +5,8 @@ import UserMessagingPlatform
 import Observation
 
 /// Ads (Google AdMob), modelled on 弾幕メーカー's AdsService, trimmed to what this game uses:
-///  1. Rewarded: "watch an ad to revive" on the result card (the player chooses to watch).
-///  2. Interstitial: when leaving a result card after a death — every 3 deaths, at least 75 s after any ad,
+///  1. Rewarded (the player chooses to watch): revive / skip a stage after several deaths / try EX1 once.
+///  2. Interstitial: when leaving a result card — every 3 runs (cleared or not), at least 75 s after any ad,
 ///     never during play, never for new players (first 24 h or 10 runs), never for "Remove Ads" buyers.
 /// Before the SDK starts: consent (UMP, only where the law requires a form) → a one-screen explanation → ATT.
 @MainActor
@@ -34,16 +34,20 @@ final class AdsService: NSObject, FullScreenContentDelegate {
     private var onRewardedDismiss: ((Bool) -> Void)?
     private var onInterstitialDismiss: (() -> Void)?
     private var earned = false
+    private var interstitialShown = false
     /// a full-screen ad is on screen (RootView does not resume the game's music under it)
     private(set) var presenting = false
     /// set by AppModel: consent / tracking screens wait while a run is being played
     var isPlaying: () -> Bool = { false }
 
-    static let deathsBetweenInterstitials = 3
+    static let runsBetweenInterstitials = 3
     static let minSecondsBetweenAds: TimeInterval = 75
     static let graceSeconds: TimeInterval = 24 * 60 * 60
     static let gracePlays = 10
-    private var deathsSinceAd = 0
+    private var runsSinceAd = 0
+    private var interstitialRetries = 0
+    /// an interstitial just played: the next result card offers "Remove Ads" once (AppModel clears it)
+    var offerRemoveAds = false
     private var lastAdAt = Date()
     private static let firstSeenKey = "ads.firstSeen", lifetimePlaysKey = "ads.lifetimePlays"
 
@@ -170,13 +174,22 @@ final class AdsService: NSObject, FullScreenContentDelegate {
         ad?.fullScreenContentDelegate = self
         interstitial = ad
         interstitialLoadedAt = Date()
+        if ad == nil {   // retry later: 30 s, 60 s, ... up to 5 min
+            interstitialRetries += 1
+            let wait = UInt64(min(300, 30 * interstitialRetries)) * 1_000_000_000
+            Task { [weak self] in
+                try? await Task.sleep(nanoseconds: wait)
+                guard !Purchases.shared.removeAds else { return }
+                await self?.loadInterstitial()
+            }
+        } else { interstitialRetries = 0 }
     }
 
-    /// A run ended (any mode). Deaths count toward the interstitial.
-    func countRun(died: Bool) {
+    /// A run ended (any mode): cleared or not, it counts toward the interstitial.
+    func countRun() {
         let d = UserDefaults.standard
         d.set(d.integer(forKey: Self.lifetimePlaysKey) + 1, forKey: Self.lifetimePlaysKey)
-        if died { deathsSinceAd += 1 }
+        runsSinceAd += 1
     }
 
     var inNewPlayerGrace: Bool {
@@ -190,12 +203,12 @@ final class AdsService: NSObject, FullScreenContentDelegate {
     func showInterstitialIfDue() async {
         guard !Purchases.shared.removeAds, !presenting else { return }
         dropExpired()
-        guard deathsSinceAd >= Self.deathsBetweenInterstitials, Date().timeIntervalSince(lastAdAt) >= Self.minSecondsBetweenAds,
+        guard runsSinceAd >= Self.runsBetweenInterstitials, Date().timeIntervalSince(lastAdAt) >= Self.minSecondsBetweenAds,
               !inNewPlayerGrace, let ad = interstitial, let vc = Self.topViewController() else {
             if interstitial == nil { Task { await loadInterstitial() } }   // never make the result card wait for a load
             return
         }
-        deathsSinceAd = 0
+        runsSinceAd = 0
         lastAdAt = Date()
         presenting = true
         AudioEngine.shared.appDidEnterBackground()
@@ -223,6 +236,9 @@ final class AdsService: NSObject, FullScreenContentDelegate {
         return ok
     }
 
+    nonisolated func adWillPresentFullScreenContent(_ ad: FullScreenPresentingAd) {
+        Task { @MainActor in if onInterstitialDismiss != nil { interstitialShown = true } }
+    }
     nonisolated func adDidDismissFullScreenContent(_ ad: FullScreenPresentingAd) {
         Task { @MainActor in await finishPresentation() }
     }
@@ -234,6 +250,7 @@ final class AdsService: NSObject, FullScreenContentDelegate {
         if let h = onInterstitialDismiss {
             interstitial = nil
             onInterstitialDismiss = nil
+            if interstitialShown { offerRemoveAds = true; interstitialShown = false }
             lastAdAt = Date()
             h()
             await loadInterstitial()

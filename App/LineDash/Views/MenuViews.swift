@@ -247,8 +247,17 @@ struct ResultView: View {
                             } else {
                                 Button("もう一回") { tap(); model.leaveResult { model.play(stage: st) } }.pencil(.yellow)
                                 if r.canRevive { Button(model.reviveNeedsAd ? "広告を見て復活（1回だけ）" : "復活する（1回だけ）") { tap(); model.revive() }.pencil(.plain) }
+                                if r.canSkip && model.skipAvailable { Button(model.skipNeedsAd ? "広告を見て次のステージへ" : "次のステージへ") { tap(); model.skipStage() }.pencil(.plain) }
                             }
                             Button("ステージ選択") { tap(); model.leaveResult { model.showSelect(ex: st >= AppModel.NC) } }.pencil(.plain)
+                        }
+                        if model.showRemoveAdsOffer && !Purchases.shared.removeAds {
+                            Button {
+                                tap(); Task { _ = await Purchases.shared.buy(Purchases.removeAdsID) }
+                            } label: {
+                                Text(String(localized: "広告を消す") + (Purchases.shared.price(Purchases.removeAdsID).map { "（\($0)）" } ?? ""))
+                            }
+                            .pencil(.plain, height: 40, font: 14).disabled(Purchases.shared.busy)
                         }
                     }
                     .padding(.top, 8)

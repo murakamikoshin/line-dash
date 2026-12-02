@@ -131,5 +131,19 @@
   "ホストが部屋を抜けました": "Oda sahibi odadan ayrıldı.",
   "広告を見て次のステージへ": "Reklam izle – Sonraki bölüm",
   "EX1をおためし（1回）": "EX1'i dene (1 kez)",
-  "広告を見てEX1をおためし（1回）": "Reklam izle – EX1'i dene (1 kez)"
+  "広告を見てEX1をおためし（1回）": "Reklam izle – EX1'i dene (1 kez)",
+  "きまりに同意して保存": "Kuralları kabul et ve kaydet",
+  "この人を表示しない": "Bu oyuncuyu gizle",
+  "この名前は使えません": "Bu ad kullanılamaz.",
+  "ほかの人を傷つける名前、個人情報、なりすましは禁止です。違反した名前は表示されなくなります。": "Kırıcı adlar, kişisel bilgiler ve başkasının kimliğine bürünmek yasaktır. Kurallara uymayan adlar gizlenir.",
+  "ランキングに出る名前を決められます。名前は世界中の人に表示されます。": "Sıralamada görünecek adı seç. Dünyadaki herkes görebilir.",
+  "ランキングの名前": "Sıralama adı",
+  "利用のきまり": "Kurallar",
+  "名前": "Ad",
+  "名前を決めていない人は、Game Center のニックネームが出ます。": "Ad seçmeyen oyuncular Game Center takma adlarıyla görünür.",
+  "名前を消す": "Adı kaldır",
+  "次に記録を更新したときから、みんなに表示されます": "Diğerleri bir sonraki rekorundan itibaren görecek.",
+  "英数字は10文字、かなは8文字、漢字などは4文字まで": "En fazla 10 harf (A–Z) veya rakam, 8 Japonca kana ya da diğer yazılardan 4 karakter",
+  "表示しない人をもどす": "Gizlenen oyuncuları tekrar göster",
+  "通報して表示しない": "Bildir ve gizle"
 }

@@ -131,5 +131,19 @@
   "ホストが部屋を抜けました": "Der Host hat den Raum verlassen.",
   "広告を見て次のステージへ": "Werbung ansehen – Nächstes Level",
   "EX1をおためし（1回）": "EX1 testen (1×)",
-  "広告を見てEX1をおためし（1回）": "Werbung ansehen – EX1 testen (1×)"
+  "広告を見てEX1をおためし（1回）": "Werbung ansehen – EX1 testen (1×)",
+  "きまりに同意して保存": "Regeln zustimmen und speichern",
+  "この人を表示しない": "Diesen Spieler ausblenden",
+  "この名前は使えません": "Dieser Name ist nicht erlaubt.",
+  "ほかの人を傷つける名前、個人情報、なりすましは禁止です。違反した名前は表示されなくなります。": "Keine beleidigenden Namen, persönlichen Daten oder falschen Identitäten. Namen, die gegen die Regeln verstoßen, werden ausgeblendet.",
+  "ランキングに出る名前を決められます。名前は世界中の人に表示されます。": "Wähle den Namen, der in der Rangliste steht. Alle auf der Welt können ihn sehen.",
+  "ランキングの名前": "Name in der Rangliste",
+  "利用のきまり": "Regeln",
+  "名前": "Name",
+  "名前を決めていない人は、Game Center のニックネームが出ます。": "Wer keinen Namen gewählt hat, erscheint mit seinem Game Center-Spitznamen.",
+  "名前を消す": "Namen entfernen",
+  "次に記録を更新したときから、みんなに表示されます": "Andere sehen ihn ab deinem nächsten Rekord.",
+  "英数字は10文字、かなは8文字、漢字などは4文字まで": "Bis zu 10 Buchstaben A–Z oder Ziffern, 8 japanische Kana oder 4 Zeichen anderer Schriften",
+  "表示しない人をもどす": "Ausgeblendete Spieler wieder zeigen",
+  "通報して表示しない": "Melden und ausblenden"
 }

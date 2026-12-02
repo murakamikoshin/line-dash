@@ -110,9 +110,24 @@
   "note": "multiplayer lobby: header of the player list"
  },
  {
+  "key": "きまりに同意して保存",
+  "en": "Agree to the rules and save",
+  "note": "save button"
+ },
+ {
   "key": "くろ",
   "en": "Black",
   "note": "colour name: black"
+ },
+ {
+  "key": "この人を表示しない",
+  "en": "Hide this player",
+  "note": "menu item"
+ },
+ {
+  "key": "この名前は使えません",
+  "en": "This name can't be used.",
+  "note": "the name contains a forbidden word"
  },
  {
   "key": "この端末では、みんなで遊ぶが制限されています",
@@ -138,6 +153,11 @@
   "key": "なぞるとスタート。指は離してもOK",
   "en": "Draw to start. You can lift your finger.",
   "note": "hint before a run: draw (trace) to start; you may lift your finger"
+ },
+ {
+  "key": "ほかの人を傷つける名前、個人情報、なりすましは禁止です。違反した名前は表示されなくなります。",
+  "en": "No offensive names, personal information or impersonation. Names that break the rules will be hidden.",
+  "note": "rules"
  },
  {
   "key": "または",
@@ -345,6 +365,16 @@
   "note": "runner type: pogo stick"
  },
  {
+  "key": "ランキングに出る名前を決められます。名前は世界中の人に表示されます。",
+  "en": "Choose the name shown in the ranking. Everyone in the world can see it.",
+  "note": "explanation"
+ },
+ {
+  "key": "ランキングの名前",
+  "en": "Ranking name",
+  "note": "button and card title: choose the name shown in the ranking"
+ },
+ {
   "key": "ランキングは Game Center にサインインすると見られる",
   "en": "Sign in to Game Center to see the ranking.",
   "note": "message: sign in to Game Center to see the ranking (keep 'Game Center')"
@@ -400,6 +430,11 @@
   "note": "all stages cleared!"
  },
  {
+  "key": "利用のきまり",
+  "en": "Rules",
+  "note": "link button to the rules page"
+ },
+ {
   "key": "加速",
   "en": "Speed-up",
   "note": "stage gimmick: the runner speeds up"
@@ -423,6 +458,21 @@
   "key": "同じコードの人を待っています…",
   "en": "Waiting for players with the same code…",
   "note": "multiplayer lobby while matching"
+ },
+ {
+  "key": "名前",
+  "en": "Name",
+  "note": "text field placeholder"
+ },
+ {
+  "key": "名前を決めていない人は、Game Center のニックネームが出ます。",
+  "en": "Players without a name are shown with their Game Center nickname.",
+  "note": "explanation"
+ },
+ {
+  "key": "名前を消す",
+  "en": "Remove name",
+  "note": "button"
  },
  {
   "key": "壁に激突…",
@@ -510,6 +560,11 @@
   "note": "hint: swipe sideways for stages 31-60"
  },
  {
+  "key": "次に記録を更新したときから、みんなに表示されます",
+  "en": "Others will see it from your next new best.",
+  "note": "when a new name takes effect"
+ },
+ {
   "key": "次のステージへ",
   "en": "Next stage",
   "note": "button: next stage"
@@ -565,9 +620,19 @@
   "note": "runner type: bicycle"
  },
  {
+  "key": "英数字は10文字、かなは8文字、漢字などは4文字まで",
+  "en": "Up to 10 letters A–Z or digits, 8 Japanese kana, or 4 characters of other scripts",
+  "note": "length limits"
+ },
+ {
   "key": "落ちた…",
   "en": "Fell…",
   "note": "death: fell"
+ },
+ {
+  "key": "表示しない人をもどす",
+  "en": "Show hidden players again",
+  "note": "button"
  },
  {
   "key": "設定",
@@ -628,6 +693,11 @@
   "key": "車",
   "en": "Car",
   "note": "runner type: car"
+ },
+ {
+  "key": "通報して表示しない",
+  "en": "Report and hide",
+  "note": "menu item on another player's row"
  },
  {
   "key": "部屋",

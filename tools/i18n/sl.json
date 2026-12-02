@@ -131,5 +131,19 @@
   "ホストが部屋を抜けました": "Gostitelj je zapustil sobo.",
   "広告を見て次のステージへ": "Oglej si oglas – Naslednja stopnja",
   "EX1をおためし（1回）": "Preizkusi EX1 (1×)",
-  "広告を見てEX1をおためし（1回）": "Oglej si oglas – Preizkusi EX1 (1×)"
+  "広告を見てEX1をおためし（1回）": "Oglej si oglas – Preizkusi EX1 (1×)",
+  "きまりに同意して保存": "Sprejmi pravila in shrani",
+  "この人を表示しない": "Skrij tega igralca",
+  "この名前は使えません": "Tega imena ni mogoče uporabiti.",
+  "ほかの人を傷つける名前、個人情報、なりすましは禁止です。違反した名前は表示されなくなります。": "Prepovedani so žaljiva imena, osebni podatki in lažno predstavljanje. Imena, ki kršijo pravila, bodo skrita.",
+  "ランキングに出る名前を決められます。名前は世界中の人に表示されます。": "Izberi ime, prikazano na lestvici. Vidijo ga lahko vsi po svetu.",
+  "ランキングの名前": "Ime na lestvici",
+  "利用のきまり": "Pravila",
+  "名前": "Ime",
+  "名前を決めていない人は、Game Center のニックネームが出ます。": "Igralci brez imena so prikazani z vzdevkom iz Game Centra.",
+  "名前を消す": "Odstrani ime",
+  "次に記録を更新したときから、みんなに表示されます": "Drugi ga bodo videli od tvojega naslednjega rekorda.",
+  "英数字は10文字、かなは8文字、漢字などは4文字まで": "Največ 10 črk A–Z ali števk, 8 japonskih znakov kana ali 4 znaki drugih pisav",
+  "表示しない人をもどす": "Znova prikaži skrite igralce",
+  "通報して表示しない": "Prijavi in skrij"
 }

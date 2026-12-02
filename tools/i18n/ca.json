@@ -131,5 +131,19 @@
   "ホストが部屋を抜けました": "L'amfitrió ha sortit de la sala.",
   "広告を見て次のステージへ": "Mira un anunci – Nivell següent",
   "EX1をおためし（1回）": "Prova EX1 (un cop)",
-  "広告を見てEX1をおためし（1回）": "Mira un anunci – Prova EX1 (un cop)"
+  "広告を見てEX1をおためし（1回）": "Mira un anunci – Prova EX1 (un cop)",
+  "きまりに同意して保存": "Accepta les normes i desa",
+  "この人を表示しない": "Amaga aquest jugador",
+  "この名前は使えません": "Aquest nom no es pot fer servir.",
+  "ほかの人を傷つける名前、個人情報、なりすましは禁止です。違反した名前は表示されなくなります。": "No s'admeten noms ofensius, dades personals ni suplantacions d'identitat. Els noms que incompleixin les normes s'amagaran.",
+  "ランキングに出る名前を決められます。名前は世界中の人に表示されます。": "Tria el nom que surt al rànquing. El pot veure tothom, arreu del món.",
+  "ランキングの名前": "Nom al rànquing",
+  "利用のきまり": "Normes",
+  "名前": "Nom",
+  "名前を決めていない人は、Game Center のニックネームが出ます。": "Els jugadors sense nom es mostren amb el seu àlies de Game Center.",
+  "名前を消す": "Esborra el nom",
+  "次に記録を更新したときから、みんなに表示されます": "Els altres el veuran a partir del teu pròxim rècord.",
+  "英数字は10文字、かなは8文字、漢字などは4文字まで": "Fins a 10 lletres A–Z o xifres, 8 kana japonesos o 4 caràcters d'altres escriptures",
+  "表示しない人をもどす": "Torna a mostrar els jugadors amagats",
+  "通報して表示しない": "Denuncia i amaga"
 }

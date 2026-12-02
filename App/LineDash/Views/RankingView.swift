@@ -5,6 +5,10 @@ import SwiftUI
 struct RankingView: View {
     @State private var tab: GameCenter.Tab = .today
     var reloadKey: Int = 0
+    @State private var naming = false
+    @State private var picked: GameCenter.Row? = nil
+    @State private var localReload = 0
+    @Environment(\.openURL) private var openURL
     private var gc: GameCenter { GameCenter.shared }
 
     var body: some View {
@@ -25,11 +29,26 @@ struct RankingView: View {
                     }
                     .font(Theme.font(15, black: false))
                     .foregroundStyle(r.me ? Theme.red : Theme.pencil)
+                    .contentShape(Rectangle())
+                    .onTapGesture { if r.me { naming = true } else { picked = r } }
+                    .accessibilityAddTraits(.isButton)
                 }
             }
             .padding(.top, 6)
+            if gc.state != .signedOut {
+                Button("ランキングの名前") { AudioEngine.shared.se(.button, vol: 0.45); naming = true }
+                    .pencil(.plain, height: 40, font: 14).padding(.top, 8)
+            }
         }
-        .task(id: "\(tab)-\(reloadKey)") { await gc.load(tab) }
+        .task(id: "\(tab)-\(reloadKey)-\(localReload)") { await gc.load(tab) }
+        .sheet(isPresented: $naming, onDismiss: { localReload += 1 }) { RankingNameView() }
+        .confirmationDialog(picked?.name ?? "", isPresented: Binding(get: { picked != nil }, set: { if !$0 { picked = nil } }), titleVisibility: .visible, presenting: picked) { r in
+            Button("通報して表示しない", role: .destructive) {
+                RankingBlocks.shared.hide(r.id); localReload += 1
+                if let u = RankingName.reportURL(r) { openURL(u) { ok in if !ok { openURL(RankingName.contactURL) } } }
+            }
+            Button("この人を表示しない") { RankingBlocks.shared.hide(r.id); localReload += 1 }
+        }
     }
 
     private var message: String {

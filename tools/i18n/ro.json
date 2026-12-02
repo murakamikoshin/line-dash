@@ -131,5 +131,19 @@
   "ホストが部屋を抜けました": "Gazda a părăsit camera.",
   "広告を見て次のステージへ": "Vezi o reclamă – Nivelul următor",
   "EX1をおためし（1回）": "Încearcă EX1 (o dată)",
-  "広告を見てEX1をおためし（1回）": "Vezi o reclamă – Încearcă EX1 (o dată)"
+  "広告を見てEX1をおためし（1回）": "Vezi o reclamă – Încearcă EX1 (o dată)",
+  "きまりに同意して保存": "Acceptă regulile și salvează",
+  "この人を表示しない": "Ascunde acest jucător",
+  "この名前は使えません": "Acest nume nu poate fi folosit.",
+  "ほかの人を傷つける名前、個人情報、なりすましは禁止です。違反した名前は表示されなくなります。": "Sunt interzise numele jignitoare, datele personale și uzurparea identității. Numele care încalcă regulile vor fi ascunse.",
+  "ランキングに出る名前を決められます。名前は世界中の人に表示されます。": "Alege numele afișat în clasament. Îl poate vedea toată lumea.",
+  "ランキングの名前": "Nume în clasament",
+  "利用のきまり": "Reguli",
+  "名前": "Nume",
+  "名前を決めていない人は、Game Center のニックネームが出ます。": "Jucătorii fără nume apar cu porecla lor din Game Center.",
+  "名前を消す": "Șterge numele",
+  "次に記録を更新したときから、みんなに表示されます": "Ceilalți îl vor vedea de la următorul tău record.",
+  "英数字は10文字、かなは8文字、漢字などは4文字まで": "Până la 10 litere A–Z sau cifre, 8 kana japoneze ori 4 caractere din alte scrieri",
+  "表示しない人をもどす": "Arată din nou jucătorii ascunși",
+  "通報して表示しない": "Raportează și ascunde"
 }

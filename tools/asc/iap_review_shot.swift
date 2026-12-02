@@ -30,6 +30,7 @@ struct ExShop: View {
     }
 }
 struct Settings: View {
+    var bundle = false
     var body: some View {
         Card {
             HStack { Text("設定").font(Theme.font(28)).foregroundStyle(Theme.pencil); Spacer(); Button("もどる") {}.pencil(.plain).frame(width: 96) }
@@ -38,6 +39,7 @@ struct Settings: View {
                 Button {} label: { VStack(spacing: 0) { Text("広告を消す"); Text("¥300").font(Theme.font(11, black: false)) } }.pencil(.plain, height: 52)
                 Button {} label: { VStack(spacing: 0) { Text("EXパック"); Text("¥300").font(Theme.font(11, black: false)) } }.pencil(.plain, height: 52)
             }.padding(.top, 6)
+            if bundle { Button {} label: { VStack(spacing: 0) { Text("広告を消す＋EXパック"); Text("¥500").font(Theme.font(11, black: false)) } }.pencil(.plain, height: 52).padding(.top, 8) }
             Button("購入を復元") {}.pencil(.plain, height: 40, font: 14).padding(.top, 8)
         }.padding(20)
     }
@@ -53,5 +55,5 @@ struct Settings: View {
     for f in ["ZenMaruGothic-Black", "ZenMaruGothic-Medium"] {
         CTFontManagerRegisterFontsForURL(URL(fileURLWithPath: "/Users/murakami/Desktop/line-dash/App/LineDash/Resources/Fonts/\(f).ttf") as CFURL, .process, nil)
     }
-    shot(ExShop(), "iap_expack.png"); shot(Settings(), "iap_removeads.png")
+    shot(ExShop(), "iap_expack.png"); shot(Settings(), "iap_removeads.png"); shot(Settings(bundle: true), "bundle.png")
 } }

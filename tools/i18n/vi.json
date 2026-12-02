@@ -131,5 +131,19 @@
  "ホストが部屋を抜けました": "Chủ phòng đã rời phòng.",
  "広告を見て次のステージへ": "Xem quảng cáo – Màn tiếp",
  "EX1をおためし（1回）": "Thử EX1 (1 lần)",
- "広告を見てEX1をおためし（1回）": "Xem quảng cáo – Thử EX1 (1 lần)"
+ "広告を見てEX1をおためし（1回）": "Xem quảng cáo – Thử EX1 (1 lần)",
+ "きまりに同意して保存": "Đồng ý quy định và lưu",
+ "この人を表示しない": "Ẩn người chơi này",
+ "この名前は使えません": "Không dùng được tên này.",
+ "ほかの人を傷つける名前、個人情報、なりすましは禁止です。違反した名前は表示されなくなります。": "Cấm tên xúc phạm, thông tin cá nhân và mạo danh. Tên vi phạm quy định sẽ bị ẩn.",
+ "ランキングに出る名前を決められます。名前は世界中の人に表示されます。": "Chọn tên hiển thị trên bảng xếp hạng. Mọi người trên thế giới đều thấy tên này.",
+ "ランキングの名前": "Tên xếp hạng",
+ "利用のきまり": "Quy định",
+ "名前": "Tên",
+ "名前を決めていない人は、Game Center のニックネームが出ます。": "Người chơi chưa đặt tên sẽ hiện biệt danh Game Center.",
+ "名前を消す": "Xóa tên",
+ "次に記録を更新したときから、みんなに表示されます": "Người khác sẽ thấy từ lần bạn lập kỷ lục mới tiếp theo.",
+ "英数字は10文字、かなは8文字、漢字などは4文字まで": "Tối đa 10 chữ cái A–Z hoặc chữ số, 8 chữ kana tiếng Nhật, hoặc 4 ký tự thuộc hệ chữ khác",
+ "表示しない人をもどす": "Hiện lại người chơi đã ẩn",
+ "通報して表示しない": "Báo cáo và ẩn"
 }

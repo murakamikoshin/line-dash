@@ -131,5 +131,19 @@
   "ホストが部屋を抜けました": "De host heeft de kamer verlaten.",
   "広告を見て次のステージへ": "Bekijk een advertentie – Volgend level",
   "EX1をおためし（1回）": "Probeer EX1 (1×)",
-  "広告を見てEX1をおためし（1回）": "Bekijk een advertentie – Probeer EX1 (1×)"
+  "広告を見てEX1をおためし（1回）": "Bekijk een advertentie – Probeer EX1 (1×)",
+  "きまりに同意して保存": "Akkoord met regels en bewaar",
+  "この人を表示しない": "Verberg deze speler",
+  "この名前は使えません": "Deze naam kan niet worden gebruikt.",
+  "ほかの人を傷つける名前、個人情報、なりすましは禁止です。違反した名前は表示されなくなります。": "Geen kwetsende namen, persoonlijke gegevens of namen van iemand anders. Namen die de regels overtreden, worden verborgen.",
+  "ランキングに出る名前を決められます。名前は世界中の人に表示されます。": "Kies de naam die in de ranglijst staat. Iedereen ter wereld kan hem zien.",
+  "ランキングの名前": "Naam in de ranglijst",
+  "利用のきまり": "Regels",
+  "名前": "Naam",
+  "名前を決めていない人は、Game Center のニックネームが出ます。": "Spelers zonder naam staan er met hun Game Center-bijnaam.",
+  "名前を消す": "Verwijder naam",
+  "次に記録を更新したときから、みんなに表示されます": "Anderen zien hem vanaf je volgende record.",
+  "英数字は10文字、かなは8文字、漢字などは4文字まで": "Maximaal 10 letters A–Z of cijfers, 8 Japanse kana of 4 tekens uit andere schriften",
+  "表示しない人をもどす": "Toon verborgen spelers weer",
+  "通報して表示しない": "Meld en verberg"
 }

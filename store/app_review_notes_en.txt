@@ -1,5 +1,7 @@
-1. Screen recording
-A screen recording captured on a physical iPhone running the latest iOS is attached to this App Review Information section. It starts from launching the app from the Home Screen and shows, in order: the App Tracking Transparency prompt, playing Stage 1 (including the game-over screen with "Continue"), Endless mode with its Game Center ranking, the optional notification permission prompt, Settings > Shop with a sandbox purchase of "Remove Ads" and "Restore Purchases", and playing an EX stage. The EX Pack had already been bought with the same sandbox account before recording, so it is shown as "Purchased". Play Together needs two or more devices and is not shown. The app has no account registration, no login and no user-generated content, so there are no such flows to show.
+1. What is new in 1.0.1
+- Ranking names: in Endless > "Ranking name", a player can type a short name (max 10 letters, 8 kana, or 4 other characters) shown in the Endless ranking. Safeguards: rules on the same screen that must be agreed to when saving, a word filter when saving and when showing names, report and hide on every other player's row (tap the row), and an operator block list that removes a reported name for everyone. Reports go to the developer by e-mail and are handled within 24 hours. Contact: https://koshinstudio.com/nazotterun/contact/ There is no account, chat or other posting. The name is stored in the Game Center score itself; "Remove name" deletes it on the device. To test: sign in to Game Center, title screen > Endless.
+- After 5 failures on a stage, an optional rewarded ad opens the next stage. From the EX Stages purchase screen, an optional rewarded ad gives one try of EX1.
+- New in-app purchase: bundle of Remove Ads + EX Pack (Settings > Shop, and the EX Stages purchase screen). It is offered only to players who own neither item.
 
 2. Purpose and target audience
 Nazotte Run is a casual one-finger action game for all ages. A stick figure keeps running to the right, and the player draws the road under its feet in real time with a finger. Ink is limited and refilled by picking up bottles; spikes, pits and steep walls end the run. The value is a quick, intuitive skill game that can be played in short sessions: 60 free stages, a free daily Endless mode with Game Center leaderboards, and 20 optional EX stages (including races against a rival runner).
@@ -10,17 +12,17 @@ Nazotte Run is a casual one-finger action game for all ages. A stick figure keep
 - Endless: title screen > "Endless". Scores are posted to Game Center leaderboards (daily and all-time) if the device is signed in to Game Center.
 - Play Together (optional, up to 4 players): on devices signed in to Game Center, all players enter the same 4-digit code.
 - Replays can be shared as a video or saved to Photos (Photos add-only permission is requested only at that time).
-- In-app purchases: Settings > Shop (Remove Ads, EX Pack, Restore Purchases). The EX Pack can also be bought from the EX Stages button on the title screen.
+- In-app purchases: Settings > Shop (Remove Ads, EX Pack, bundle of both, Restore Purchases). The EX Pack can also be bought from the EX Stages button on the title screen.
 
 4. External services used
 - Apple Game Center (leaderboards and Play Together multiplayer)
 - Apple StoreKit (in-app purchases; no third-party payment processor)
-- Google AdMob (interstitial ads, and optional rewarded ads to continue a run) and Google User Messaging Platform (consent form), with Apple's App Tracking Transparency prompt
+- Google AdMob (interstitial ads, and optional rewarded ads to continue a run, skip a stage or try EX1) and Google User Messaging Platform (consent form), with Apple's App Tracking Transparency prompt
 - Local notifications scheduled on the device (optional daily reminder); no push server
-The app has no backend server of its own and uses no AI services.
+The app has no backend server of its own and uses no AI services. It only reads one small static file (the ranking block list) from koshinstudio.com.
 
 5. Regional differences
 The app works the same in all regions. The only difference is that Google's consent form is shown where required by law (for example the EEA and UK).
 
 6. Regulated industry / third-party material
-Not applicable. The app is not in a regulated industry. All graphics, music and sound effects were created by the developer; no third-party protected material is used.
+Not applicable. The app is not in a regulated industry. Graphics, music and sound effects were created by the developer. The font is Zen Maru Gothic (SIL Open Font License 1.1).

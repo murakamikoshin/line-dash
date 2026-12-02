@@ -131,5 +131,19 @@
   "ホストが部屋を抜けました": "Isäntä poistui huoneesta.",
   "広告を見て次のステージへ": "Katso mainos – Seuraava kenttä",
   "EX1をおためし（1回）": "Kokeile EX1 (kerran)",
-  "広告を見てEX1をおためし（1回）": "Katso mainos – Kokeile EX1 (kerran)"
+  "広告を見てEX1をおためし（1回）": "Katso mainos – Kokeile EX1 (kerran)",
+  "きまりに同意して保存": "Hyväksy säännöt ja tallenna",
+  "この人を表示しない": "Piilota tämä pelaaja",
+  "この名前は使えません": "Tätä nimeä ei voi käyttää.",
+  "ほかの人を傷つける名前、個人情報、なりすましは禁止です。違反した名前は表示されなくなります。": "Loukkaavat nimet, henkilötiedot ja toisena esiintyminen on kielletty. Sääntöjen vastaiset nimet piilotetaan.",
+  "ランキングに出る名前を決められます。名前は世界中の人に表示されます。": "Valitse nimi, joka näkyy tulostaulukossa. Kaikki maailmassa näkevät sen.",
+  "ランキングの名前": "Nimi tulostaulukossa",
+  "利用のきまり": "Säännöt",
+  "名前": "Nimi",
+  "名前を決めていない人は、Game Center のニックネームが出ます。": "Pelaajat, joilla ei ole nimeä, näkyvät Game Center -lempinimellään.",
+  "名前を消す": "Poista nimi",
+  "次に記録を更新したときから、みんなに表示されます": "Muut näkevät sen seuraavasta ennätyksestäsi alkaen.",
+  "英数字は10文字、かなは8文字、漢字などは4文字まで": "Enintään 10 kirjainta A–Z tai numeroa, 8 japanin kana-merkkiä tai 4 muiden kirjoitusten merkkiä",
+  "表示しない人をもどす": "Näytä piilotetut pelaajat taas",
+  "通報して表示しない": "Ilmoita ja piilota"
 }

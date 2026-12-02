@@ -131,5 +131,19 @@
   "ホストが部屋を抜けました": "L'hôte a quitté la salle.",
   "広告を見て次のステージへ": "Regarder une annonce – Niveau suivant",
   "EX1をおためし（1回）": "Essayer EX1 (1 fois)",
-  "広告を見てEX1をおためし（1回）": "Regarder une annonce – Essayer EX1 (1 fois)"
+  "広告を見てEX1をおためし（1回）": "Regarder une annonce – Essayer EX1 (1 fois)",
+  "きまりに同意して保存": "Accepter les règles et enregistrer",
+  "この人を表示しない": "Masquer ce joueur",
+  "この名前は使えません": "Ce nom n'est pas autorisé.",
+  "ほかの人を傷つける名前、個人情報、なりすましは禁止です。違反した名前は表示されなくなります。": "Pas de noms offensants, de renseignements personnels ni d'usurpation d'identité. Les noms qui enfreignent les règles seront masqués.",
+  "ランキングに出る名前を決められます。名前は世界中の人に表示されます。": "Choisis le nom affiché dans le classement. Il est visible dans le monde entier.",
+  "ランキングの名前": "Nom au classement",
+  "利用のきまり": "Règles",
+  "名前": "Nom",
+  "名前を決めていない人は、Game Center のニックネームが出ます。": "Les joueurs sans nom apparaissent avec leur surnom Game Center.",
+  "名前を消す": "Supprimer le nom",
+  "次に記録を更新したときから、みんなに表示されます": "Les autres le verront à partir de ton prochain record.",
+  "英数字は10文字、かなは8文字、漢字などは4文字まで": "10 lettres A–Z ou chiffres, 8 kana japonais ou 4 caractères d'autres écritures au maximum",
+  "表示しない人をもどす": "Réafficher les joueurs masqués",
+  "通報して表示しない": "Signaler et masquer"
 }

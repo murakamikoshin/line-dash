@@ -131,5 +131,19 @@
   "ホストが部屋を抜けました": "Värden lämnade rummet.",
   "広告を見て次のステージへ": "Se en annons – Nästa bana",
   "EX1をおためし（1回）": "Prova EX1 (en gång)",
-  "広告を見てEX1をおためし（1回）": "Se en annons – Prova EX1 (en gång)"
+  "広告を見てEX1をおためし（1回）": "Se en annons – Prova EX1 (en gång)",
+  "きまりに同意して保存": "Godkänn reglerna och spara",
+  "この人を表示しない": "Dölj den här spelaren",
+  "この名前は使えません": "Det här namnet kan inte användas.",
+  "ほかの人を傷つける名前、個人情報、なりすましは禁止です。違反した名前は表示されなくなります。": "Inga kränkande namn, personuppgifter eller namn som utger sig för att vara någon annan. Namn som bryter mot reglerna döljs.",
+  "ランキングに出る名前を決められます。名前は世界中の人に表示されます。": "Välj namnet som visas i rankingen. Alla i hela världen kan se det.",
+  "ランキングの名前": "Namn i rankingen",
+  "利用のきまり": "Regler",
+  "名前": "Namn",
+  "名前を決めていない人は、Game Center のニックネームが出ます。": "Spelare utan namn visas med sitt smeknamn i Game Center.",
+  "名前を消す": "Ta bort namn",
+  "次に記録を更新したときから、みんなに表示されます": "Andra ser det från ditt nästa rekord.",
+  "英数字は10文字、かなは8文字、漢字などは4文字まで": "Högst 10 bokstäver A–Z eller siffror, 8 japanska kana eller 4 tecken i andra skriftsystem",
+  "表示しない人をもどす": "Visa dolda spelare igen",
+  "通報して表示しない": "Anmäl och dölj"
 }

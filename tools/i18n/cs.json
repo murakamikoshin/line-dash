@@ -131,5 +131,19 @@
   "ホストが部屋を抜けました": "Hostitel opustil místnost.",
   "広告を見て次のステージへ": "Zhlédnout reklamu – Další úroveň",
   "EX1をおためし（1回）": "Vyzkoušet EX1 (1×)",
-  "広告を見てEX1をおためし（1回）": "Zhlédnout reklamu – Vyzkoušet EX1 (1×)"
+  "広告を見てEX1をおためし（1回）": "Zhlédnout reklamu – Vyzkoušet EX1 (1×)",
+  "きまりに同意して保存": "Souhlasit s pravidly a uložit",
+  "この人を表示しない": "Skrýt tohoto hráče",
+  "この名前は使えません": "Toto jméno nelze použít.",
+  "ほかの人を傷つける名前、個人情報、なりすましは禁止です。違反した名前は表示されなくなります。": "Urážlivá jména, osobní údaje a vydávání se za někoho jiného jsou zakázány. Jména porušující pravidla budou skryta.",
+  "ランキングに出る名前を決められます。名前は世界中の人に表示されます。": "Zvol si jméno, které se ukáže v žebříčku. Uvidí ho lidé z celého světa.",
+  "ランキングの名前": "Jméno v žebříčku",
+  "利用のきまり": "Pravidla",
+  "名前": "Jméno",
+  "名前を決めていない人は、Game Center のニックネームが出ます。": "Hráči bez jména se zobrazují pod svou přezdívkou z Game Center.",
+  "名前を消す": "Odstranit jméno",
+  "次に記録を更新したときから、みんなに表示されます": "Ostatní ho uvidí od tvého příštího rekordu.",
+  "英数字は10文字、かなは8文字、漢字などは4文字まで": "Až 10 písmen A–Z nebo číslic, 8 znaků japonské kany nebo 4 znaky jiných písem",
+  "表示しない人をもどす": "Znovu zobrazit skryté hráče",
+  "通報して表示しない": "Nahlásit a skrýt"
 }

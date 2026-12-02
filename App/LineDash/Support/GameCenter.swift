@@ -1,4 +1,6 @@
+import CryptoKit
 import GameKit
+import LineDashCore
 import Observation
 
 /// Endless ranking on Game Center: "today" = a recurring leaderboard (1 day, restarting at 20:00 UTC = 5:00 JST,
@@ -49,7 +51,8 @@ final class GameCenter {
     /// Sends one endless result to both boards (Game Center keeps each player's best).
     func submit(meters: Int) async {
         guard GKLocalPlayer.local.isAuthenticated, meters > 0, meters <= Self.maxMeters else { return }
-        try? await GKLeaderboard.submitScore(meters, context: 0, player: GKLocalPlayer.local,
+        // the ranking name travels inside the score (NameCode); 0 = no name
+        try? await GKLeaderboard.submitScore(meters, context: RankingName.context, player: GKLocalPlayer.local,
                                              leaderboardIDs: [Self.dailyID, Self.allTimeID])
     }
 
@@ -64,9 +67,13 @@ final class GameCenter {
             let (local, entries, count) = try await board.loadEntries(for: .global, timeScope: .allTime, range: NSRange(location: 1, length: 20))
             guard my == loadToken else { return }
             let me = GKLocalPlayer.local.gamePlayerID
-            rows = entries.map { e in
-                Row(id: e.player.gamePlayerID, rank: e.rank, name: String(e.player.displayName.prefix(12)), meters: e.score,
-                    me: e.player.gamePlayerID == me)
+            await RankingBlocks.shared.refresh()
+            guard my == loadToken else { return }
+            rows = entries.compactMap { e in
+                let id = e.player.gamePlayerID, isMe = id == me
+                let name = isMe && !Store.shared.nick.isEmpty ? Store.shared.nick : RankingName.shown(context: e.context, alias: e.player.alias)
+                if !isMe && RankingBlocks.shared.isHidden(id: id, name: name) { return nil }
+                return Row(id: id, rank: e.rank, name: name, meters: e.score, me: isMe)
             }
             myRank = local?.rank
             total = count

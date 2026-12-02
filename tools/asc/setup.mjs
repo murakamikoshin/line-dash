@@ -68,7 +68,11 @@ const app = (await get(`/v1/apps?filter[bundleId]=${BUNDLE}`)).data[0];
 if (!app) throw new Error("app not found");
 console.log("app", app.id, app.attributes.name);
 const versions = (await get(`/v1/apps/${app.id}/appStoreVersions?filter[platform]=IOS&limit=10`)).data;
-const version = versions.find(v => ["PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED"].includes(v.attributes.appStoreState || v.attributes.appVersionState)) || versions[0];
+let version = versions.find(v => ["PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED"].includes(v.attributes.appStoreState || v.attributes.appVersionState));
+if (!version && step("version")) version = (await post("/v1/appStoreVersions", { data: { type: "appStoreVersions",
+  attributes: { platform: "IOS", versionString: VERSION, copyright: "2026 Koshin Studio", releaseType: "AFTER_APPROVAL" },
+  relationships: { app: { data: { type: "apps", id: app.id } } } } })).data;
+if (!version) { console.log("no editable version (run the version step first)"); process.exit(1); }
 console.log("version", version.id, version.attributes.versionString, version.attributes.appStoreState);
 
 if (step("version")) {
@@ -102,9 +106,10 @@ async function versionLocalizations() { return (await get(`/v1/appStoreVersions/
 if (step("text")) {
   console.log("== description / keywords");
   const existing = await versionLocalizations();
+  const WHATS_NEW = JSON.parse(readFileSync(path.join(root, "store/whats_new.json"), "utf8"));
   for (const l of langs) {
     const m = copy(l).meta, locale = LOCALES[l];
-    const attrs = { description: m.description, keywords: m.keywords, promotionalText: m.promo, supportUrl: `${SITE}/contact/`, marketingUrl: "https://koshinstudio.com/" };
+    const attrs = { description: m.description, keywords: m.keywords, promotionalText: m.promo, supportUrl: `${SITE}/contact/`, marketingUrl: "https://koshinstudio.com/", whatsNew: WHATS_NEW[l] };
     const ex = existing.find(e => e.attributes.locale === locale);
     await attempt(`text ${locale}`, () => ex
       ? patch(`/v1/appStoreVersionLocalizations/${ex.id}`, { data: { type: "appStoreVersionLocalizations", id: ex.id, attributes: attrs } })
@@ -164,6 +169,7 @@ if (step("iap")) {
   const territories = (await get("/v1/territories?limit=200")).data.map(t => ({ type: "territories", id: t.id }));
   for (const p of PRODUCTS) {
     let iap = have.find(h => h.attributes.productId === p.productId);
+    if (iap && iap.attributes.state !== "MISSING_METADATA") { console.log("  already set up", p.productId, iap.attributes.state); continue; }
     if (!iap) iap = await attempt(`create ${p.productId}`, async () => (await post("/v2/inAppPurchases", { data: { type: "inAppPurchases",
       attributes: { name: p.ref, productId: p.productId, inAppPurchaseType: "NON_CONSUMABLE", familySharable: false,
         reviewNote: "Settings > Shop. The EX Pack can also be bought from the title screen's EX Stages button." },
@@ -192,6 +198,18 @@ if (step("iap")) {
     await attempt(`availability ${p.productId}`, () => post("/v1/inAppPurchaseAvailabilities", { data: { type: "inAppPurchaseAvailabilities",
       attributes: { availableInNewTerritories: true }, relationships: { inAppPurchase: { data: { type: "inAppPurchases", id: iap.id } },
         availableTerritories: { data: territories } } } }));
+    const file = path.join(root, "store/iap", p.productId.split(".").pop() + ".png");
+    if (existsSync(file)) await attempt(`review screenshot ${p.productId}`, async () => {
+      const bytes = readFileSync(file);
+      const shot = (await post("/v1/inAppPurchaseAppStoreReviewScreenshots", { data: { type: "inAppPurchaseAppStoreReviewScreenshots",
+        attributes: { fileName: path.basename(file), fileSize: bytes.length }, relationships: { inAppPurchaseV2: { data: { type: "inAppPurchases", id: iap.id } } } } })).data;
+      for (const op of shot.attributes.uploadOperations) {
+        const r = await fetch(op.url, { method: op.method, headers: Object.fromEntries((op.requestHeaders || []).map(h => [h.name, h.value])), body: bytes.subarray(op.offset, op.offset + op.length) });
+        if (!r.ok) throw new Error(`upload part ${r.status}`);
+      }
+      await patch(`/v1/inAppPurchaseAppStoreReviewScreenshots/${shot.id}`, { data: { type: "inAppPurchaseAppStoreReviewScreenshots", id: shot.id,
+        attributes: { uploaded: true, sourceFileChecksum: createHash("md5").update(bytes).digest("hex") } } });
+    });
   }
 }
 
@@ -208,7 +226,7 @@ if (step("review")) {
     if (!contact) throw new Error("no contact to copy");
     const attrs = { contactFirstName: contact.contactFirstName, contactLastName: contact.contactLastName, contactPhone: contact.contactPhone,
       contactEmail: contact.contactEmail, demoAccountRequired: false,
-      notes: "No sign-in is needed. The rival race stages (EX) are an in-app purchase (EX Pack); the main 60 stages and Endless are free. Multiplayer (Play Together) uses Game Center: two devices enter the same 4-digit room code." };
+      notes: readFileSync(path.join(root, "store/app_review_notes_en.txt"), "utf8") };
     const cur = await get(`/v1/appStoreVersions/${version.id}/appStoreReviewDetail`).catch(() => null);
     if (cur?.data?.id) await patch(`/v1/appStoreReviewDetails/${cur.data.id}`, { data: { type: "appStoreReviewDetails", id: cur.data.id, attributes: attrs } });
     else await post("/v1/appStoreReviewDetails", { data: { type: "appStoreReviewDetails", attributes: attrs,

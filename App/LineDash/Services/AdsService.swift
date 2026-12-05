@@ -6,8 +6,9 @@ import Observation
 
 /// Ads (Google AdMob), modelled on 弾幕メーカー's AdsService, trimmed to what this game uses:
 ///  1. Rewarded (the player chooses to watch): revive / skip a stage after several deaths / try EX1 once.
-///  2. Interstitial: when leaving a result card — every 3 runs (cleared or not), at least 75 s after any ad,
-///     never during play, never for new players (first 24 h or 10 runs), never for "Remove Ads" buyers.
+///  2. Interstitial: when leaving a result card — every 2 runs (cleared or not), at least 60 s after any ad,
+///     never during play, never for "Remove Ads" buyers. (1.0.2: new players are no longer spared.)
+///  3. Banner: on the menu cards (title / stage select / endless / result), never during play.
 /// Before the SDK starts: consent (UMP, only where the law requires a form) → a one-screen explanation → ATT.
 @MainActor
 @Observable
@@ -29,7 +30,7 @@ final class AdsService: NSObject, FullScreenContentDelegate {
     private var loadingRewarded = false
     private var loadingInterstitial = false
     private var rewardedRetries = 0
-    private var sdkStarted = false
+    private(set) var sdkStarted = false
     private var starting = false
     private var onRewardedDismiss: ((Bool) -> Void)?
     private var onInterstitialDismiss: (() -> Void)?
@@ -40,8 +41,8 @@ final class AdsService: NSObject, FullScreenContentDelegate {
     /// set by AppModel: consent / tracking screens wait while a run is being played
     var isPlaying: () -> Bool = { false }
 
-    static let runsBetweenInterstitials = 3
-    static let minSecondsBetweenAds: TimeInterval = 75
+    static let runsBetweenInterstitials = 2
+    static let minSecondsBetweenAds: TimeInterval = 60
     static let graceSeconds: TimeInterval = 24 * 60 * 60
     static let gracePlays = 10
     private var runsSinceAd = 0
@@ -57,6 +58,13 @@ final class AdsService: NSObject, FullScreenContentDelegate {
     }
     private var rewardedUnit: String { unit("ADMOB_REWARDED_UNIT_ID", test: "ca-app-pub-3940256099942544/1712485313") }
     private var interstitialUnit: String { unit("ADMOB_INTERSTITIAL_UNIT_ID", test: "ca-app-pub-3940256099942544/4411468910") }
+    /// banner: no test fallback in a Release build — if no real unit is set, no banner is shown at all
+    var bannerUnit: String? {
+        let v = Bundle.main.object(forInfoDictionaryKey: "ADMOB_BANNER_UNIT_ID") as? String ?? ""
+        return v.hasPrefix("ca-app-pub-") ? v : nil
+    }
+    /// the SDK is running and the player has not bought "Remove Ads"
+    var bannersAllowed: Bool { sdkStarted && !Purchases.shared.removeAds && bannerUnit != nil }
 
     /// consent → explanation → ATT → SDK → load. Safe to call again (reloads what is missing).
     func start() async {
@@ -71,8 +79,8 @@ final class AdsService: NSObject, FullScreenContentDelegate {
         await requestTracking()
         // Google: only start / load ads when consent allows it (retried on the next foreground otherwise)
         guard UMPConsentInformation.sharedInstance.canRequestAds else { return }
-        // an all-ages game: only ads rated G
-        MobileAds.shared.requestConfiguration.maxAdContentRating = .general
+        // up to PG: G only left too few advertisers (rewarded often had nothing to show)
+        MobileAds.shared.requestConfiguration.maxAdContentRating = .parentalGuidance
         await withCheckedContinuation { (c: CheckedContinuation<Void, Never>) in MobileAds.shared.start { _ in c.resume() } }
         sdkStarted = true
         await loadRewarded()
@@ -204,7 +212,7 @@ final class AdsService: NSObject, FullScreenContentDelegate {
         guard !Purchases.shared.removeAds, !presenting else { return }
         dropExpired()
         guard runsSinceAd >= Self.runsBetweenInterstitials, Date().timeIntervalSince(lastAdAt) >= Self.minSecondsBetweenAds,
-              !inNewPlayerGrace, let ad = interstitial, let vc = Self.topViewController() else {
+              let ad = interstitial, let vc = Self.topViewController() else {
             if interstitial == nil { Task { await loadInterstitial() } }   // never make the result card wait for a load
             return
         }

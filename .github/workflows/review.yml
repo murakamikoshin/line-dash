@@ -1,4 +1,4 @@
-# 審査の状態確認 / 審査への提出。submit-review ブランチに push すると動く。ci/review-mode.txt に「status」か「submit 9」(ビルド番号)
+# Mac なしで審査に出す。ci/asc_submit_request.json を書き換えて submit-review ブランチに push すると動く(tools/asc/review.mjs の頭に説明)
 name: Review
 on:
   push:
@@ -6,6 +6,7 @@ on:
 jobs:
   review:
     runs-on: ubuntu-latest
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,5 +20,4 @@ jobs:
         run: |
           mkdir -p ~/private_keys
           echo "$KEY" | base64 --decode > ~/private_keys/AuthKey_${ASC_KEY_ID}.p8
-          read MODE BUILD < ci/review-mode.txt
-          ASC_KEY_PATH=~/private_keys/AuthKey_${ASC_KEY_ID}.p8 node tools/asc/review.mjs --mode=$MODE --build=${BUILD:-9}
+          ASC_KEY_PATH=~/private_keys/AuthKey_${ASC_KEY_ID}.p8 node tools/asc/review.mjs

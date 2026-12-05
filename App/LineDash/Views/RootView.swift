@@ -7,6 +7,14 @@ struct RootView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.scenePhase) private var scenePhase
 
+    /// menu cards only: never while playing, never on the shop / settings (where "Remove Ads" is sold)
+    private var showsBannerAd: Bool {
+        switch model.screen {
+        case .title, .select, .endless, .result, .mpHome, .mpResults: return true
+        case .playing, .settings, .exShop, .mpLobby: return false
+        }
+    }
+
     var body: some View {
         GeometryReader { geo in
             let landscape = geo.size.width > geo.size.height && geo.size.height < 520
@@ -34,6 +42,9 @@ struct RootView: View {
                     }
                 }
                 .transition(.opacity)
+                .safeAreaInset(edge: .bottom, spacing: 0) {
+                    if showsBannerAd { BannerAdBar(width: geo.size.width) }
+                }
                 if let b = model.mpBanner { MPBanner(text: b) }
                 if AdsService.shared.showTrackingPrimer { TrackingPrimerView() }
             }

@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../..");
 const BUNDLE = "com.koshin.nazotterun";
-const VERSION = "1.0.1";
+const VERSION = "1.0.2";
 const SITE = "https://koshinstudio.com/nazotterun";
 const args = Object.fromEntries(process.argv.slice(2).map(a => a.replace(/^--/, "").split("=")));
 const ONLY = args.only ? new Set(args.only.split(",")) : null;
@@ -106,7 +106,7 @@ async function versionLocalizations() { return (await get(`/v1/appStoreVersions/
 if (step("text")) {
   console.log("== description / keywords");
   const existing = await versionLocalizations();
-  const WHATS_NEW = JSON.parse(readFileSync(path.join(root, "store/whats_new.json"), "utf8"));
+  const WHATS_NEW = JSON.parse(readFileSync(path.join(root, `store/whats_new/${VERSION}.json`), "utf8"));
   for (const l of langs) {
     const m = copy(l).meta, locale = LOCALES[l];
     const attrs = { description: m.description, keywords: m.keywords, promotionalText: m.promo, supportUrl: `${SITE}/contact/`, marketingUrl: "https://koshinstudio.com/", whatsNew: WHATS_NEW[l] };

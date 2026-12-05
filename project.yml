@@ -43,6 +43,7 @@ targets:
         GADApplicationIdentifier: ca-app-pub-3863314847163872~4845079557
         ADMOB_REWARDED_UNIT_ID: $(ADMOB_REWARDED_UNIT_ID)
         ADMOB_INTERSTITIAL_UNIT_ID: $(ADMOB_INTERSTITIAL_UNIT_ID)
+        ADMOB_BANNER_UNIT_ID: $(ADMOB_BANNER_UNIT_ID)
         NSPhotoLibraryAddUsageDescription: リプレイの動画を写真に保存します。
         NSUserTrackingUsageDescription: 許可すると、あなたに合った広告が表示されやすくなります。許可しなくても、すべての機能で遊べます。
         SKAdNetworkItems:
@@ -228,9 +229,11 @@ targets:
         Debug:
           ADMOB_REWARDED_UNIT_ID: ca-app-pub-3940256099942544/1712485313
           ADMOB_INTERSTITIAL_UNIT_ID: ca-app-pub-3940256099942544/4411468910
+          ADMOB_BANNER_UNIT_ID: ca-app-pub-3940256099942544/2435281174
         Release:
           ADMOB_REWARDED_UNIT_ID: ca-app-pub-3863314847163872/5369637823
           ADMOB_INTERSTITIAL_UNIT_ID: ca-app-pub-3863314847163872/5062516068
+          ADMOB_BANNER_UNIT_ID: BANNER_UNIT_PENDING
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.koshin.nazotterun
         DEVELOPMENT_TEAM: 49Q2CLPBWK
@@ -238,7 +241,7 @@ targets:
         PRODUCT_NAME: LineDash
         SWIFT_VERSION: "5.9"
         TARGETED_DEVICE_FAMILY: "1,2"
-        MARKETING_VERSION: "1.0.1"
+        MARKETING_VERSION: "1.0.2"
         CURRENT_PROJECT_VERSION: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         SWIFT_EMIT_LOC_STRINGS: YES

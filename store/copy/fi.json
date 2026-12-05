@@ -1,0 +1,74 @@
+{
+ "title": "Nazotte Run",
+ "slides": [
+  {
+   "h1": "Piirrä <em>tie</em>!",
+   "h2": "Ohjaa pysähtymätön tikku-ukko maaliin"
+  },
+  {
+   "h1": "Viivasta tulee <em>tie</em>!",
+   "h2": "Pujota se piikkien välistä",
+   "tag1": "Täpärä!"
+  },
+  {
+   "h1": "<em>Ohita</em> rivaali!",
+   "h2": "EX-kentät: kisa punaista juoksijaa vastaan",
+   "tag1": "Ohi!"
+  },
+  {
+   "h1": "Kävely, pogo, pyörä<br><em>5 tapaa</em> liikkua",
+   "h2": "Joka kentässä eri kulkuneuvo",
+   "f": [
+    "Kävely",
+    "Juoksu",
+    "Pogo",
+    "Pyörä",
+    "Auto"
+   ]
+  },
+  {
+   "h1": "<em>80</em> kenttää<br>10 hullua kikkaa",
+   "h2": "Pimeys, jää, häviävät viivat…",
+   "g": [
+    "Pimeys",
+    "Jääviivat",
+    "Vahva painovoima",
+    "Matala painovoima"
+   ]
+  },
+  {
+   "h1": "Uusi rata joka päivä:<br>nouse <em>maailman kärkeen!</em>",
+   "h2": "Kaikilla sama rata joka päivä",
+   "rank": "Maailman tulostaulukko",
+   "tabs": [
+    "Tänään",
+    "Kaikki ajat"
+   ],
+   "rows": [
+    [
+     "Mikko",
+     2840
+    ],
+    [
+     "Revontuli",
+     2512
+    ],
+    [
+     "Sinä",
+     2290
+    ],
+    [
+     "Aino",
+     1975
+    ]
+   ]
+  }
+ ],
+ "meta": {
+  "name": "Nazotte Run",
+  "subtitle": "Piirrä tie. Älä pysähdy.",
+  "promo": "Tikku-ukko ei pysähdy koskaan – piirtämäsi viiva on sen tie. Pimeys, jää, häviävät viivat… läpäise 80 kenttää ja nouse maailman kärkeen uudella radalla joka päivä.",
+  "description": "Tikku-ukko juoksee koko ajan oikealle. Sinä piirrät sormella tietä sen jalkojen alle.\nPiirtäminen ja juokseminen tapahtuvat yhtä aikaa – aivan uudenlainen juoksupeli.\n\nNÄIN PELAAT\n• Vedä sormella näytöllä, niin viivasta tulee juoksijan tie\n• Piirtäminen kuluttaa mustetta. Kerää tieltä mustepulloja täydentääksesi\n• Piikit, kuopat ja liian jyrkät seinät päättävät juoksun\n\n5 TAPAA LIIKKUA\nKävely, juoksu, pogo, pyörä ja auto. Jokainen kenttä muuttaa vauhtia ja tuntumaa.\n\n10 KIKKAA\nHäviävät viivat, pimeys, jääviivat, matala painovoima, vahva painovoima, liikkuvat piikit, vähemmän mustetta, isot hypyt, kapeat tunnelit ja kiihdytykset – aina uusina yhdistelminä.\n\n80 KENTTÄÄ\n60 pääkenttää sekä 20 EX-kenttää, joissa on myös kisoja punaista tikku-ukkoa vastaan (EX-paketti, sovelluksen sisäinen osto).\n\nLOPUTON & MAAILMAN TULOSTAULUKKO\nLoputon rata vaihtuu joka päivä klo 5.00 (Japanin aikaa) ja on sinä päivänä sama kaikille. Kilpaile Game Centerin ”Tänään”- ja ”Kaikki ajat” -listoilla.\n\nPELAA YHDESSÄ\nLuo huone nelinumeroisella koodilla ja kisaa samassa kentässä enintään 4 pelaajan kanssa yhtä aikaa (Game Center). Muut näkyvät läpikuultavina juoksijoina viivoineen.\n\nJAA UUSINNAT\nTee ilman elvytystä läpäistystä kentästä video ja tallenna tai jaa se.\n\nLISÄKSI\n• Pelaa pysty- tai vaakasuunnassa (iPhone / iPad)\n• Valitse juoksijan väri kuudesta\n• Ei rekisteröitymistä\n\nMAINOKSET JA OSTOT\nIlmainen pelata, sisältää mainoksia. Sovelluksen sisäiset ostot: Poista mainokset ja EX-paketti.",
+  "keywords": "piirrä,piirtää,viiva,tikku-ukko,juoksu,juoksija,kynä,sormi,loputon,arcade,pulma,muste,peli,este"
+ }
+}

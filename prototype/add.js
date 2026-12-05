@@ -123,7 +123,7 @@ function mpBegin(){mpClear();MP.phase='race';MP.fin=null;MP.deaths=0;MP.ghost={}
 function mpRespawn(){const c=g.c,R=g.R,f=c.secs[LD.form(g)];let x=Math.max(c.cps[0].x+60,(g.over?g.over.x:R.x)-110);
  for(let k=0;k<50;k++){const p=c.pits.find(q=>x+200>q.x0&&x-80<q.x1);if(p){x=p.x0-330;continue;}if(c.spikes.some(s=>s.x>x-80&&s.x<x+150)){x-=30;continue;}break;}
  x=Math.max(c.cps[0].x-200,x);const y=LD.guideAt(c.guide,x),sg={ax:x-60,ay:y,bx:x+120,by:y,a:0,born:g.t,fade:0};
- FX.dead=null;g.over=null;g.segs.push(sg);Object.assign(R,{x,y,vx:0,vy:0,sp:f.minS,seg:sg,air:0,a:0,blocked:0,bonkT:[]});g.ink=LD.inkCap(g);g.inkLock=0;g.last=null;g.prevSeg=null;}
+ FX.dead=null;g.over=null;g.segs=g.segs.filter(q=>Math.max(q.ax,q.bx)<x-60);g.segs.push(sg);Object.assign(R,{x,y,vx:0,vy:0,sp:f.minS,seg:sg,air:0,a:0,blocked:0,bonkT:[]});g.ink=LD.inkCap(g);g.inkLock=0;g.last=null;g.prevSeg=null;}
 {const f0=finish;const solo=()=>{const prev=g&&g.cfg&&!g.cfg.endless&&typeof cleared==='object'?cleared[g.cfg.stage|0]:null,r=f0();if(g&&g.cfg&&g.cfg.endless&&g.over)endlessDone();soloDone(prev);return r;};
  finish=function(){if(!MP.on||MP.phase!=='race'){const why=g&&g.over?(g.over.why||''):'';
    if(!g||!g.over||g.demo||FX.calm||/壁|赤い棒人間/.test(why))return solo();

@@ -62,4 +62,20 @@ final class FixtureTests: XCTestCase {
         let g = Game(.stage(999))
         XCTAssertFalse(g.c.secs.isEmpty)
     }
+
+    /// A revive must not leave the stroke that killed the runner in front of it (it could block the restart for good).
+    func testRespawnWipesLinesAhead() {
+        let g = Game(.stage(3))
+        let x0 = g.R.x
+        let behind = Seg(line: x0 - 900, g.R.y, x0 - 700, g.R.y, born: 0)
+        let wall = Seg(line: x0 + 400, g.R.y, x0 + 405, g.R.y - 300, born: 0)
+        g.segs.append(behind); g.segs.append(wall)
+        g.over = Over(win: false, why: nil, x: x0 + 500, zone: 0, t: 0)
+        g.respawn()
+        XCTAssertNil(g.over)
+        XCTAssertFalse(g.segs.contains { $0 === wall })
+        XCTAssertTrue(g.segs.contains { $0 === behind } || behind.bx < g.R.x - 1100)
+        XCTAssertTrue(g.R.seg === g.segs.last)
+        XCTAssertTrue(g.segs.allSatisfy { $0 === g.R.seg || Swift.max($0.ax, $0.bx) < g.R.x - 60 })
+    }
 }

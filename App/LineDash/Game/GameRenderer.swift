@@ -8,6 +8,8 @@ struct GameRenderer {
     let s: GameSession
     let now: TimeInterval
     var dyingStart: TimeInterval?
+    struct Ghost { let x: Double, y: Double, color: UInt32, name: String, line: [Int] }
+    var ghosts: [Ghost]? = nil
 
     static let pencilHex: UInt32 = 0x24242c
 
@@ -189,6 +191,24 @@ struct GameRenderer {
             let d = Int(JS.round((g2.R.x - R.x) / 10))
             if g2.R.x > x1 - 40 { rivalTag(&ctx, right: true, d: d) } else if g2.R.x < x0 + 40 { rivalTag(&ctx, right: false, d: d) }
         }
+        if let ghosts = ghosts {   // multiplayer: the others as see-through runners with their lines and a name tag
+            for gh in ghosts {
+                var gc = ctx
+                gc.opacity = 0.45
+                var p = Path()
+                var k = 0
+                while k + 3 < gh.line.count {
+                    p.move(to: CGPoint(x: gh.line[k], y: gh.line[k + 1])); p.addLine(to: CGPoint(x: gh.line[k + 2], y: gh.line[k + 3])); k += 4
+                }
+                gc.stroke(p, with: .color(Color(hex: gh.color)), style: StrokeStyle(lineWidth: 3, lineCap: .round, lineJoin: .round))
+                if gh.x < x0 - 40 || gh.x > x1 + 40 { continue }
+                gc.opacity = 0.5
+                var r = Runner(x: gh.x, y: gh.y, sp: 5)
+                r.vx = 5; r.ph = gh.x * 0.11; r.seg = Seg(line: gh.x - 1, gh.y, gh.x + 1, gh.y, born: 0)
+                drawRunner(&gc, g, color: gh.color, isPlayer: false, runner: r, section: c.secs[g.zoneAt(gh.x)])
+                ctx.draw(Text(gh.name).font(Theme.font(13 / s.zoom)).foregroundColor(Color(hex: gh.color)), at: CGPoint(x: gh.x, y: gh.y - 84), anchor: .bottom)
+            }
+        }
         if !s.runnerHidden { drawRunner(&ctx, g, color: s.skinHex ?? Self.pencilHex, isPlayer: true) }
         for p in s.pops {
             var pc = ctx
@@ -305,8 +325,8 @@ struct GameRenderer {
         }
     }
 
-    func drawRunner(_ ctx: inout GraphicsContext, _ g: Game, color: UInt32, isPlayer: Bool) {
-        let R = g.R, f = g.section, air = R.seg == nil
+    func drawRunner(_ ctx: inout GraphicsContext, _ g: Game, color: UInt32, isPlayer: Bool, runner: Runner? = nil, section: LineDashCore.Section? = nil) {
+        let R = runner ?? g.R, f = section ?? g.section, air = R.seg == nil
         let a = R.seg != nil ? R.seg!.a : atan2(R.vy, max(1, R.vx)) * 0.4, p = R.ph
         let col = Color(hex: color)
         var c = ctx

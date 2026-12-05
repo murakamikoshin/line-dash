@@ -7,11 +7,20 @@ struct RootView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.scenePhase) private var scenePhase
 
+    /// menu cards only: never while playing, never on the shop / settings (where "Remove Ads" is sold)
+    private var showsBannerAd: Bool {
+        switch model.screen {
+        case .title, .select, .endless, .result, .mpHome, .mpResults: return true
+        case .playing, .settings, .exShop, .mpLobby: return false
+        }
+    }
+
     var body: some View {
         GeometryReader { geo in
             let landscape = geo.size.width > geo.size.height && geo.size.height < 520
             ZStack {
                 GameCanvas(session: model.session).ignoresSafeArea()
+                    .environment(\.layoutDirection, .leftToRight)   // the runner always goes right, even in Arabic / Hebrew
                 // the HUD stays under the result card (only its quit button hides), and keeps clear of the notch
                 if model.screen == .playing || model.screen == .result {
                     TimelineView(.animation(minimumInterval: 1.0 / 60)) { tl in
@@ -25,18 +34,30 @@ struct RootView: View {
                     case .endless: EndlessView()
                     case .settings: SettingsView()
                     case .result: ResultView()
+                    case .exShop: ExShopView()
+                    case .mpHome: MPHomeView()
+                    case .mpLobby: MPLobbyView()
+                    case .mpResults: MPResultsView()
                     case .playing: EmptyView()
                     }
                 }
                 .transition(.opacity)
+                .safeAreaInset(edge: .bottom, spacing: 0) {
+                    if showsBannerAd { BannerAdBar(width: geo.size.width) }
+                }
+                if let b = model.mpBanner { MPBanner(text: b) }
+                if AdsService.shared.showTrackingPrimer { TrackingPrimerView() }
             }
         }
         .onChange(of: scenePhase) { _, p in
             switch p {
             case .background: model.session.pauseForBackground(); AudioEngine.shared.appDidEnterBackground()
-            case .active: AudioEngine.shared.appWillEnterForeground()
+            case .active: if !AdsService.shared.presenting { AudioEngine.shared.appWillEnterForeground() }
             default: model.session.pauseForBackground()   // notification / control centre: wait for the next touch
             }
+        }
+        .sheet(isPresented: Binding(get: { model.replayURL != nil }, set: { if !$0 { model.replayURL = nil } })) {
+            if let u = model.replayURL { ShareSheet(items: [u]) }
         }
         .defersSystemGestures(on: model.screen == .playing ? .all : [])
         .statusBarHidden(model.screen == .playing)
@@ -56,7 +77,9 @@ struct GameCanvas: View {
                     MainActor.assumeIsolated {
                         session.resize(size)
                         session.tick(tl.date.timeIntervalSinceReferenceDate)
-                        GameRenderer(s: session, now: tl.date.timeIntervalSinceReferenceDate, dyingStart: session.dyingStart).draw(&ctx, size: size)
+                        var r = GameRenderer(s: session, now: tl.date.timeIntervalSinceReferenceDate, dyingStart: session.dyingStart)
+                        if session.multiplayer { r.ghosts = Multiplayer.shared.ghostsForDrawing(mySkinFamily: Skins.all[Store.shared.skin].family) }
+                        r.draw(&ctx, size: size)
                     }
                 }
                 TouchLayer(session: session)

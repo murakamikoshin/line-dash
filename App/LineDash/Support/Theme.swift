@@ -32,8 +32,9 @@ struct Card<Content: View>: View {
         VStack(alignment: .leading, spacing: 0) { content }
             .padding(20)
             .frame(maxWidth: maxWidth)
-            .background(RoundedRectangle(cornerRadius: 18).fill(Theme.pencil).offset(x: 6, y: 6))
+            // fill first, hard shadow behind it (a later .background is drawn further back)
             .background(RoundedRectangle(cornerRadius: 18).fill(Color.white))
+            .background(RoundedRectangle(cornerRadius: 18).fill(Theme.pencil).offset(x: 6, y: 6))
             .overlay(RoundedRectangle(cornerRadius: 18).stroke(Theme.pencil, lineWidth: 3))
     }
 }
@@ -51,10 +52,12 @@ struct PencilButtonStyle: ButtonStyle {
         let fg: Color = kind == .dark ? .white : Theme.pencil
         return configuration.label
             .font(Theme.font(fontSize))
+            .lineLimit(1).minimumScaleFactor(0.55)   // long translations shrink instead of wrapping
+            .padding(.horizontal, 6)
             .foregroundStyle(fg)
             .frame(maxWidth: .infinity, minHeight: height)
-            .background(Group { if shadow > 0 { RoundedRectangle(cornerRadius: 12).fill(Theme.pencil).offset(x: shadow, y: shadow) } })
             .background(RoundedRectangle(cornerRadius: 12).fill(bg))
+            .background(Group { if shadow > 0 { RoundedRectangle(cornerRadius: 12).fill(Theme.pencil).offset(x: shadow, y: shadow) } })
             .overlay(RoundedRectangle(cornerRadius: 12).stroke(Theme.pencil, lineWidth: 3))
             .opacity(configuration.isPressed && enabled ? 0.75 : 1)   // disabled buttons keep full ink, like the prototype
             .contentShape(Rectangle())
@@ -77,8 +80,8 @@ struct IconButton<Icon: View>: View {
     var body: some View {
         Button(action: action) {
             icon.frame(width: size, height: size)
-                .background(Group { if shadow > 0 { RoundedRectangle(cornerRadius: 12).fill(Theme.pencil).offset(x: shadow, y: shadow) } })
                 .background(RoundedRectangle(cornerRadius: 12).fill(Color.white))
+                .background(Group { if shadow > 0 { RoundedRectangle(cornerRadius: 12).fill(Theme.pencil).offset(x: shadow, y: shadow) } })
                 .overlay(RoundedRectangle(cornerRadius: 12).stroke(Theme.pencil, lineWidth: 3))
         }
         .buttonStyle(.plain)

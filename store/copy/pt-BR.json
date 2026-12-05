@@ -1,0 +1,74 @@
+{
+ "title": "Nazotte Run",
+ "slides": [
+  {
+   "h1": "Desenhe o <em>caminho</em>!",
+   "h2": "Guie até a chegada o boneco que nunca para"
+  },
+  {
+   "h1": "Sua linha vira <em>o caminho</em>!",
+   "h2": "Passe o traço entre os espinhos",
+   "tag1": "Por um triz!"
+  },
+  {
+   "h1": "<em>Ultrapasse</em> seu rival!",
+   "h2": "Fases EX: corrida contra o boneco vermelho",
+   "tag1": "Passa ele!"
+  },
+  {
+   "h1": "Pule, pedale, dirija: <em>5 estilos</em>",
+   "h2": "Cada fase muda seu jeito de avançar",
+   "f": [
+    "Andar",
+    "Correr",
+    "Pogo",
+    "Bike",
+    "Carro"
+   ]
+  },
+  {
+   "h1": "<em>80</em> fases, 10 mecânicas malucas",
+   "h2": "Escuridão, gelo, linhas que somem…",
+   "g": [
+    "Escuridão",
+    "Linhas de gelo",
+    "Gravidade forte",
+    "Gravidade baixa"
+   ]
+  },
+  {
+   "h1": "Todo dia: <em>seja o nº 1!</em>",
+   "h2": "O mesmo percurso para todos, todo dia",
+   "rank": "Ranking mundial",
+   "tabs": [
+    "Hoje",
+    "Geral"
+   ],
+   "rows": [
+    [
+     "Gabi",
+     2840
+    ],
+    [
+     "Léo",
+     2512
+    ],
+    [
+     "Você",
+     2290
+    ],
+    [
+     "Duda",
+     1975
+    ]
+   ]
+  }
+ ],
+ "meta": {
+  "name": "Nazotte Run",
+  "subtitle": "Desenhe o caminho. Sem parar.",
+  "promo": "O boneco nunca para: a linha que você desenha é o caminho dele. Escuridão, gelo, linhas que somem… Vença 80 fases e suba no ranking mundial com o modo Infinito diário.",
+  "description": "Um boneco palito corre para a direita sem parar. Você desenha com o dedo o caminho embaixo dos pés dele, o tempo todo.\nDesenhar e correr ao mesmo tempo: um jogo de corrida com uma sensação totalmente nova.\n\nCOMO JOGAR\n• Deslize o dedo na tela e a sua linha vira o caminho do boneco\n• Desenhar gasta tinta. Pegue os potes de tinta no caminho para recarregar\n• Espinhos, buracos e paredes íngremes demais encerram a corrida\n\n5 JEITOS DE AVANÇAR\nAndar, correr, pula-pula (pogo), bike e carro. Cada fase muda a velocidade e a sensação.\n\n10 MECÂNICAS\nLinhas que somem, escuridão, linhas de gelo, gravidade baixa, gravidade forte, espinhos móveis, pouca tinta, superpulos, túneis estreitos e aceleração, combinados de formas sempre novas.\n\n80 FASES\n60 fases principais e mais 20 fases EX, incluindo corridas contra um boneco vermelho (Pacote EX, compra no app).\n\nINFINITO E RANKING MUNDIAL\nO percurso do modo Infinito muda todo dia às 5h (horário do Japão) e é o mesmo para todo mundo naquele dia. Dispute os rankings “Hoje” e “Geral” do Game Center.\n\nJOGAR JUNTOS\nCrie uma sala com um código de 4 dígitos e corra na mesma fase com até 4 jogadores ao mesmo tempo (Game Center). Os outros aparecem como bonecos transparentes com suas linhas.\n\nCOMPARTILHAR REPLAYS\nTransforme uma fase concluída sem reviver em vídeo e salve ou compartilhe.\n\nE MAIS\n• Jogue na vertical ou na horizontal (iPhone / iPad)\n• Escolha a cor do seu boneco entre 6\n• Não precisa de cadastro\n\nANÚNCIOS E COMPRAS\nGrátis com anúncios. Compras no app: Remover anúncios e Pacote EX.",
+  "keywords": "desenhar,linha,boneco,palito,corrida,corredor,rabisco,lápis,dedo,infinito,arcade,habilidade,caminho"
+ }
+}

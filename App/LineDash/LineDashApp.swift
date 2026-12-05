@@ -7,6 +7,7 @@ struct LineDashApp: App {
     init() {
         AudioEngine.shared.start()
         GameCenter.shared.authenticate()
+        Purchases.shared.start()
         _model = State(initialValue: AppModel())
     }
 
@@ -15,6 +16,7 @@ struct LineDashApp: App {
             RootView()
                 .environment(model)
                 .onAppear { AudioEngine.shared.bgm(.title); GameCenter.shared.presentPendingSignIn() }
+                .task { try? await Task.sleep(nanoseconds: 1_500_000_000); await AdsService.shared.start() }
         }
     }
 }

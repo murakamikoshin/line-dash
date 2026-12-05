@@ -35,11 +35,94 @@ T = {
     "まだ誰も登録してない": "No scores yet.", "あなたは %lld位 / %lld人": "You: #%lld of %lld", "%lld. %@": "%lld. %@",
     "今日のコース": "Today's course", "エンドレスのコースが新しくなった。今日の1位をねらおう": "A new endless course is out. Go for today's #1!",
     "フォント：Zen Maru Gothic（SIL Open Font License 1.1）": "Font: Zen Maru Gothic (SIL Open Font License 1.1)",
+    "%@　ホストのスタートを待ってる": "%@  Waiting for the host to start",
+    "%@（自分）": "%@ (you)",
+    "4けたのコードで、最大4人で同じステージを走れます。": "Share a 4-digit code and race the same stage with up to 4 players.",
+    "EXパックを買う": "Buy EX Pack",
+    "いる人（%lld人まで）": "Players (up to %lld)",
+    "つながらなかった。もう一度ためしてください": "Couldn't connect. Please try again.",
+    "なぞってランは、広告で無料で遊べるようにしています。次の画面で許可すると、あなたに合った広告が表示されやすくなります。許可しなくても、すべての機能で遊べます。": "Nazotte Run is free thanks to ads. If you allow it on the next screen, ads are more likely to match your interests. You can play everything either way.",
+    "または": "or",
+    "みんなで遊ぶ": "Play Together",
+    "みんなで遊ぶには Game Center にサインインしてください": "Sign in to Game Center to play together.",
+    "ステージ": "Stage",
+    "ステージを変える": "Change stage",
+    "ストアにつながらなかった": "Couldn't reach the App Store.",
+    "ホスト": "Host",
+    "ホストがいない": "No host in this room",
+    "ホストの操作を待ってる": "Waiting for the host…",
+    "リプレイを動画で共有": "Share replay video",
+    "動画を作成中… %lld%%": "Making video… %lld%%",
+    "参加する": "Join",
+    "同じコードの人を待っています…": "Waiting for players with the same code…",
+    "広告についてのお願い": "About ads",
+    "広告の同意の設定": "Ad consent settings",
+    "復活まで %lld": "Back in %lld",
+    "結果": "Results",
+    "続ける": "Continue",
+    "購入できなかった": "Purchase failed.",
+    "購入を復元": "Restore Purchases",
+    "購入を確認できなかった": "Couldn't verify the purchase.",
+    "購入済み": "Purchased",
+    "赤い棒人間とのレースを含む、20のEXステージ。本編をクリアしていなくても遊べます。": "20 EX stages, including races against the red runner. Playable without clearing the main stages.",
+    "走行中 %lld m": "Running %lld m",
+    "部屋": "Room",
+    "部屋を作る": "Create a room",
+    "部屋コード": "Room code",
+    "広告を見て復活（1回だけ）": "Watch an ad to revive (once)",
+    "広告を見て次のステージへ": "Watch an ad – Next stage",
+    "EX1をおためし（1回）": "Try EX1 (once)",
+    "広告を見てEX1をおためし（1回）": "Watch an ad – Try EX1 (once)",
+    "許可すると、あなたに合った広告が表示されやすくなります。許可しなくても、すべての機能で遊べます。": "If you allow this, ads are more likely to match your interests. You can play everything either way.",
+    "リプレイの動画を写真に保存します。": "Saves your replay videos to Photos.",
+    "この端末では、みんなで遊ぶが制限されています": "Multiplayer is restricted on this device.",
+    "ホストが部屋を抜けました": "The host left the room.",
+    "ランキングの名前": "Ranking name",
+    "ランキングに出る名前を決められます。名前は世界中の人に表示されます。": "Choose the name shown in the ranking. Everyone in the world can see it.",
+    "名前": "Name",
+    "英数字は10文字、かなは8文字、漢字などは4文字まで": "Up to 10 letters A–Z or digits, 8 Japanese kana, or 4 characters of other scripts",
+    "この名前は使えません": "This name can't be used.",
+    "ほかの人を傷つける名前、個人情報、なりすましは禁止です。違反した名前は表示されなくなります。": "No offensive names, personal information or impersonation. Names that break the rules will be hidden.",
+    "利用のきまり": "Rules",
+    "きまりに同意して保存": "Agree to the rules and save",
+    "次に記録を更新したときから、みんなに表示されます": "Others will see it from your next new best.",
+    "名前を消す": "Remove name",
+    "名前を決めていない人は、Game Center のニックネームが出ます。": "Players without a name are shown with their Game Center nickname.",
+    "通報して表示しない": "Report and hide",
+    "この人を表示しない": "Hide this player",
+    "表示しない人をもどす": "Show hidden players again",
     "くろ": "Black", "あお": "Blue", "みどり": "Green", "むらさき": "Purple", "オレンジ": "Orange", "ピンク": "Pink",
 }
 
-out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "App", "LineDash", "Localizable.xcstrings")
-strings = {k: {"localizations": {"en": {"stringUnit": {"state": "translated", "value": v}}}} for k, v in sorted(T.items())}
-with open(out, "w", encoding="utf-8") as f:
+here = os.path.dirname(os.path.abspath(__file__))
+app = os.path.join(here, "..", "App", "LineDash")
+# other languages: tools/i18n/<lang>.json (key -> text), checked by tools/i18n/check.py
+langs = {"en": T}
+for fn in sorted(os.listdir(os.path.join(here, "i18n"))):
+    if fn.endswith(".json") and fn != "source.json":
+        langs[fn[:-5]] = json.load(open(os.path.join(here, "i18n", fn), encoding="utf-8"))
+strings = {}
+for k in sorted(T):
+    loc = {}
+    for lang, tr in langs.items():
+        if k in tr:
+            loc[lang] = {"stringUnit": {"state": "translated", "value": tr[k]}}
+    strings[k] = {"localizations": loc}
+with open(os.path.join(app, "Localizable.xcstrings"), "w", encoding="utf-8") as f:
     json.dump({"sourceLanguage": "ja", "strings": strings, "version": "1.0"}, f, ensure_ascii=False, indent=2)
-print("wrote", len(T), "strings")
+# home-screen name: Japanese original, otherwise the translated title (usually "Nazotte Run")
+names = {"ja": "なぞってラン"}
+for lang, tr in langs.items():
+    names[lang] = tr.get("なぞってラン", "Nazotte Run")
+info = {"CFBundleDisplayName": {"localizations": {l: {"stringUnit": {"state": "translated", "value": v}} for l, v in sorted(names.items())}}}
+for plist_key, ja in (("NSUserTrackingUsageDescription", "許可すると、あなたに合った広告が表示されやすくなります。許可しなくても、すべての機能で遊べます。"), ("NSPhotoLibraryAddUsageDescription", "リプレイの動画を写真に保存します。")):
+    loc = {"ja": {"stringUnit": {"state": "translated", "value": ja}}}
+    for lang, tr in langs.items():
+        if ja in tr:
+            loc[lang] = {"stringUnit": {"state": "translated", "value": tr[ja]}}
+    info[plist_key] = {"localizations": loc}
+with open(os.path.join(app, "InfoPlist.xcstrings"), "w", encoding="utf-8") as f:
+    json.dump({"sourceLanguage": "ja", "strings": info, "version": "1.0"}, f, ensure_ascii=False, indent=2)
+with open(os.path.join(here, "i18n", "languages.txt"), "w") as f:
+    f.write("\n".join(["ja"] + sorted(langs)) + "\n")
+print("wrote", len(T), "strings x", len(langs) + 1, "languages")

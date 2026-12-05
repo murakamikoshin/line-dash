@@ -1,12 +1,900 @@
 {
-  "sourceLanguage" : "ja",
-  "strings" : {
-    "CFBundleDisplayName" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Nazotte Run" } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "なぞってラン" } }
+  "sourceLanguage": "ja",
+  "strings": {
+    "CFBundleDisplayName": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "なぞってラン"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazotte Run"
+          }
+        }
+      }
+    },
+    "NSUserTrackingUsageDescription": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "許可すると、あなたに合った広告が表示されやすくなります。許可しなくても、すべての機能で遊べます。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you allow this, ads are more likely to match your interests. You can play everything either way."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إذا سمحت بذلك، فمن المرجّح أن تكون الإعلانات أقرب إلى اهتماماتك. يمكنك لعب كل شيء في الحالتين."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "অনুমতি দিলে বিজ্ঞাপন তোমার আগ্রহের সাথে বেশি মিলতে পারে। অনুমতি দাও বা না দাও, সবকিছুই খেলতে পারবে।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si ho permets, és més probable que els anuncis s'ajustin als teus interessos. Pots jugar a tot, triïs el que triïs."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokud to povolíš, budou reklamy častěji odpovídat tvým zájmům. Všechno můžeš hrát v každém případě."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvis du tillader dette, er det mere sandsynligt, at reklamerne passer til dine interesser. Du kan spille det hele, uanset hvad du vælger."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn du das erlaubst, passt die Werbung eher zu deinen Interessen. Du kannst so oder so alles spielen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αν το επιτρέψεις, οι διαφημίσεις είναι πιο πιθανό να ταιριάζουν με τα ενδιαφέροντά σου. Μπορείς να παίξεις τα πάντα όποια επιλογή κι αν κάνεις."
+          }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you allow this, ads are more likely to match your interests. You can play everything either way."
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you allow this, ads are more likely to match your interests. You can play everything either way."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si lo permites, es más probable que los anuncios se ajusten a tus intereses. Puedes jugar todo de cualquier forma."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si lo permites, es más probable que los anuncios se ajusten a tus intereses. Puedes jugar a todo en cualquier caso."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jos sallit tämän, mainokset vastaavat todennäköisemmin kiinnostuksen kohteitasi. Voit pelata kaikkea, valitsitpa kumman tahansa."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si tu l’autorises, les annonces correspondront davantage à tes centres d’intérêt. Dans les deux cas, tu peux profiter de tout le jeu."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si tu l’autorises, les pubs correspondront davantage à tes centres d’intérêt. Dans les deux cas, tu peux profiter de tout le jeu."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "મંજૂરી આપો તો જાહેરાતો તમારી રુચિ સાથે વધુ મેળ ખાય તેવી શક્યતા છે. મંજૂરી આપો કે ન આપો, તમે બધું રમી શકો છો."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אם תאשרו זאת, סביר יותר שהפרסומות יתאימו לתחומי העניין שלכם. אפשר לשחק בהכול בכל מקרה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अनुमति देने पर विज्ञापन आपकी रुचि से ज़्यादा मेल खा सकते हैं। आप अनुमति दें या न दें, सब कुछ खेल सकते हैं।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ako dopustiš, oglasi će češće odgovarati tvojim interesima. Sve možeš igrati u svakom slučaju."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ha engedélyezed, a reklámok nagyobb eséllyel illenek majd az érdeklődésedhez. Bármit választasz, minden funkcióval játszhatsz."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jika kamu mengizinkan, iklan akan lebih mungkin sesuai minatmu. Diizinkan atau tidak, kamu tetap bisa memainkan semuanya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se lo consenti, gli annunci saranno più in linea con i tuoi interessi. In ogni caso puoi giocare a tutto."
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಅನುಮತಿ ನೀಡಿದರೆ, ಜಾಹೀರಾತುಗಳು ನಿಮ್ಮ ಆಸಕ್ತಿಗೆ ಹೆಚ್ಚು ಹೊಂದುವ ಸಾಧ್ಯತೆ ಇದೆ. ಅನುಮತಿ ನೀಡಿದರೂ ನೀಡದಿದ್ದರೂ ಎಲ್ಲವನ್ನೂ ಆಡಬಹುದು."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "허용하면 관심사에 맞는 광고가 표시되기 쉬워집니다. 허용하지 않아도 모든 기능을 즐길 수 있습니다."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "അനുവദിച്ചാൽ, പരസ്യങ്ങൾ നിങ്ങളുടെ താൽപ്പര്യങ്ങളുമായി കൂടുതൽ പൊരുത്തപ്പെടാൻ സാധ്യതയുണ്ട്. അനുവദിച്ചാലും ഇല്ലെങ്കിലും എല്ലാം കളിക്കാം."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "परवानगी दिल्यास, जाहिराती तुमच्या आवडीशी जास्त जुळण्याची शक्यता असते. परवानगी द्या किंवा न द्या, तुम्ही सगळे खेळू शकता."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jika anda membenarkan, iklan lebih berkemungkinan sepadan dengan minat anda. Dibenarkan atau tidak, anda tetap boleh bermain semuanya."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvis du tillater dette, er det mer sannsynlig at reklamen passer til interessene dine. Du kan spille alt uansett hva du velger."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als je dit toestaat, passen advertenties eerder bij je interesses. Je kunt hoe dan ook alles spelen."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଅନୁମତି ଦେଲେ, ବିଜ୍ଞାପନ ଆପଣଙ୍କ ରୁଚି ସହ ଅଧିକ ମେଳ ଖାଇବାର ସମ୍ଭାବନା ଅଛି। ଅନୁମତି ଦିଅନ୍ତୁ ବା ନ ଦିଅନ୍ତୁ, ଆପଣ ସବୁକିଛି ଖେଳିପାରିବେ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਇਜਾਜ਼ਤ ਦੇਣ ਨਾਲ ਇਸ਼ਤਿਹਾਰ ਤੁਹਾਡੀ ਦਿਲਚਸਪੀ ਨਾਲ ਵੱਧ ਮੇਲ ਖਾ ਸਕਦੇ ਹਨ। ਇਜਾਜ਼ਤ ਦਿਓ ਜਾਂ ਨਾ ਦਿਓ, ਤੁਸੀਂ ਸਭ ਕੁਝ ਖੇਡ ਸਕਦੇ ਹੋ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeśli zezwolisz, reklamy będą częściej dopasowane do twoich zainteresowań. Niezależnie od wyboru możesz korzystać ze wszystkich funkcji."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se você permitir, os anúncios tendem a combinar mais com seus interesses. Você pode jogar tudo de qualquer forma."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se permitires, os anúncios terão mais probabilidade de corresponder aos teus interesses. Podes jogar tudo de qualquer forma."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dacă permiți, e mai probabil ca reclamele să se potrivească intereselor tale. Poți juca tot, oricum ai alege."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Если разрешишь, реклама чаще будет соответствовать твоим интересам. Всё в игре доступно при любом выборе."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ak to povolíš, reklamy budú častejšie zodpovedať tvojim záujmom. Všetko môžeš hrať v každom prípade."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Če dovoliš, bodo oglasi pogosteje ustrezali tvojim zanimanjem. Vse lahko igraš v vsakem primeru."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Om du tillåter detta är det mer sannolikt att annonserna passar dina intressen. Du kan spela allt oavsett vad du väljer."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "அனுமதித்தால், விளம்பரங்கள் உங்கள் ஆர்வங்களுக்குப் பொருந்துவதற்கான வாய்ப்பு அதிகம். அனுமதித்தாலும் இல்லாவிட்டாலும் எல்லாவற்றையும் விளையாடலாம்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "అనుమతిస్తే, యాడ్స్ మీ ఆసక్తులకు ఎక్కువగా సరిపోయే అవకాశం ఉంది. అనుమతించినా, అనుమతించకపోయినా అన్నీ ఆడవచ్చు."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ถ้าคุณอนุญาต โฆษณาที่แสดงจะมีแนวโน้มตรงกับความสนใจของคุณมากขึ้น ไม่ว่าจะอนุญาตหรือไม่ ก็เล่นได้ทุกฟีเจอร์"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzin verirsen reklamların ilgi alanlarına uyma olasılığı artar. Hangisini seçersen seç, her şeyi oynayabilirsin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Якщо дозволиш, реклама частіше відповідатиме твоїм інтересам. Усе в грі доступне за будь-якого вибору."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اجازت دینے سے اشتہارات آپ کی دلچسپی سے زیادہ میل کھا سکتے ہیں۔ اجازت دیں یا نہ دیں، آپ سب کچھ کھیل سکتے ہیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nếu bạn cho phép, quảng cáo sẽ dễ phù hợp với sở thích của bạn hơn. Dù cho phép hay không, bạn vẫn chơi được mọi tính năng."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果允许，显示的广告会更可能符合你的兴趣。即使不允许，也能使用全部功能。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果允許，顯示的廣告會更可能符合你的興趣。即使不允許，也能使用所有功能。"
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リプレイの動画を写真に保存します。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saves your replay videos to Photos."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحفظ مقاطع فيديو الإعادة في الصور."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "তোমার রিপ্লে ভিডিও ফটোতে সেভ করে।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desa els vídeos de les repeticions a Fotos."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukládá videa záznamů hry do Fotek."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemmer dine genafspilningsvideoer i Fotos."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speichert deine Replay-Videos in Fotos."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αποθηκεύει τα βίντεο επανάληψης στις Φωτογραφίες."
+          }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saves your replay videos to Photos."
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saves your replay videos to Photos."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda tus videos de repeticiones en Fotos."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda tus vídeos de repeticiones en Fotos."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tallentaa uusintavideosi Kuviin."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistre tes vidéos de reprise dans Photos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistre tes vidéos de replay dans Photos."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારા રિપ્લે વીડિયો ફોટામાં સેવ કરે છે."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שומר את סרטוני ההילוך החוזר שלכם בתמונות."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके रीप्ले वीडियो फ़ोटो में सेव करता है।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprema videozapise reprize u Fotografije."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A visszajátszások videóit a Fotókba menti."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menyimpan video replay ke Foto."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva i video dei replay in Foto."
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ನಿಮ್ಮ ರಿಪ್ಲೇ ವೀಡಿಯೊಗಳನ್ನು ಫೋಟೋಸ್‌ಗೆ ಉಳಿಸುತ್ತದೆ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "리플레이 동영상을 사진에 저장합니다."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "നിങ്ങളുടെ റീപ്ലേ വീഡിയോകൾ ഫോട്ടോസിൽ സേവ് ചെയ്യുന്നു."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुमचे रिप्ले व्हिडिओ फोटोजमध्ये सेव्ह करते."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menyimpan video main semula ke Foto."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lagrer reprisevideoene dine i Bilder."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewaart je replayvideo's in Foto's."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଆପଣଙ୍କ ରିପ୍ଲେ ଭିଡିଓ ଫଟୋରେ ସେଭ୍ କରେ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਤੁਹਾਡੇ ਰੀਪਲੇ ਵੀਡੀਓ ਫ਼ੋਟੋਆਂ ਵਿੱਚ ਸੇਵ ਕਰਦਾ ਹੈ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisuje filmy z powtórek w Zdjęciach."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva os vídeos de replay em Fotos."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda os vídeos das repetições em Fotografias."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvează videoclipurile reluărilor în Poze."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохраняет видео повторов в «Фото»."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukladá videá záznamov hry do Fotiek."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shranjuje videoposnetke ponovitev v Fotografije."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sparar dina reprisvideor i Bilder."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "உங்கள் ரீப்ளே வீடியோக்களைப் புகைப்படங்களில் சேமிக்கிறது."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీ రీప్లే వీడియోలను ఫోటోస్‌లో సేవ్ చేస్తుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บันทึกวิดีโอรีเพลย์ลงในรูปภาพ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekrar videolarını Fotoğraflar'a kaydeder."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зберігає відео повторів у «Фото»."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ کی ری پلے ویڈیوز فوٹوز میں محفوظ کرتا ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lưu video phát lại vào Ảnh."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将回放视频保存到照片。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將重播影片儲存到照片。"
+          }
+        }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

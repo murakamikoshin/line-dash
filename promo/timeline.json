@@ -1,0 +1,411 @@
+{
+ "fps": 60,
+ "duration": 29.3,
+ "cuts": [
+  {
+   "t0": 0,
+   "t1": 2.6,
+   "take": "jump17",
+   "map": [
+    [
+     0,
+     515
+    ],
+    [
+     1.0,
+     550
+    ],
+    [
+     2.6,
+     553
+    ]
+   ],
+   "flash": false,
+   "punch": false,
+   "whoosh": false,
+   "zoom": 1.2,
+   "xAt": 0.3,
+   "yAt": 0.45,
+   "noPencil": true
+  },
+  {
+   "t0": 2.6,
+   "t1": 8.2,
+   "take": "stairs17",
+   "map": [
+    [
+     2.6,
+     300
+    ],
+    [
+     5.5,
+     420
+    ],
+    [
+     8.2,
+     516
+    ]
+   ],
+   "zoom": 1.2,
+   "follow": "mid",
+   "xAt": 0.44,
+   "yAt": 0.45,
+   "flash": false,
+   "punch": false,
+   "whoosh": false
+  },
+  {
+   "t0": 8.2,
+   "t1": 13.0,
+   "take": "stairs17",
+   "map": [
+    [
+     8.2,
+     516
+    ],
+    [
+     9.6,
+     531
+    ],
+    [
+     10.2,
+     537
+    ],
+    [
+     12.2,
+     570
+    ],
+    [
+     13.0,
+     585
+    ]
+   ],
+   "noPencil": true,
+   "zoomKeys": [
+    [
+     8.2,
+     1.25
+    ],
+    [
+     9.6,
+     1.6
+    ],
+    [
+     10.3,
+     1.9
+    ],
+    [
+     13.0,
+     2.05
+    ]
+   ],
+   "xAt": 0.5,
+   "yAt": 0.45,
+   "shake": [
+    10.1,
+    0.35
+   ],
+   "flash": false,
+   "punch": false,
+   "whoosh": false
+  },
+  {
+   "t0": 13.0,
+   "t1": 19.9,
+   "take": "jump17",
+   "map": [
+    [
+     13.0,
+     430
+    ],
+    [
+     15.0,
+     548
+    ],
+    [
+     17.9,
+     578
+    ],
+    [
+     19.9,
+     640
+    ]
+   ],
+   "flash": false,
+   "punch": false,
+   "whoosh": false,
+   "zoom": 1.2,
+   "xAt": 0.38,
+   "yAt": 0.45,
+   "noPencil": true,
+   "zoomKeys": [
+    [
+     13.0,
+     1.2
+    ],
+    [
+     14.9,
+     1.2
+    ],
+    [
+     15.7,
+     1.35
+    ],
+    [
+     18.1,
+     1.35
+    ],
+    [
+     19.9,
+     1.2
+    ]
+   ]
+  },
+  {
+   "t0": 19.9,
+   "t1": 22.1,
+   "take": "t41",
+   "map": [
+    [
+     19.9,
+     280
+    ],
+    [
+     22.1,
+     412
+    ]
+   ],
+   "flash": false,
+   "punch": false,
+   "whoosh": false,
+   "zoom": 1.25,
+   "follow": "mid",
+   "xAt": 0.44,
+   "yAt": 0.45
+  },
+  {
+   "t0": 22.1,
+   "t1": 24.3,
+   "take": "t6",
+   "map": [
+    [
+     22.1,
+     280
+    ],
+    [
+     24.3,
+     412
+    ]
+   ],
+   "flash": false,
+   "punch": false,
+   "whoosh": false,
+   "zoom": 1.2,
+   "follow": "mid",
+   "xAt": 0.44,
+   "yAt": 0.45
+  },
+  {
+   "t0": 24.3,
+   "t1": 29.3,
+   "end": true,
+   "flash": false,
+   "whoosh": false
+  }
+ ],
+ "caps": [
+  {
+   "kind": "sub",
+   "t0": 0.15,
+   "t1": 2.55,
+   "y": 1300,
+   "html": "これ、<span class='y'>届く</span>のだ……？"
+  },
+  {
+   "kind": "sub",
+   "t0": 2.7,
+   "t1": 5.6,
+   "y": 1300,
+   "html": "線を描くだけ？<br><span class='y'>楽勝</span>なのだ〜"
+  },
+  {
+   "kind": "speedo",
+   "t0": 5.6,
+   "t1": 8.2,
+   "y": 330,
+   "min": 10,
+   "max": 17,
+   "rot": -3,
+   "peak": true
+  },
+  {
+   "kind": "sub",
+   "t0": 6.05,
+   "t1": 6.9,
+   "y": 1300,
+   "html": "<span class='y'>加速</span>！"
+  },
+  {
+   "kind": "sub",
+   "t0": 6.95,
+   "t1": 8.05,
+   "y": 1300,
+   "html": "<span class='y'>加速</span>！<span class='y'>加速</span>！"
+  },
+  {
+   "kind": "sub",
+   "t0": 8.1,
+   "t1": 8.28,
+   "y": 1300,
+   "html": "<span class='y'>加速</span>！<span class='y'>加速</span>！<span class='y'>加速</span>っ！"
+  },
+  {
+   "kind": "sub",
+   "t0": 8.3,
+   "t1": 10.05,
+   "y": 1300,
+   "html": "ちょ、<br><span class='y'>止まらない</span>のだ！？"
+  },
+  {
+   "kind": "sub",
+   "t0": 10.5,
+   "t1": 11.2,
+   "y": 1300,
+   "html": "……え"
+  },
+  {
+   "kind": "sub",
+   "t0": 11.25,
+   "t1": 12.95,
+   "y": 1300,
+   "html": "<span class='p'>バラバラ</span>なのだ……"
+  },
+  {
+   "kind": "speedo",
+   "t0": 13.1,
+   "t1": 19.8,
+   "y": 330,
+   "min": 8.5,
+   "max": 17.5,
+   "rot": -3
+  },
+  {
+   "kind": "sub",
+   "t0": 13.1,
+   "t1": 14.2,
+   "y": 1300,
+   "html": "今度こそ……"
+  },
+  {
+   "kind": "sub",
+   "t0": 14.25,
+   "t1": 15.6,
+   "y": 1300,
+   "html": "<span class='y'>速い速い速い</span>！"
+  },
+  {
+   "kind": "sub",
+   "t0": 17.8,
+   "t1": 19.8,
+   "y": 1300,
+   "html": "と、<span class='y'>届いた</span>のだーっ！！"
+  },
+  {
+   "kind": "sub",
+   "t0": 20.1,
+   "t1": 24.25,
+   "y": 1300,
+   "html": "……え、<br><span class='y'>60ステージ</span>もあるのだ？"
+  }
+ ],
+ "flashes": [
+  [
+   10.1,
+   0.3,
+   0.25,
+   "#ff3b30"
+  ]
+ ],
+ "endcard": {
+  "title": "なぞってラン",
+  "tagline": "キミは、<span class='y'>届く</span>のだ？",
+  "badge": "App Storeで 無料"
+ },
+ "voice": [
+  {
+   "file": "c1",
+   "t": 0.15
+  },
+  {
+   "file": "c2",
+   "t": 2.7
+  },
+  {
+   "file": "k1",
+   "t": 6.05
+  },
+  {
+   "file": "k2",
+   "t": 6.95
+  },
+  {
+   "file": "k3",
+   "t": 8.1
+  },
+  {
+   "file": "c3",
+   "t": 8.3
+  },
+  {
+   "file": "c4",
+   "t": 10.5
+  },
+  {
+   "file": "c5",
+   "t": 11.25
+  },
+  {
+   "file": "c6",
+   "t": 13.1
+  },
+  {
+   "file": "c7",
+   "t": 14.25
+  },
+  {
+   "file": "c8",
+   "t": 17.8
+  },
+  {
+   "file": "c9",
+   "t": 20.1
+  },
+  {
+   "file": "c10",
+   "t": 24.7
+  }
+ ],
+ "bgm": {
+  "file": "stage1.mp3",
+  "vol": 0.45,
+  "offset": 0.5,
+  "fadeOut": 1.8
+ },
+ "sfx": [
+  {
+   "se": "button",
+   "t": 24.5,
+   "gain": 0.25
+  },
+  {
+   "se": "transform",
+   "t": 24.7,
+   "gain": 0.3
+  },
+  {
+   "se": "ink_get",
+   "t": 25.8,
+   "gain": 0.4
+  }
+ ]
+}

@@ -6,17 +6,47 @@ import LineDashCore
 @MainActor
 @Observable
 final class AppModel {
-    enum Screen: Equatable { case title, select(ex: Bool), endless, settings, playing, result }
+    enum Screen: Equatable { case title, select(ex: Bool), endless, settings, playing, result, exShop, mpHome, mpLobby, mpResults }
 
     var screen: Screen = .title
     let session = GameSession()
     var cleared: [Int: Double] = Store.shared.cleared
     var assist: Set<Int> = Store.shared.assist
+    var skipped: Set<Int> = Store.shared.skipped
+    private var fails: [Int: Int] = Store.shared.fails
+    /// deaths on an uncleared stage before the result card offers to skip it
+    static let failsBeforeSkip = 5
+    /// one run of EX1 without the EX Pack (after a rewarded ad)
+    private var exTrialGranted = false
+    /// "Remove Ads" is offered on this result card (right after an interstitial)
+    var showRemoveAdsOffer = false
     var endlessBest = Store.shared.endlessBest
     var dayBest = 0
     var rankingReload = 0               // bumps after an endless score was sent
     var freshTile: Int? = nil          // a tile that just turned yellow pops once
     var result: RunResult? = nil
+    /// big text over the game in multiplayer: the countdown, or 復活まで n
+    var mpBanner: String? = nil
+    /// replay video export: progress 0...1 while making it, then the file to share
+    var replayProgress: Double? = nil
+    var replayURL: URL? = nil
+    private var replayTask: Task<Void, Never>? = nil
+    private var replayGen = 0
+    func exportReplay() {
+        guard let r = result, let st = r.stage, let pens = r.replay, replayProgress == nil else { return }
+        replayProgress = 0
+        replayGen += 1
+        let gen = replayGen
+        replayTask = Task { @MainActor in
+            let url = try? await ReplayExporter.export(stage: st, label: stageName(st), pens: pens, skinHex: Skins.all[skin].hex) { [weak self] p in
+                if self?.replayGen == gen { self?.replayProgress = p }
+            }
+            guard gen == replayGen else { return }   // a newer export owns the progress now
+            replayProgress = nil
+            if !Task.isCancelled, screen == .result { replayURL = url }
+        }
+    }
+    private var mpT0 = Date()
     var skin = Store.shared.skin { didSet { Store.shared.skin = skin; session.skinHex = Skins.all[skin].hex } }
     var vibration = Store.shared.vibration { didSet { Store.shared.vibration = vibration } }
     var soundOn: Bool = true
@@ -30,9 +60,11 @@ final class AppModel {
         var sub: String
         var win: Bool
         var canRevive: Bool
+        var canSkip = false
         var hasNext: Bool
         var endless: Bool
         var stage: Int?
+        var replay: [Pt?]? = nil   // the finger of a clean clear, for the replay video
     }
 
     init() {
@@ -40,17 +72,25 @@ final class AppModel {
         dayBest = db.day == Daily.key() ? db.m : 0
         session.skinHex = Skins.all[skin].hex
         session.onFinish = { [weak self] s in self?.runEnded(s) }
+        session.onMultiplayerEnd = { [weak self] win in self?.mpRunEnded(win) }
+        session.onFrame = { g in Multiplayer.shared.sendRace(g) }
+        AdsService.shared.isPlaying = { [weak self] in self?.screen == .playing }
+        Multiplayer.shared.onBegin = { [weak self] in self?.mpBeginRace() }
+        Multiplayer.shared.onBackToLobby = { [weak self] in self?.mpShowLobby() }
         soundOn = AudioEngine.shared.soundOn
     }
 
     // MARK: navigation
 
     func showTitle() {
+        if Multiplayer.shared.phase != .off { Multiplayer.shared.leave() }
+        session.multiplayer = false; mpBanner = nil
         if !session.isDemo { session.startDemo() }
         AudioEngine.shared.bgm(.title); AudioEngine.shared.duck(false); AudioEngine.shared.draw(false)
         screen = .title
     }
     func showSelect(ex: Bool) {
+        if ex && !Purchases.shared.exPack { openEx(); return }   // after the EX1 trial: back to the shop
         if !session.isDemo { session.startDemo() }
         AudioEngine.shared.bgm(.title); AudioEngine.shared.duck(false); AudioEngine.shared.draw(false)
         screen = .select(ex: ex)
@@ -66,18 +106,150 @@ final class AppModel {
         if !session.isDemo { session.startDemo() }
         screen = .settings
     }
-    func play(stage n: Int) { result = nil; session.start(.course(n)); screen = .playing }
+    func play(stage n: Int) {
+        if n >= Self.NC && !Purchases.shared.exPack {   // only the one trial run
+            guard exTrialGranted, n == Self.NC else { openEx(); return }
+            exTrialGranted = false
+        }
+        result = nil; session.start(.course(n)); screen = .playing
+    }
+    /// Skip: opens the next stage (this one stays uncleared). Free for "Remove Ads" buyers, otherwise after a rewarded ad.
+    var skipNeedsAd: Bool { !Purchases.shared.removeAds }
+    var skipAvailable: Bool { Purchases.shared.removeAds || AdsService.shared.rewardedReady }
+    func skipStage() {
+        guard !resultBusy, let st = result?.stage, st + 1 < Self.NC else { return }
+        resultBusy = true
+        Task { @MainActor in
+            defer { resultBusy = false }
+            AdsService.shared.dropExpired()
+            if skipNeedsAd { guard await AdsService.shared.showRewarded() else { return } }
+            skipped.insert(st); Store.shared.skipped = skipped
+            fails[st] = nil; Store.shared.fails = fails
+            play(stage: st + 1)
+        }
+    }
+    /// EX1 once without the EX Pack.
+    var exTrialAvailable: Bool { !Purchases.shared.exPack && (Purchases.shared.removeAds || AdsService.shared.rewardedReady) }
+    func playExTrial() {
+        guard !resultBusy else { return }
+        resultBusy = true
+        Task { @MainActor in
+            defer { resultBusy = false }
+            AdsService.shared.dropExpired()
+            if !Purchases.shared.removeAds { guard await AdsService.shared.showRewarded() else { return } }
+            exTrialGranted = true
+            play(stage: Self.NC)
+        }
+    }
     func playEndless() { result = nil; session.start(.endless(seed: Daily.key())); screen = .playing }
     func quit() {
         session.quitRun()
+        if session.multiplayer { showTitle(); return }
         if let n = session.stageIndex { showSelect(ex: n >= Self.NC) } else { showTitle() }
     }
-    func revive() { result = nil; session.revive(); screen = .playing }
+    /// Revive: free for "Remove Ads" buyers (and when no ad could be loaded), otherwise after a rewarded ad.
+    /// result-card button pressed and its ad (if any) still running: further taps are ignored
+    var resultBusy = false
+    /// an ad was offered on this result card: a closed / failed ad no longer gives a free revive
+    private var adOfferedThisResult = false
+    func revive() {
+        guard !resultBusy else { return }
+        resultBusy = true
+        Task { @MainActor in
+            defer { resultBusy = false }
+            let ads = AdsService.shared
+            ads.dropExpired()
+            if !Purchases.shared.removeAds && (ads.rewardedReady || adOfferedThisResult) {
+                adOfferedThisResult = true
+                guard await ads.showRewarded() else { return }
+            }
+            result = nil; session.revive(); screen = .playing
+        }
+    }
+    /// what the revive button says: no ad when none can be shown
+    var reviveNeedsAd: Bool { !Purchases.shared.removeAds && (AdsService.shared.rewardedReady || adOfferedThisResult) }
+    /// Leaving a result card: an interstitial may play first (every few deaths), then `go` runs.
+    func leaveResult(_ go: @escaping () -> Void) {
+        guard !resultBusy else { return }
+        resultBusy = true
+        replayTask?.cancel(); replayTask = nil; replayProgress = nil; replayGen += 1
+        Task { @MainActor in
+            await AdsService.shared.showInterstitialIfDue()
+            resultBusy = false
+            go()
+        }
+    }
+    // MARK: multiplayer (みんなで遊ぶ)
+
+    func openMultiplayer() {
+        if !session.isDemo { session.startDemo() }
+        screen = .mpHome
+    }
+    func mpCreate() {
+        Multiplayer.shared.stage = min(Multiplayer.shared.stage, firstOpenStage())
+        Multiplayer.shared.create()
+        if Multiplayer.shared.phase != .off { screen = .mpLobby }
+    }
+    func mpJoin(_ code: String) {
+        Multiplayer.shared.join(code: code, host: false)
+        if Multiplayer.shared.phase != .off { screen = .mpLobby }
+    }
+    private func firstOpenStage() -> Int { (0..<Self.NALL).last(where: { hostCanPick($0) }) ?? 0 }
+    /// the host chooses among stages it has opened (EX only with the EX Pack); guests play whatever the host picks
+    func hostCanPick(_ n: Int) -> Bool { n < Self.NC ? unlocked(n) : Purchases.shared.exPack }
+    func mpShowLobby() {
+        session.multiplayer = false
+        mpBanner = nil
+        if !session.isDemo { session.startDemo() }
+        AudioEngine.shared.bgm(.title); AudioEngine.shared.duck(false)
+        screen = .mpLobby
+    }
+    private func mpBeginRace() {
+        result = nil
+        session.multiplayer = true
+        session.start(.course(Multiplayer.shared.stage))
+        session.lockForCountdown()
+        screen = .playing
+        let round = Multiplayer.shared.round
+        Task { @MainActor in
+            for n in [3, 2, 1] { mpBanner = "\(n)"; try? await Task.sleep(nanoseconds: 1_000_000_000); if Multiplayer.shared.round != round { return } }
+            mpBanner = nil
+            guard Multiplayer.shared.phase == .race, Multiplayer.shared.round == round, session.multiplayer else { return }
+            mpT0 = Date()
+            session.startRunning()
+            AudioEngine.shared.se(.start, vol: 0.45)
+        }
+    }
+    private func mpRunEnded(_ win: Bool) {
+        let mp = Multiplayer.shared
+        if win {
+            mp.finished(time: Date().timeIntervalSince(mpT0))
+            screen = .mpResults
+            return
+        }
+        mp.died()
+        let round = mp.round
+        Task { @MainActor in   // back on the road 2 s later, a little before the spot
+            for n in [2, 1] { if mp.round != round { return }; mpBanner = String(localized: "復活まで \(n)"); try? await Task.sleep(nanoseconds: 1_000_000_000) }
+            guard mp.round == round else { return }
+            mpBanner = nil
+            guard mp.phase == .race, session.multiplayer else { return }
+            session.multiplayerRespawn()
+            AudioEngine.shared.duck(false)
+        }
+    }
+
+    func openEx() {
+        if Purchases.shared.exPack { showSelect(ex: true) } else {
+            if !session.isDemo { session.startDemo() }
+            screen = .exShop
+        }
+    }
     func toggleSound() { AudioEngine.shared.soundOn.toggle(); soundOn = AudioEngine.shared.soundOn }
 
     // MARK: progress
 
-    func unlocked(_ n: Int) -> Bool { n == 0 || n >= Self.NC || cleared[n - 1] != nil }   // EX stages are a separate pack: always open
+    func unlocked(_ n: Int) -> Bool { n == 0 || n >= Self.NC || cleared[n - 1] != nil || skipped.contains(n - 1) }   // EX stages are a separate pack: always open
     func stageName(_ n: Int) -> String {
         n < Self.NC ? String(localized: "ステージ\(n + 1)") : String(localized: "EX\(n - Self.NC + 1)")
     }
@@ -107,15 +279,21 @@ final class AppModel {
                     sub = String(localized: "自己ベスト更新！") + " " + sub
                 }
                 Store.shared.cleared = cleared; Store.shared.assist = assist
+                if fails[st] != nil { fails[st] = nil; Store.shared.fails = fails }
+                if skipped.remove(st) != nil { Store.shared.skipped = skipped }
                 if st + 1 < Self.NALL && unlocked(st + 1) {
                     if st + 1 != Self.NC { hasNext = true } else { sub += "\n" + String(localized: "全ステージクリア！") }
                 } else if st + 1 >= Self.NALL { sub += "\n" + String(localized: "EX全部クリア！") }
             } else {
+                if cleared[st] == nil { fails[st, default: 0] += 1; Store.shared.fails = fails }
                 title = Self.deathText(o.why)
                 big = String(localized: "あと \(s.metersLeft) m")
             }
             let canRevive = !o.win && !s.revived && o.why != .rival
-            result = RunResult(title: title, big: big, sub: sub, win: o.win, canRevive: canRevive, hasNext: hasNext, endless: false, stage: st)
+            // stuck: offer to open the next stage (not for the last main stage; EX stages are always open)
+            let canSkip = !o.win && st + 1 < Self.NC && !unlocked(st + 1) && fails[st, default: 0] >= Self.failsBeforeSkip
+            result = RunResult(title: title, big: big, sub: sub, win: o.win, canRevive: canRevive, canSkip: canSkip, hasNext: hasNext, endless: false, stage: st,
+                               replay: s.replayable ? s.recording : nil)
         } else {
             let m = s.meters
             let nb = m > endlessBest
@@ -128,6 +306,10 @@ final class AppModel {
             DailyNotice.afterEndlessRun()
             result = RunResult(title: Self.deathText(o.why), big: "\(m) m", sub: sub, win: false, canRevive: false, hasNext: false, endless: true, stage: nil)
         }
+        AdsService.shared.countRun()
+        showRemoveAdsOffer = AdsService.shared.offerRemoveAds && !Purchases.shared.removeAds && Purchases.shared.price(Purchases.removeAdsID) != nil
+        AdsService.shared.offerRemoveAds = false
+        adOfferedThisResult = false
         screen = .result
     }
 

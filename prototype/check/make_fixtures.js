@@ -9,8 +9,8 @@ const F64=new Float64Array(1),U32=new Uint32Array(F64.buffer);
 const hex=v=>{F64[0]=v;return U32[1].toString(16).padStart(8,'0')+U32[0].toString(16).padStart(8,'0');};
 function H(h,v){F64[0]=v;h=Math.imul(h^U32[0],16777619)>>>0;h=Math.imul(h^U32[1],16777619)>>>0;return h;}
 // dmath
-{let r=1;const rnd=()=>{r=(r*16807)%2147483647;return r/2147483647;};const L=[];
- for(let i=0;i<4000;i++){const x=(rnd()-.5)*Math.pow(10,rnd()*7-2),y=(rnd()-.5)*Math.pow(10,rnd()*5-2),l=rnd()+1e-9;
+{const P10=[1e-2,1e-1,1,10,100,1000,10000,100000];let r=1;const rnd=()=>{r=(r*16807)%2147483647;return r/2147483647;};const L=[];
+ for(let i=0;i<4000;i++){const x=(rnd()-.5)*P10[Math.floor(rnd()*8)],y=(rnd()-.5)*P10[Math.floor(rnd()*6)],l=rnd()+1e-9;   // no Math.pow: inputs must be identical on every machine
   L.push([hex(x),hex(y),hex(l),hex(LD.M.sin(x)),hex(LD.M.cos(x)),hex(LD.M.tan(x)),hex(LD.M.atan2(y,x)),hex(LD.M.log(l)),hex(LD.M.hypot(x,y))].join(' '));}
  fs.writeFileSync(path.join(OUT,'dmath.txt'),L.join('\n')+'\n');}
 // courses

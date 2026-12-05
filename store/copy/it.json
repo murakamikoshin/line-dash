@@ -1,0 +1,74 @@
+{
+ "title": "Nazotte Run",
+ "slides": [
+  {
+   "h1": "Disegna la <em>strada</em>!",
+   "h2": "Porta al traguardo l’omino che non si ferma"
+  },
+  {
+   "h1": "La tua linea diventa <em>la strada</em>!",
+   "h2": "Falla passare tra le punte",
+   "tag1": "Per un pelo!"
+  },
+  {
+   "h1": "<em>Supera</em> il tuo rivale!",
+   "h2": "Livelli EX: gare contro l’omino rosso",
+   "tag1": "Sorpassa!"
+  },
+  {
+   "h1": "Salta, pedala, guida: <em>5 mezzi</em>",
+   "h2": "Ogni livello cambia il tuo mezzo",
+   "f": [
+    "Cammina",
+    "Corsa",
+    "Pogo",
+    "Bici",
+    "Auto"
+   ]
+  },
+  {
+   "h1": "<em>80</em> livelli, 10 trovate pazze",
+   "h2": "Buio, ghiaccio, linee che svaniscono…",
+   "g": [
+    "Buio",
+    "Linee ghiacciate",
+    "Gravità forte",
+    "Gravità bassa"
+   ]
+  },
+  {
+   "h1": "Ogni giorno, <em>punta al n°1!</em>",
+   "h2": "Lo stesso percorso per tutti, ogni giorno",
+   "rank": "Classifica mondiale",
+   "tabs": [
+    "Oggi",
+    "Di sempre"
+   ],
+   "rows": [
+    [
+     "Gigi",
+     2840
+    ],
+    [
+     "Fede",
+     2512
+    ],
+    [
+     "Tu",
+     2290
+    ],
+    [
+     "Bea",
+     1975
+    ]
+   ]
+  }
+ ],
+ "meta": {
+  "name": "Nazotte Run",
+  "subtitle": "Disegna la strada, senza sosta",
+  "promo": "L’omino non si ferma mai: la tua linea è la sua strada. Buio, ghiaccio, linee che svaniscono… Supera 80 livelli e scala la classifica mondiale in modalità Infinita.",
+  "description": "Un omino stilizzato corre verso destra senza mai fermarsi. Tu, con il dito, disegni di continuo la strada sotto i suoi piedi.\nDisegnare e correre nello stesso momento: un gioco di corsa tutto nuovo.\n\nCOME SI GIOCA\n• Traccia sullo schermo: la tua linea diventa la strada dell’omino\n• Disegnare consuma inchiostro. Raccogli le boccette d’inchiostro lungo la strada per ricaricarti\n• Punte, burroni e pareti troppo ripide mettono fine alla corsa\n\n5 MODI DI CORRERE\nCamminata, corsa, pogo, bici e auto. Ogni livello cambia la velocità e le sensazioni.\n\n10 TROVATE\nLinee che svaniscono, buio, linee ghiacciate, gravità bassa, gravità forte, punte mobili, poco inchiostro, grandi salti, tunnel stretti e accelerazioni, combinati in modi sempre nuovi.\n\n80 LIVELLI\n60 livelli principali più 20 livelli EX, tra cui gare contro un omino rosso (Pacchetto EX, acquisto in-app).\n\nINFINITA E CLASSIFICA MONDIALE\nIl percorso della modalità Infinita cambia ogni giorno alle 5:00 (ora del Giappone) ed è lo stesso per tutti quel giorno. Sfida gli altri nelle classifiche Game Center “Oggi” e “Di sempre”.\n\nGIOCARE INSIEME\nCrea una stanza con un codice di 4 cifre e corri sullo stesso livello con un massimo di 4 giocatori contemporaneamente (Game Center). Gli altri appaiono come omini trasparenti con le loro linee.\n\nCONDIVIDERE I REPLAY\nTrasforma un livello superato senza rivivere in un video e salvalo o condividilo.\n\nINOLTRE\n• Gioca in verticale o in orizzontale (iPhone / iPad)\n• Scegli il colore del tuo omino tra 6\n• Nessuna registrazione richiesta\n\nPUBBLICITÀ E ACQUISTI\nGratis con pubblicità. Acquisti in-app: Rimuovi pubblicità e Pacchetto EX.",
+  "keywords": "disegnare,linea,omino,stilizzato,corsa,corridore,scarabocchio,matita,dito,infinito,arcade,percorso"
+ }
+}

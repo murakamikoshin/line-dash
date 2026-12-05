@@ -8,3 +8,13 @@ DerivedData/
 .env*
 serviceAccount*.json
 GoogleService-Info.plist
+store/hi/
+__pycache__/
+store/out/
+LineDashLocal.xcodeproj/
+.local-project.yml
+prototype/.promo_index.html
+promo/takes/
+promo/out/
+promo/work/
+promo/*.log

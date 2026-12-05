@@ -1,0 +1,133 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Zen;src:url(../../store/fonts/ZenMaruGothic-Black.ttf)}
+@font-face{font-family:ZenM;src:url(../../store/fonts/ZenMaruGothic-Medium.ttf)}
+@font-face{font-family:Yusei;src:url(../../store/fonts/YuseiMagic-Regular.ttf)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#fff}
+#stage{position:absolute;inset:0;overflow:hidden}
+#game{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#pencil{position:absolute;left:0;top:0;width:230px;height:230px;overflow:visible;transform-origin:0 0;pointer-events:none;filter:drop-shadow(6px 10px 0 rgba(29,29,31,.25))}
+#ripple{position:absolute;border-radius:50%;border:6px solid rgba(255,212,0,.95);box-shadow:0 0 0 4px rgba(29,29,31,.35)}
+#shadeTop{position:absolute;left:0;right:0;top:0;height:820px;background:linear-gradient(rgba(255,255,255,.0),rgba(255,255,255,0))}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+.cap{position:absolute;left:0;right:0;text-align:center;font-family:Zen;line-height:1.08;letter-spacing:.01em;white-space:nowrap}
+.cap span{display:inline-block}
+.head{font-size:132px;color:#fff;-webkit-text-stroke:26px #1d1d1f;paint-order:stroke fill;filter:drop-shadow(0 12px 0 #1d1d1f)}
+.head .y{color:#ffd400}.head .p{color:#ff5c8a}.head .g{color:#8fdc5a}
+.sub{font-family:Zen;font-size:92px;color:#fff;-webkit-text-stroke:20px #1d1d1f;paint-order:stroke fill;filter:drop-shadow(0 8px 0 #1d1d1f)}
+.sub .y{color:#ffd400}.sub .p{color:#ff5c8a}
+.subbox{position:absolute;left:50%;transform-origin:50% 50%;white-space:nowrap;text-align:center;line-height:1.25}
+.tag{position:absolute;font-family:Zen;font-size:84px;color:#1d1d1f;background:#ffd400;border:8px solid #1d1d1f;border-radius:26px;padding:6px 34px 14px;box-shadow:0 12px 0 #1d1d1f;white-space:nowrap}
+.speedo{position:absolute;left:70px;width:560px;font-family:Zen;font-size:52px;color:#1d1d1f;background:#fff;border:8px solid #1d1d1f;border-radius:26px;padding:10px 26px 22px;box-shadow:0 12px 0 #1d1d1f}
+.speedo .bar{margin-top:8px;height:40px;border:6px solid #1d1d1f;border-radius:14px;overflow:hidden;background:#eee}
+.speedo .fill{height:100%;background:linear-gradient(90deg,#8fdc5a,#ffd400 55%,#ff3b30)}
+.chip{position:absolute;left:80px;font-family:Zen;font-size:70px;color:#1d1d1f;border:8px solid #1d1d1f;border-radius:34px;padding:16px 40px 24px;box-shadow:0 14px 0 #1d1d1f;white-space:nowrap}
+.chip b{font-size:96px}
+#end{position:absolute;inset:0;display:none;overflow:hidden;
+ background-color:#fbfbf8;background-image:linear-gradient(#dfe7f3 3px,transparent 3px),linear-gradient(90deg,#dfe7f3 3px,transparent 3px);background-size:90px 90px}
+#end .hero{position:absolute;left:0;top:110px;width:1080px;height:900px;object-fit:cover;object-position:50% 40%;transform-origin:50% 50%}
+#end .fade{position:absolute;left:0;right:0;top:760px;height:260px;background:linear-gradient(rgba(251,251,248,0),#fbfbf8 85%)}
+#end .icon{position:absolute;left:415px;width:250px;height:250px;border-radius:58px;border:8px solid #fff;outline:6px solid #1d1d1f;box-shadow:0 16px 0 #1d1d1f}
+#end .title{position:absolute;left:0;right:0;text-align:center;font-family:Yusei;font-size:170px;color:#1d1d1f;-webkit-text-stroke:0;}
+#end .title span{display:inline-block}
+#end .badge{position:absolute;left:50%;font-family:Zen;font-size:64px;color:#fff;background:#1d1d1f;border-radius:999px;padding:26px 70px 34px;white-space:nowrap;box-shadow:0 12px 0 #ffd400}
+#end .credit{position:absolute;left:0;right:0;top:1545px;text-align:center;font-family:ZenM;font-size:30px;color:#8a8a8a}
+#end .tagline{position:absolute;left:0;right:0;text-align:center;font-family:Zen;font-size:64px;color:#1d1d1f}
+#end .tagline .y{background:linear-gradient(transparent 58%,#ffd400 58%)}
+</style></head><body>
+<div id="stage">
+ <img id="game">
+ <div id="ripple"></div>
+ <svg id="pencil" viewBox="0 0 230 230">
+  <g transform="rotate(-38 0 0)">
+   <path d="M0 0 L26 -12 L26 12 Z" fill="#1d1d1f"/>
+   <path d="M26 -12 L62 -26 L62 26 L26 12 Z" fill="#f3d6a8" stroke="#1d1d1f" stroke-width="6" stroke-linejoin="round"/>
+   <rect x="62" y="-26" width="170" height="52" rx="4" fill="#ffd400" stroke="#1d1d1f" stroke-width="6"/>
+   <rect x="62" y="-26" width="170" height="17" fill="#ffe766"/>
+   <rect x="232" y="-26" width="30" height="52" rx="6" fill="#ff8fab" stroke="#1d1d1f" stroke-width="6"/>
+  </g>
+ </svg>
+ <div id="caps"></div>
+ <div id="end">
+  <img class="hero" src="../../store/art/square.png"><div class="fade"></div>
+  <img class="icon" src="../../store/art/候補/icon_draw.png">
+  <div class="title"></div>
+  <div class="tagline"></div>
+  <div class="badge"></div>
+  <div class="credit">VOICEVOX:ずんだもん</div>
+ </div>
+ <div id="flash"></div>
+</div>
+<script>
+const W=1080,H=1920,SRC_W=1620,SRC_H=2880,CSS2SRC=4;
+const $=s=>document.querySelector(s);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const easeOutBack=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const easeOut=x=>1-Math.pow(1-clamp(x,0,1),3);
+// pop-in / pop-out scale of an element alive in [t0,t1]
+function pop(t,t0,t1,inLen=.28,outLen=.16){if(t<t0||t>t1)return null;const a=(t-t0)/inLen,b=(t1-t)/outLen;
+ if(a<1)return {s:.35+.65*easeOutBack(a),o:clamp(a*3,0,1)};if(b<1)return {s:.8+.2*b,o:b};return {s:1,o:1};}
+function frameAt(cut,t){const m=cut.map;for(let i=1;i<m.length;i++)if(t<=m[i][0]){const [ta,fa]=m[i-1],[tb,fb]=m[i];return Math.round(fa+(fb-fa)*(t-ta)/(tb-ta));}return m[m.length-1][1];}
+let curSrc='';
+window.render=async function(t){
+ const TL=window.TL,cut=TL.cuts.find(c=>t>=c.t0&&t<c.t1)||TL.cuts[TL.cuts.length-1];
+ const end=cut.end===true;
+ $('#end').style.display=end?'block':'none';
+ $('#game').style.display=end?'none':'block';$('#pencil').style.display='none';$('#ripple').style.display='none';
+ if(!end){
+  const M=window.META[cut.take],fi=clamp(frameAt(cut,t),0,M.frames.length-1),fr=M.frames[fi];
+  // smoothed camera: follow the runner's height gently (from the cut start)
+  const f0=clamp(frameAt(cut,cut.t0),0,M.frames.length-1);let sy=M.frames[f0].ry;for(let i=f0+1;i<=fi;i++)sy+=(M.frames[i].ry-sy)*.06;
+  const tc=t-cut.t0,punch=cut.punch===false?0:.07*Math.exp(-tc*7);
+  const key=(ks,d)=>{if(!ks)return d;if(t<=ks[0][0])return ks[0][1];for(let i=1;i<ks.length;i++)if(t<=ks[i][0]){const u=(t-ks[i-1][0])/(ks[i][0]-ks[i-1][0]),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;return ks[i-1][1]+(ks[i][1]-ks[i-1][1])*e;}return ks[ks.length-1][1];};
+  let Z=key(cut.zoomKeys,cut.zoom||1.35)*(1+punch)*(1+(cut.push||0)*tc),k=W/SRC_W*Z;
+  const xAt=key(cut.xAtKeys,cut.xAt??.30),yAt=key(cut.yAtKeys,cut.yAt??.56);
+  // shake
+  let shx=0,shy=0;if(cut.shake&&t>=cut.shake[0]&&t<cut.shake[0]+cut.shake[1]){const a=(1-(t-cut.shake[0])/cut.shake[1])*26;shx=Math.sin(t*97)*a;shy=Math.cos(t*83)*a;}
+  const rx=fr.rx*CSS2SRC,ry=sy*CSS2SRC;
+  let cx=rx+(W/2-W*xAt)/k, cy=ry+(H/2-H*yAt)/k;
+  if(cut.follow==='mid'){ // keep both the runner and the pencil in view: smoothed midpoint
+   let mx=null;for(let i=f0;i<=fi;i++){const q=M.frames[i];const m=q.px!=null?(q.rx+q.px)/2:q.rx+70;mx=mx==null?m:mx+(m-mx)*.08;}
+   cx=mx*CSS2SRC+(W/2-W*(cut.xAt??.5))/k;}
+  cx=clamp(cx,W/2/k,SRC_W-W/2/k);cy=clamp(cy,H/2/k,SRC_H-H/2/k);
+  const tx=W/2-cx*k+shx,ty=H/2-cy*k+shy;
+  const src=`../takes/${cut.take}/${String(fi).padStart(5,'0')}.jpg`;
+  const g=$('#game');if(src!==curSrc){curSrc=src;g.src=src;await g.decode();}
+  g.style.transform=`translate(${tx}px,${ty}px) scale(${k})`;
+  if(fr.px!=null&&fr.st==='run'&&!cut.noPencil){
+   const px=fr.px*CSS2SRC*k+tx,py=fr.py*CSS2SRC*k+ty,ps=$('#pencil');ps.style.display='block';
+   const bob=Math.sin(t*20)*3;ps.style.transform=`translate(${px}px,${py+bob}px) scale(${1.0})`;
+   const rp=$('#ripple');const ph=(t*2.2)%1,r=30+ph*50;rp.style.display='block';rp.style.opacity=(1-ph)*.9;
+   rp.style.left=(px-r)+'px';rp.style.top=(py-r)+'px';rp.style.width=rp.style.height=(2*r)+'px';
+  }
+ }
+ // flash on cuts
+ let fl=0;for(const c of TL.cuts){if(c.flash!==false&&t>=c.t0&&t<c.t0+.14)fl=Math.max(fl,.85*(1-(t-c.t0)/.14));}
+ for(const f of TL.flashes||[]){if(t>=f[0]&&t<f[0]+f[1])fl=Math.max(fl,f[2]*(1-(t-f[0])/f[1]));}
+ $('#flash').style.opacity=fl;$('#flash').style.background=(TL.flashes||[]).some(f=>t>=f[0]&&t<f[0]+f[1]&&f[3])?TL.flashes.find(f=>t>=f[0]&&t<f[0]+f[1]&&f[3])[3]:'#fff';
+ // captions
+ const caps=$('#caps');let html='';
+ for(const c of TL.caps){const p=pop(t,c.t0,c.t1,c.inLen,c.outLen);if(!p)continue;
+  const rot=c.rot??0,wob=c.kind==='head'?Math.sin((t-c.t0)*3)*1.2:0;
+  if(c.kind==='head'){html+=`<div class="cap head" style="top:${c.y}px;font-size:${c.size||132}px;opacity:${p.o};transform:scale(${p.s}) rotate(${rot+wob}deg);transform-origin:50% 50%">${c.html}</div>`;}
+  else if(c.kind==='sub'){html+=`<div class="subbox" style="top:${c.y||1330}px;opacity:${p.o};transform:translateX(-50%) scale(${.9+.1*p.s})"><span class="sub">${c.html}</span></div>`;}
+  else if(c.kind==='tag'){html+=`<div class="tag" style="left:${c.x}px;top:${c.y}px;background:${c.bg||'#ffd400'};opacity:${p.o};transform:scale(${p.s}) rotate(${rot}deg);transform-origin:0 50%">${c.html}</div>`;}
+  else if(c.kind==='speedo'&&!end){ // the runner's real speed in the take, as a gauge
+   const M=window.META[cut.take],q=M.frames[clamp(frameAt(cut,t),0,M.frames.length-1)];
+   let sp=q.sp;if(q.air){let j=clamp(frameAt(cut,t),0,M.frames.length-1);while(j>0&&M.frames[j].air)j--;sp=M.frames[j].sp;}
+   if(c.peak){const a=clamp(frameAt(cut,Math.max(c.t0,cut.t0)),0,M.frames.length-1),b=clamp(frameAt(cut,t),0,M.frames.length-1);for(let j=a;j<=b;j++)if(!M.frames[j].air)sp=Math.max(sp,M.frames[j].sp);}
+   const u=clamp((sp-c.min)/(c.max-c.min),0,1);
+   html+=`<div class="speedo" style="top:${c.y}px;opacity:${p.o};transform:scale(${p.s}) rotate(${rot}deg);transform-origin:0 50%">スピード<div class="bar"><div class="fill" style="width:${(8+92*u).toFixed(1)}%"></div></div></div>`;}
+  else if(c.kind==='chip'){const sl=easeOut((t-c.t0)/.3);html+=`<div class="chip" style="top:${c.y}px;background:${c.bg};opacity:${p.o};transform:translateX(${(1-sl)*700}px) rotate(${rot}deg)">${c.html}</div>`;}
+ }
+ caps.innerHTML=html;
+ if(end){const te=t-cut.t0;const E=TL.endcard;
+  const hero=$('#end .hero');const hs=easeOut(te/.5);hero.style.transform=`translateY(${(1-hs)*-80}px) scale(${1.0+.05*te/6})`;hero.style.opacity=hs;
+  const ic=$('#end .icon');const ip=pop(t,cut.t0+.25,cut.t1+9);ic.style.top='840px';ic.style.transform=`scale(${ip?ip.s:0}) rotate(${ip?(1-Math.min(1,ip.s))*-20:0}deg)`;ic.style.opacity=ip?ip.o:0;
+  const ti=$('#end .title');ti.style.top='1085px';ti.innerHTML=E.title.split('').map((ch,i)=>{const q=pop(t,cut.t0+.45+i*.06,cut.t1+9);return `<span style="transform:translateY(${q?(1-q.s)*80:80}px) scale(${q?q.s:0});opacity:${q?q.o:0}">${ch}</span>`}).join('');
+  const tg=$('#end .tagline');tg.style.top='1285px';const tq=pop(t,cut.t0+1.1,cut.t1+9);tg.innerHTML=E.tagline;tg.style.opacity=tq?tq.o:0;tg.style.transform=`scale(${tq?tq.s:0})`;
+  const bd=$('#end .badge');bd.style.top='1385px';const bq=pop(t,cut.t0+1.5,cut.t1+9);const beat=1+.035*Math.max(0,Math.sin((te-1.5)*6.3));bd.innerHTML=E.badge;bd.style.opacity=bq?bq.o:0;bd.style.transform=`translateX(-50%) scale(${(bq?bq.s:0)*beat})`;
+ }
+ return true;
+};
+</script></body></html>

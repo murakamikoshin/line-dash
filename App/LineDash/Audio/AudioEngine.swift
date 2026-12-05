@@ -601,3 +601,120 @@ final class AudioEngine {
         timerInterval = 0
     }
 }
+
+// MARK: - sound for replay videos
+
+/// What the game asks of the sound: the live engine, or the log a replay export keeps.
+@MainActor
+protocol SoundSink: AnyObject {
+    func bgm(_ key: BGM)
+    func se(_ s: SE, vol: Double, rate: Double, gap: Double)
+    func draw(_ on: Bool)
+    func duck(_ on: Bool)
+}
+extension SoundSink {
+    func se(_ s: SE, vol: Double) { se(s, vol: vol, rate: 1, gap: 0) }
+}
+extension AudioEngine: SoundSink {}
+
+/// Every sound of a replay with its time in the video (seconds), mixed into the video's audio track afterwards.
+struct ReplaySoundScore: Sendable {
+    var bgm: BGM? = nil
+    var se: [(t: Double, s: SE, vol: Double, rate: Double)] = []
+    var draw: [(t: Double, on: Bool)] = []
+    var duck: [(t: Double, on: Bool)] = []
+}
+
+@MainActor
+final class ReplaySoundLog: SoundSink {
+    /// the video time of the frame being simulated; set by the exporter before each tick
+    var time = 0.0
+    private(set) var score = ReplaySoundScore()
+    private var lastSE: [SE: Double] = [:]
+    private var drawOn = false
+    func bgm(_ key: BGM) { score.bgm = key }
+    func se(_ s: SE, vol: Double, rate: Double, gap: Double) {
+        if gap > 0, time - (lastSE[s] ?? -9) < gap { return }
+        lastSE[s] = time
+        score.se.append((time, s, vol, rate))
+    }
+    func draw(_ on: Bool) { if on != drawOn { drawOn = on; score.draw.append((time, on)) } }
+    func duck(_ on: Bool) { score.duck.append((time, on)) }
+}
+
+extension AudioEngine {
+    /// Mixes `score` the way the live graph does (same volumes) and writes an AAC file of `duration` seconds.
+    nonisolated static func renderReplayAudio(_ score: ReplaySoundScore, duration: Double, to url: URL) -> Bool {
+        let sr = format.sampleRate
+        let n = Int((duration * sr).rounded(.up))
+        guard n > 0 else { return false }
+        var L = [Float](repeating: 0, count: n), R = [Float](repeating: 0, count: n)
+
+        // a gain that follows on/off switches like Smooth (setTargetAtTime)
+        func gains(_ sw: [(t: Double, on: Bool)], off: Float, on: Float, start: Float, tauOn: Double, tauOff: Double) -> [Float] {
+            var g = [Float](repeating: 0, count: n)
+            var v = start, target = start, tau = tauOff, i = 0
+            for k in 0..<n {
+                while i < sw.count && Int(sw[i].t * sr) <= k { target = sw[i].on ? on : off; tau = sw[i].on ? tauOn : tauOff; i += 1 }
+                v += (target - v) * Float(1 - exp(-1 / (sr * tau)))
+                g[k] = v
+            }
+            return g
+        }
+
+        // BGM (bgmBus 0.4, ducked to 0.15 on the result)
+        if let key = score.bgm, let tr = decodeLoop(name: key.rawValue, len: LEN[key.rawValue] ?? 0), let ch = tr.loop.floatChannelData {
+            let g = gains(score.duck, off: BGM_VOL, on: BGM_DUCK, start: BGM_VOL, tauOn: 0.15, tauOff: 0.15)
+            let len = Int(tr.loop.frameLength), two = tr.loop.format.channelCount > 1
+            for k in 0..<n { let j = k % len; L[k] += ch[0][j] * g[k]; R[k] += (two ? ch[1][j] : ch[0][j]) * g[k] }
+        }
+        var bufs: [SE: AVAudioPCMBuffer] = [:]
+        func buf(_ s: SE) -> AVAudioPCMBuffer? {
+            if let b = bufs[s] { return b }
+            let b = decodeWhole(name: "se_" + s.rawValue, ext: "wav"); bufs[s] = b; return b
+        }
+        // draw loop (0.09, through the SE bus 0.8)
+        if !score.draw.isEmpty, let b = buf(.drawLoop), let ch = b.floatChannelData, b.frameLength > 0 {
+            let g = gains(score.draw, off: 0, on: DRAW_VOL, start: 0, tauOn: 0.02, tauOff: 0.05)
+            let len = Int(b.frameLength), two = b.format.channelCount > 1
+            for k in 0..<n where g[k] > 1e-5 {
+                let j = k % len, a = g[k] * SE_VOL
+                L[k] += ch[0][j] * a; R[k] += (two ? ch[1][j] : ch[0][j]) * a
+            }
+        }
+        // one-shots (player volume x SE bus 0.8; varispeed = resampling)
+        for e in score.se {
+            guard let b = buf(e.s), let ch = b.floatChannelData, b.frameLength > 1 else { continue }
+            let len = Int(b.frameLength), two = b.format.channelCount > 1
+            let a = Float(min(max(e.vol, 0), 1)) * SE_VOL, rate = min(max(e.rate, 0.25), 4)
+            let k0 = Int(e.t * sr)
+            var pos = 0.0, k = k0
+            while k < n {
+                let j = Int(pos)
+                if j + 1 >= len { break }
+                let f = Float(pos - Double(j))
+                if k >= 0 {
+                    L[k] += (ch[0][j] + (ch[0][j + 1] - ch[0][j]) * f) * a
+                    let r = two ? ch[1] : ch[0]
+                    R[k] += (r[j] + (r[j + 1] - r[j]) * f) * a
+                }
+                pos += rate; k += 1
+            }
+        }
+
+        try? FileManager.default.removeItem(at: url)
+        let settings: [String: Any] = [AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: sr, AVNumberOfChannelsKey: 2, AVEncoderBitRateKey: 128_000]
+        guard let file = try? AVAudioFile(forWriting: url, settings: settings, commonFormat: .pcmFormatFloat32, interleaved: false) else { return false }
+        let chunk = 16384
+        var k = 0
+        while k < n {
+            let m = min(chunk, n - k)
+            guard let out = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(m)), let d = out.floatChannelData else { return false }
+            for i in 0..<m { d[0][i] = min(max(L[k + i], -1), 1); d[1][i] = min(max(R[k + i], -1), 1) }
+            out.frameLength = AVAudioFrameCount(m)
+            do { try file.write(from: out) } catch { return false }
+            k += m
+        }
+        return true
+    }
+}

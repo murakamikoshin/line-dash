@@ -1,0 +1,23 @@
+# 審査の状態確認 / 審査への提出。submit-review ブランチに push すると動く。ci/review-mode.txt に「status」か「submit 9」(ビルド番号)
+name: Review
+on:
+  push:
+    branches: [submit-review]
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: App Store Connect
+        env:
+          KEY: ${{ secrets.ASC_KEY_P8_BASE64 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          mkdir -p ~/private_keys
+          echo "$KEY" | base64 --decode > ~/private_keys/AuthKey_${ASC_KEY_ID}.p8
+          read MODE BUILD < ci/review-mode.txt
+          ASC_KEY_PATH=~/private_keys/AuthKey_${ASC_KEY_ID}.p8 node tools/asc/review.mjs --mode=$MODE --build=${BUILD:-9}

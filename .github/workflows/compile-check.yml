@@ -1,7 +1,10 @@
 # 署名なしでコンパイルだけ確かめる(TestFlight には送らない)。公開リポジトリなので無料。
-# 手動実行(Actions タブ → Compile check → Run workflow)。
+# 作業ブランチ(battle-*)に push すると動く。手動実行もできる。
 name: Compile check
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    branches: ['battle-*']
 jobs:
   build:
     runs-on: macos-26

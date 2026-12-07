@@ -30,9 +30,39 @@
   "note": "distance to the rival on a small tag, no space"
  },
  {
+  "key": "%lld人",
+  "en": "%lld",
+  "note": "stat value: a number of people (keep short)"
+ },
+ {
+  "key": "%lld位",
+  "en": "#%lld",
+  "note": "battle result: the big rank number (keep very short)"
+ },
+ {
+  "key": "%lld位 / %lld人",
+  "en": "#%lld of %lld",
+  "note": "top bar during the battle: my place right now out of the runners (keep short)"
+ },
+ {
+  "key": "%lld回",
+  "en": "%lld",
+  "note": "stat value: a number of times (keep short)"
+ },
+ {
   "key": "+インク",
   "en": "+Ink",
   "note": "popup when the runner picks up an ink bottle (short)"
+ },
+ {
+  "key": "100人で同じコースをゴールまで競走。落ちても少し待てば続きから走れる。",
+  "en": "Race 100 runners to the goal. Fall and you're back after a short wait.",
+  "note": "short explanation under the 100-player battle button"
+ },
+ {
+  "key": "100人バトル",
+  "en": "100-Player Battle",
+  "note": "mode name / button: a race of 100 runners (others' recorded runs + CPU), last one running wins"
  },
  {
   "key": "1〜30",
@@ -135,6 +165,11 @@
   "note": "multiplayer: Screen Time / parental settings block multiplayer"
  },
  {
+  "key": "そろった！",
+  "en": "Everyone's here!",
+  "note": "the 100 seats are filled, the race is about to start"
+ },
+ {
   "key": "つながらなかった。もう一度ためしてください",
   "en": "Couldn't connect. Please try again.",
   "note": "multiplayer error"
@@ -153,6 +188,11 @@
   "key": "なぞるとスタート。指は離してもOK",
   "en": "Draw to start. You can lift your finger.",
   "note": "hint before a run: draw (trace) to start; you may lift your finger"
+ },
+ {
+  "key": "ほかの人 %lld人・CPU %lld人",
+  "en": "Players %lld · CPU %lld",
+  "note": "who is in the room: other players' recorded runs and computer players"
  },
  {
   "key": "ほかの人を傷つける名前、個人情報、なりすましは禁止です。違反した名前は表示されなくなります。",
@@ -270,6 +310,11 @@
   "note": "big comic sound effect when hitting a wall (like BONK!)"
  },
  {
+  "key": "ゴール！",
+  "en": "Goal!",
+  "note": "battle result: reached the goal"
+ },
+ {
   "key": "ショップ",
   "en": "Shop",
   "note": "settings section: shop"
@@ -315,6 +360,11 @@
   "note": "button: back to the title screen"
  },
  {
+  "key": "タイム",
+  "en": "Time",
+  "note": "stat label: time to the goal"
+ },
+ {
   "key": "トゲに刺さった…",
   "en": "Hit a spike…",
   "note": "death: hit a spike"
@@ -323,6 +373,16 @@
   "key": "トゲの谷に落ちた…",
   "en": "Fell into the spike pit…",
   "note": "death: fell into a spike pit"
+ },
+ {
+  "key": "トップ10！",
+  "en": "Top 10!",
+  "note": "badge: finished in the top 10"
+ },
+ {
+  "key": "トップ3！",
+  "en": "Top 3!",
+  "note": "badge: finished in the top 3"
  },
  {
   "key": "ピンク",
@@ -423,6 +483,11 @@
   "key": "低重力",
   "en": "Low gravity",
   "note": "stage gimmick: low gravity"
+ },
+ {
+  "key": "優勝！",
+  "en": "Winner!",
+  "note": "badge: finished 1st"
  },
  {
   "key": "全ステージクリア！",
@@ -535,6 +600,11 @@
   "note": "multiplayer: big countdown before you respawn"
  },
  {
+  "key": "抜いた人",
+  "en": "Beat",
+  "note": "stat label: how many runners you finished ahead of"
+ },
+ {
   "key": "振動",
   "en": "Vibration",
   "note": "setting: vibration / haptics"
@@ -553,6 +623,11 @@
   "key": "暗闇",
   "en": "Darkness",
   "note": "stage gimmick: darkness"
+ },
+ {
+  "key": "最高 %lld位　/　優勝 %lld回",
+  "en": "Best #%lld  /  Wins %lld",
+  "note": "personal records: best rank / number of wins"
  },
  {
   "key": "横にスクロールすると31〜60",
@@ -610,6 +685,11 @@
   "note": "button on the screen before the tracking dialog"
  },
  {
+  "key": "自分",
+  "en": "You",
+  "note": "the player's own name in the battle top-3 list when no ranking name is set (short)"
+ },
+ {
   "key": "自己ベスト更新！",
   "en": "New best!",
   "note": "new personal best!"
@@ -628,6 +708,11 @@
   "key": "落ちた…",
   "en": "Fell…",
   "note": "death: fell"
+ },
+ {
+  "key": "落ちた回数",
+  "en": "Falls",
+  "note": "stat label: how many times you fell"
  },
  {
   "key": "表示しない人をもどす",
@@ -718,6 +803,11 @@
   "key": "重力強め",
   "en": "Heavy gravity",
   "note": "stage gimmick: strong gravity"
+ },
+ {
+  "key": "集まっています…",
+  "en": "Gathering players…",
+  "note": "waiting while the 100 seats fill up"
  },
  {
   "key": "音を出す",

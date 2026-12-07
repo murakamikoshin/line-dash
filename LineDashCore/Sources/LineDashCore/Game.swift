@@ -313,12 +313,14 @@ public final class Game {
     }
 
     /// Back on the road a little before where it went wrong, on a short starter line (revive / multiplayer respawn).
-    public func respawn() {
+    /// `back`: how far before the spot; `clear`: free road ahead of the restart with no spike;
+    /// `pitRunUp` / `bigPitRunUp`: road before a pit to pick up speed again (100人バトル asks for more room everywhere)
+    public func respawn(back: Double = 110, clear: Double = 150, pitRunUp: Double = 330, bigPitRunUp: Double = 330) {
         let f = c.secs[formIndex]
-        var x = JS.max(c.cps[0].x + 60, (over?.x ?? R.x) - 110)
+        var x = JS.max(c.cps[0].x + 60, (over?.x ?? R.x) - back)
         for _ in 0..<50 {
-            if let p = c.pits.first(where: { x + 200 > $0.x0 && x - 80 < $0.x1 }) { x = p.x0 - 330; continue }
-            if c.spikes.contains(where: { $0.x > x - 80 && $0.x < x + 150 }) { x -= 30; continue }
+            if let p = c.pits.first(where: { x + 200 > $0.x0 && x - 80 < $0.x1 }) { x = p.x0 - (p.big ? bigPitRunUp : pitRunUp); continue }
+            if c.spikes.contains(where: { $0.x > x - 80 && $0.x < x + clear }) { x -= 30; continue }
             break
         }
         x = JS.max(c.cps[0].x - 200, x)

@@ -6,7 +6,7 @@ import LineDashCore
 @MainActor
 @Observable
 final class AppModel {
-    enum Screen: Equatable { case title, select(ex: Bool), endless, settings, playing, result, exShop, mpHome, mpLobby, mpResults }
+    enum Screen: Equatable { case title, select(ex: Bool), endless, settings, playing, result, exShop, mpHome, mpLobby, mpResults, battleLobby, battleResult }
 
     var screen: Screen = .title
     let session = GameSession()
@@ -66,6 +66,9 @@ final class AppModel {
         var stage: Int?
         var replay: [Pt?]? = nil   // the finger of a clean clear, for the replay video
     }
+    /// the result of the last 100人バトル run, and the text that says how it ended
+    var battleResult: Battle.Outcome? = nil
+    var battleDeath = ""
 
     init() {
         let db = Store.shared.dayBest
@@ -73,7 +76,12 @@ final class AppModel {
         session.skinHex = Skins.all[skin].hex
         session.onFinish = { [weak self] s in self?.runEnded(s) }
         session.onMultiplayerEnd = { [weak self] win in self?.mpRunEnded(win) }
-        session.onFrame = { g in Multiplayer.shared.sendRace(g) }
+        session.onFrame = { [weak self] g in
+            Multiplayer.shared.sendRace(g)
+            if let s = self?.session, s.isBattle { Battle.shared.follow(g, clock: s.battleClock, waiting: s.battleWaiting) }
+        }
+        session.onBattleEvent = { [weak self] e in self?.battleEvent(e) }
+        Battle.shared.onReady = { [weak self] in self?.battleBegin() }
         AdsService.shared.isPlaying = { [weak self] in self?.screen == .playing }
         Multiplayer.shared.onBegin = { [weak self] in self?.mpBeginRace() }
         Multiplayer.shared.onBackToLobby = { [weak self] in self?.mpShowLobby() }
@@ -84,6 +92,7 @@ final class AppModel {
 
     func showTitle() {
         if Multiplayer.shared.phase != .off { Multiplayer.shared.leave() }
+        Battle.shared.cancel()
         session.multiplayer = false; mpBanner = nil
         if !session.isDemo { session.startDemo() }
         AudioEngine.shared.bgm(.title); AudioEngine.shared.duck(false); AudioEngine.shared.draw(false)
@@ -144,6 +153,7 @@ final class AppModel {
     func playEndless() { result = nil; session.start(.endless(seed: Daily.key())); screen = .playing }
     func quit() {
         session.quitRun()
+        if session.isBattle { Battle.shared.cancel(); mpBanner = nil; openMultiplayer(); return }
         if session.multiplayer { showTitle(); return }
         if let n = session.stageIndex { showSelect(ex: n >= Self.NC) } else { showTitle() }
     }
@@ -237,6 +247,77 @@ final class AppModel {
             session.multiplayerRespawn()
             AudioEngine.shared.duck(false)
         }
+    }
+
+    // MARK: 100人バトル
+
+    func openBattle() {
+        result = nil
+        if !session.isDemo { session.startDemo() }
+        AudioEngine.shared.bgm(.title); AudioEngine.shared.duck(false); AudioEngine.shared.draw(false)
+        screen = .battleLobby
+        Battle.shared.prepare()
+    }
+    func leaveBattleLobby() { Battle.shared.cancel(); openMultiplayer() }
+    private func battleBegin() {
+        guard screen == .battleLobby else { return }
+        let b = Battle.shared
+        session.start(.battle(seed: b.seed))
+        session.lockForCountdown()
+        screen = .playing
+        let seed = b.seed
+        Task { @MainActor in
+            for n in [3, 2, 1] {
+                mpBanner = "\(n)"
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
+                guard screen == .playing, session.isBattle, b.phase == .ready, b.seed == seed else { mpBanner = nil; return }
+            }
+            mpBanner = nil
+            b.began()
+            session.startRunning()
+            AudioEngine.shared.se(.start, vol: 0.45)
+        }
+    }
+    private func battleEvent(_ e: GameSession.BattleEvent) {
+        guard session.isBattle, Battle.shared.phase == .race else { return }
+        switch e {
+        case .fell:
+            // back on the road 2 s later, a little before the spot (the others keep running meanwhile)
+            let seed = Battle.shared.seed, falls = session.battleFalls
+            Task { @MainActor in
+                for n in [2, 1] {
+                    guard self.stillFalling(seed, falls) else { return }
+                    mpBanner = String(localized: "復活まで \(n)")
+                    try? await Task.sleep(nanoseconds: 1_000_000_000)
+                }
+                guard self.stillFalling(seed, falls) else { return }
+                mpBanner = nil
+                session.battleRespawn()
+                AudioEngine.shared.duck(false)
+            }
+        case .goal, .timeUp:
+            mpBanner = nil
+            let nick = Store.shared.nick
+            let me = nick.isEmpty || NameFilter.isBad(nick) ? String(localized: "自分") : nick
+            let done = e == .goal
+            battleResult = Battle.shared.finish(session.g, clock: session.battleClock, finished: done, falls: session.battleFalls, name: me)
+            battleDeath = done ? String(localized: "ゴール！") : String(localized: "時間切れ")
+            AdsService.shared.countRun()
+            adOfferedThisResult = false
+            AudioEngine.shared.duck(true)
+            // the end of a battle: everyone sees an ad, then the results
+            Task { @MainActor in
+                await AdsService.shared.showInterstitialIfDue(always: true)
+                showRemoveAdsOffer = !Purchases.shared.removeAds && Purchases.shared.price(Purchases.removeAdsID) != nil
+                AdsService.shared.offerRemoveAds = false
+                guard session.isBattle, battleResult != nil, screen == .playing else { return }
+                screen = .battleResult
+            }
+        }
+    }
+    private func stillFalling(_ seed: Int, _ falls: Int) -> Bool {
+        screen == .playing && session.isBattle && !session.battleOver && session.battleFalls == falls
+            && Battle.shared.phase == .race && Battle.shared.seed == seed
     }
 
     func openEx() {

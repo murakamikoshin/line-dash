@@ -11,6 +11,10 @@ struct MPHomeView: View {
         CenteredScroll {
             Card {
                 CardHeader(title: String(localized: "みんなで遊ぶ")) { model.showTitle() }
+                Button("100人バトル") { AudioEngine.shared.se(.button, vol: 0.45); model.openBattle() }.pencil(.yellow).padding(.top, 10)
+                Text("100人で同じコースをゴールまで競走。落ちても少し待てば続きから走れる。")
+                    .font(Theme.font(14, black: false)).foregroundStyle(Theme.sub).padding(.top, 6)
+                Rectangle().fill(Theme.pencil.opacity(0.15)).frame(height: 2).padding(.vertical, 12)
                 Text("4けたのコードで、最大4人で同じステージを走れます。")
                     .font(Theme.font(14, black: false)).foregroundStyle(Theme.sub).padding(.top, 6)
                 Button("部屋を作る") { AudioEngine.shared.se(.button, vol: 0.45); model.mpCreate() }.pencil(.yellow).padding(.top, 10)
@@ -120,4 +124,198 @@ struct MPBanner: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center).offset(y: -80)
             .allowsHitTesting(false)
     }
+}
+
+/// 100人バトル: the room filling up to 100, then the race starts by itself.
+@MainActor
+struct BattleLobbyView: View {
+    @Environment(AppModel.self) private var model
+    private var b: Battle { Battle.shared }
+    var body: some View {
+        CenteredScroll {
+            Card {
+                CardHeader(title: String(localized: "100人バトル")) { model.leaveBattleLobby() }
+                Text(verbatim: "\(b.count) / \(Battle.seats)").font(Theme.font(52)).monospacedDigit().foregroundStyle(Theme.pencil).padding(.top, 10)
+                GeometryReader { geo in
+                    ZStack(alignment: .leading) {
+                        Rectangle().fill(.white)
+                        Rectangle().fill(Theme.ink).frame(width: geo.size.width * CGFloat(b.count) / CGFloat(Battle.seats))
+                    }
+                    .clipShape(RoundedRectangle(cornerRadius: 8))
+                    .overlay(RoundedRectangle(cornerRadius: 8).stroke(Theme.pencil, lineWidth: 2))
+                }
+                .frame(height: 14).padding(.top, 4)
+                .animation(.easeOut(duration: 0.2), value: b.count)
+                Text(b.count >= Battle.seats ? String(localized: "そろった！") : String(localized: "集まっています…"))
+                    .font(Theme.font(16)).foregroundStyle(Theme.pencil).padding(.top, 10)
+                // honest about who is in the room: other players' runs (recorded) and CPU
+                Text("ほかの人 \(b.humans)人・CPU \(max(0, b.count - 1 - b.humans))人")
+                    .font(Theme.font(14, black: false)).foregroundStyle(Theme.sub).padding(.top, 4)
+            }
+            .padding(20)
+        }
+    }
+}
+
+/// 100人バトルの結果発表 (after the end-of-battle ad): the rank counts down from 100, then the table
+/// (top 3 and the ones around me), my numbers, records and buttons.
+@MainActor
+struct BattleResultView: View {
+    @Environment(AppModel.self) private var model
+    @State private var shownRank = Battle.seats
+    @State private var landed = false
+    var body: some View {
+        if let r = model.battleResult {
+            CenteredScroll {
+                Card {
+                    HStack {
+                        Text("100人バトル").font(Theme.font(14)).foregroundStyle(.white)
+                            .padding(.horizontal, 8).padding(.vertical, 2)
+                            .background(RoundedRectangle(cornerRadius: 8).fill(Theme.pencil))
+                        Spacer()
+                        Text(model.battleDeath).font(Theme.font(14, black: false)).foregroundStyle(Theme.sub).lineLimit(1)
+                    }
+                    rankBlock(r).frame(maxWidth: .infinity).padding(.top, 12)
+                    badges(r).frame(maxWidth: .infinity).padding(.top, 4).opacity(landed ? 1 : 0)
+                    stats(r).padding(.top, 14)
+                    table(r).padding(.top, 14)
+                    Text(records(r)).font(Theme.font(13, black: false)).foregroundStyle(Theme.sub)
+                        .frame(maxWidth: .infinity).padding(.top, 8)
+                    buttons(r).padding(.top, 12).disabled(model.resultBusy)
+                }
+                .padding(20)
+                .frame(maxWidth: .infinity)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+            .safeAreaPadding(.vertical, 20)
+            .task(id: r.rank * 100_000 + r.meters * 10 + r.falls) { await countDown(to: r.rank) }
+        }
+    }
+
+    // MARK: pieces
+
+    private func rankBlock(_ r: Battle.Outcome) -> some View {
+        HStack(alignment: .lastTextBaseline, spacing: 2) {
+            Text(String(localized: "\(shownRank)位")).font(Theme.font(r.rank == 1 ? 88 : 76)).monospacedDigit()
+                .foregroundStyle(r.rank <= 3 && landed ? Theme.red : Theme.pencil)
+                .contentTransition(.numericText(countsDown: true)).lineLimit(1).minimumScaleFactor(0.5)
+            Text(verbatim: " / \(Battle.seats)").font(Theme.font(20, black: false)).foregroundStyle(Theme.sub)
+        }
+        .padding(.horizontal, 18)
+        .background(alignment: .bottom) {   // the yellow highlighter swipe under the number
+            RoundedRectangle(cornerRadius: 6).fill(Theme.coin)
+                .frame(height: 30).rotationEffect(.degrees(-2)).offset(y: -10)
+                .scaleEffect(x: landed ? 1 : 0, anchor: .leading)
+        }
+        .scaleEffect(landed ? 1 : 0.92)
+        .animation(.spring(response: 0.35, dampingFraction: 0.55), value: landed)
+        .accessibilityElement(children: .combine)
+    }
+
+    @ViewBuilder private func badges(_ r: Battle.Outcome) -> some View {
+        HStack(spacing: 6) {
+            if r.rank == 1 { chip(String(localized: "優勝！"), Theme.red) }
+            else if r.rank <= 3 { chip(String(localized: "トップ3！"), Theme.red) }
+            else if r.rank <= 10 { chip(String(localized: "トップ10！"), Theme.red) }
+            if r.newBest { chip(String(localized: "自己ベスト更新！"), Theme.pencil) }
+        }
+        .frame(minHeight: 24)
+    }
+    private func chip(_ t: String, _ c: Color) -> some View {
+        Text(t).font(Theme.font(14)).foregroundStyle(.white)
+            .padding(.horizontal, 10).padding(.vertical, 3)
+            .background(Capsule().fill(c))
+    }
+
+    private func stats(_ r: Battle.Outcome) -> some View {
+        HStack(spacing: 8) {
+            stat(String(localized: "タイム"), r.time.map(Self.clock) ?? "\(r.meters) m")
+            stat(String(localized: "抜いた人"), String(localized: "\(r.passed)人"))
+            stat(String(localized: "落ちた回数"), String(localized: "\(r.falls)回"))
+        }
+    }
+    private func stat(_ label: String, _ value: String) -> some View {
+        VStack(spacing: 2) {
+            Text(label).font(Theme.font(12, black: false)).foregroundStyle(Theme.sub)
+            Text(verbatim: value).font(Theme.font(20)).monospacedDigit().foregroundStyle(Theme.pencil).lineLimit(1).minimumScaleFactor(0.6)
+        }
+        .frame(maxWidth: .infinity).padding(.vertical, 8)
+        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Theme.pencil, lineWidth: 2))
+    }
+
+    private func table(_ r: Battle.Outcome) -> some View {
+        VStack(spacing: 0) {
+            ForEach(Array(r.shown.enumerated()), id: \.offset) { i, e in
+                if let e {
+                    row(e)
+                        .opacity(landed ? 1 : 0).offset(y: landed ? 0 : 8)
+                        .animation(.easeOut(duration: 0.25).delay(Double(i) * 0.05), value: landed)
+                } else {
+                    Text(verbatim: "…").font(Theme.font(16)).foregroundStyle(Theme.sub).frame(height: 22)
+                }
+            }
+        }
+        .padding(.vertical, 6)
+        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Theme.pencil.opacity(0.25), lineWidth: 2))
+    }
+    private func row(_ e: Battle.Entry) -> some View {
+        HStack(spacing: 8) {
+            Text(verbatim: "\(e.rank)").font(Theme.font(15)).monospacedDigit()
+                .foregroundStyle(e.rank <= 3 ? .white : Theme.pencil)
+                .frame(width: 34, height: 26)
+                .background(Capsule().fill(e.rank == 1 ? Theme.red : e.rank <= 3 ? Theme.pencil : .clear))
+            Text(e.me ? String(localized: "\(e.name)（自分）") : e.name)
+                .font(Theme.font(15, black: e.me)).foregroundStyle(e.me ? Theme.red : Theme.pencil).lineLimit(1)
+            if e.cpu {
+                Text(verbatim: "CPU").font(Theme.font(10)).foregroundStyle(Theme.sub)
+                    .padding(.horizontal, 4).overlay(RoundedRectangle(cornerRadius: 4).stroke(Theme.sub, lineWidth: 1))
+            }
+            Spacer(minLength: 4)
+            Text(verbatim: e.time.map(Self.clock) ?? "\(e.meters) m").font(Theme.font(15)).monospacedDigit()
+                .foregroundStyle(e.me ? Theme.red : e.time == nil ? Theme.sub : Theme.pencil)
+        }
+        .padding(.horizontal, 10).frame(height: 32)
+        .background { if e.me { RoundedRectangle(cornerRadius: 8).fill(Theme.coin.opacity(0.55)).padding(.horizontal, 4) } }
+    }
+
+    private func records(_ r: Battle.Outcome) -> String {
+        r.best > 0 ? String(localized: "最高 \(r.best)位　/　優勝 \(r.wins)回") : ""
+    }
+    /// 1:05.32 / 54.30
+    static func clock(_ s: Double) -> String {
+        let m = Int(s) / 60, rest = s - Double(m * 60)
+        return m > 0 ? String(format: "%d:%05.2f", m, rest) : String(format: "%.2f", rest)
+    }
+
+    @ViewBuilder private func buttons(_ r: Battle.Outcome) -> some View {
+        VStack(spacing: 8) {
+            Button("もう一回") { tap(); model.leaveResult { model.openBattle() } }.pencil(.yellow)
+            Button("タイトルへ") { tap(); model.leaveResult { model.showTitle() } }.pencil(.plain)
+            if model.showRemoveAdsOffer && !Purchases.shared.removeAds {
+                Button {
+                    tap(); Task { _ = await Purchases.shared.buy(Purchases.removeAdsID) }
+                } label: {
+                    Text(String(localized: "広告を消す") + (Purchases.shared.price(Purchases.removeAdsID).map { "（\($0)）" } ?? ""))
+                }
+                .pencil(.plain, height: 40, font: 14).disabled(Purchases.shared.busy)
+            }
+        }
+    }
+
+    /// 100 → my rank, fast at first and slowing down at the end, then the highlighter and the table come in
+    private func countDown(to rank: Int) async {
+        landed = false
+        shownRank = Battle.seats
+        let steps = 28
+        for k in 1...steps {
+            try? await Task.sleep(nanoseconds: 38_000_000)
+            if Task.isCancelled { return }
+            let u = Double(k) / Double(steps), e = 1 - pow(1 - u, 3)
+            withAnimation(.easeOut(duration: 0.08)) { shownRank = Int((Double(Battle.seats) - Double(Battle.seats - rank) * e).rounded()) }
+        }
+        shownRank = rank
+        landed = true
+        Haptics.play(rank <= 10 ? .goal : .bottle)
+    }
+    private func tap() { AudioEngine.shared.se(.button, vol: 0.45) }
 }

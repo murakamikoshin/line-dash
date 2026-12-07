@@ -208,10 +208,11 @@ final class AdsService: NSObject, FullScreenContentDelegate {
     }
 
     /// Called when the player leaves a result card. Shows an interstitial if one is due; returns after it closes.
-    func showInterstitialIfDue() async {
+    /// `always`: the end of a 100人バトル — everyone sees one (no "every 2 runs" / 60 s rule; still never for "Remove Ads" buyers).
+    func showInterstitialIfDue(always: Bool = false) async {
         guard !Purchases.shared.removeAds, !presenting else { return }
         dropExpired()
-        guard runsSinceAd >= Self.runsBetweenInterstitials, Date().timeIntervalSince(lastAdAt) >= Self.minSecondsBetweenAds,
+        guard always || (runsSinceAd >= Self.runsBetweenInterstitials && Date().timeIntervalSince(lastAdAt) >= Self.minSecondsBetweenAds),
               let ad = interstitial, let vc = Self.topViewController() else {
             if interstitial == nil { Task { await loadInterstitial() } }   // never make the result card wait for a load
             return

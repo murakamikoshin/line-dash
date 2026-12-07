@@ -8,7 +8,7 @@ struct GameRenderer {
     let s: GameSession
     let now: TimeInterval
     var dyingStart: TimeInterval?
-    struct Ghost { let x: Double, y: Double, color: UInt32, name: String, line: [Int] }
+    struct Ghost { let x: Double, y: Double, color: UInt32, name: String, line: [Int]; var alpha = 0.5 }
     var ghosts: [Ghost]? = nil
 
     static let pencilHex: UInt32 = 0x24242c
@@ -200,12 +200,13 @@ struct GameRenderer {
                 while k + 3 < gh.line.count {
                     p.move(to: CGPoint(x: gh.line[k], y: gh.line[k + 1])); p.addLine(to: CGPoint(x: gh.line[k + 2], y: gh.line[k + 3])); k += 4
                 }
-                gc.stroke(p, with: .color(Color(hex: gh.color)), style: StrokeStyle(lineWidth: 3, lineCap: .round, lineJoin: .round))
+                if !gh.line.isEmpty { gc.stroke(p, with: .color(Color(hex: gh.color)), style: StrokeStyle(lineWidth: 3, lineCap: .round, lineJoin: .round)) }
                 if gh.x < x0 - 40 || gh.x > x1 + 40 { continue }
-                gc.opacity = 0.5
+                gc.opacity = gh.alpha
                 var r = Runner(x: gh.x, y: gh.y, sp: 5)
                 r.vx = 5; r.ph = gh.x * 0.11; r.seg = Seg(line: gh.x - 1, gh.y, gh.x + 1, gh.y, born: 0)
                 drawRunner(&gc, g, color: gh.color, isPlayer: false, runner: r, section: c.secs[g.zoneAt(gh.x)])
+                if gh.name.isEmpty { continue }
                 ctx.draw(Text(gh.name).font(Theme.font(13 / s.zoom)).foregroundColor(Color(hex: gh.color)), at: CGPoint(x: gh.x, y: gh.y - 84), anchor: .bottom)
             }
         }

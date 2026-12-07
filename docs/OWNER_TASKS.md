@@ -50,3 +50,26 @@ https://github.com/murakamikoshin/line-dash/pull/2 の「Merge pull request」�
   - 「LINE」（メッセージアプリ）のゲームと間違えられやすい。
   - 「チョークダッシュDX」（黒板に線を描いて棒人間をゴールへ導くゲーム）と名前も中身も近い。
 - 出す前に名前を決めたい。候補（まだ被りは確認していない）：「えんぴつダッシュ」「ノートランナー」「なぞってラン」「らくがきランナー」。
+
+## 100人バトル（1.0.3）：ほかの人の走りを置く場所を作る（約10分）
+
+100人バトルは「ほかの人の走り（録画）」と「CPU」で100人をそろえる。ほかの人の走りは iCloud（CloudKit）の公開データベースに置く。
+**1 と 2 をやってからビルドすること**（アプリに iCloud の権限を足したので、App ID 側が対応していないと署名で止まる）。
+3 をやらなくてもバトル自体は遊べる（全員 CPU になるだけ）。
+
+1. https://developer.apple.com/account/resources/identifiers/list/cloudContainer を開き「＋」→ iCloud Containers →
+   説明「NazotteRun」、Identifier `iCloud.com.koshin.nazotterun` で登録。
+2. Identifiers の `com.koshin.nazotterun` を開き、Capabilities の **iCloud** に印 → 「Include CloudKit support」→
+   「Configure」で 1 のコンテナを選んで保存。
+3. https://icloud.developer.apple.com/dashboard → コンテナ `iCloud.com.koshin.nazotterun` → **Development** の Schema →
+   Record Types の「＋」で `BattleRun` を作り、フィールドを足す：
+   | 名前 | 型 |
+   |---|---|
+   | seed | Int(64) |
+   | name | String |
+   | pts | Bytes |
+   | end | Int(64) |
+   | fin | Int(64) |
+   | dist | Int(64) |
+   Indexes で `seed` に **QUERYABLE** を付ける（`recordName` にも QUERYABLE を付けておく）。
+   最後に「Deploy Schema Changes…」で **Production に反映**する（TestFlight と App Store は Production を見る）。

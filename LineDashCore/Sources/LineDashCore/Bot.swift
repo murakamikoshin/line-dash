@@ -27,6 +27,27 @@ public enum Bots {
         return a
     }()
 
+    /// One person of a crowd (100人バトル): the type's habits, each a little different, and a skill
+    /// from clumsy (-1) to sharp (+1). Clumsy people wobble, react late and misjudge gaps; sharp ones look further ahead.
+    /// Not used by the stages or the race rivals, so their results do not change.
+    public static func person(_ key: String, _ r: RNG) -> Arch {
+        let b = arch[key]!
+        let s = r.next() * 2 - 1, bad = Swift.max(0, -s) * 0.7, good = Swift.max(0, s)
+        func j() -> Double { 0.85 + r.next() * 0.3 }
+        return Arch(name: b.name,
+                    vision: b.vision * (1 + 0.25 * good - 0.3 * bad) * j(), replan: b.replan,
+                    lead: b.lead * (1 + 0.2 * good - 0.25 * bad) * j(),
+                    finger: b.finger * (1 + 0.1 * good - 0.15 * bad) * j(),
+                    wob: b.wob * (1 - 0.4 * good + 0.4 * bad) * j(), wobF: b.wobF,
+                    liftP: b.liftP * (1 + 1.5 * bad) * j(), liftDur: b.liftDur,
+                    margin: b.margin * j(), marginSd: b.marginSd, slopeUse: b.slopeUse,
+                    inkW: b.inkW, upW: b.upW, downW: b.downW, coinW: b.coinW, fadeAware: b.fadeAware,
+                    mistake: b.mistake * (1 - 0.5 * good + 1.5 * bad) * j(),
+                    gapSkill: Swift.min(0.98, Swift.max(0.05, b.gapSkill * (1 + 0.15 * good - 0.5 * bad))),
+                    react: b.react * (1 - 0.3 * good + 0.8 * bad) * j(),
+                    landErr: b.landErr * (1 - 0.4 * good + 1 * bad) * j())
+    }
+
     static func gauss(_ r: RNG) -> Double {
         let u = r.next()
         let a = (-2 * DMath.log(u + 1e-9)).squareRoot()

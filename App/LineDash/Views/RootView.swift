@@ -10,7 +10,7 @@ struct RootView: View {
     /// menu cards only: never while playing, never on the shop / settings (where "Remove Ads" is sold)
     private var showsBannerAd: Bool {
         switch model.screen {
-        case .title, .select, .endless, .result, .mpHome, .mpResults: return true
+        case .title, .select, .endless, .result, .mpHome, .mpResults, .battleLobby, .battleResult: return true
         case .playing, .settings, .exShop, .mpLobby: return false
         }
     }
@@ -22,7 +22,7 @@ struct RootView: View {
                 GameCanvas(session: model.session).ignoresSafeArea()
                     .environment(\.layoutDirection, .leftToRight)   // the runner always goes right, even in Arabic / Hebrew
                 // the HUD stays under the result card (only its quit button hides), and keeps clear of the notch
-                if model.screen == .playing || model.screen == .result {
+                if model.screen == .playing || model.screen == .result || model.screen == .battleResult {
                     TimelineView(.animation(minimumInterval: 1.0 / 60)) { tl in
                         HUDView(session: model.session, date: tl.date, onQuit: { model.quit() })
                     }
@@ -38,6 +38,8 @@ struct RootView: View {
                     case .mpHome: MPHomeView()
                     case .mpLobby: MPLobbyView()
                     case .mpResults: MPResultsView()
+                    case .battleLobby: BattleLobbyView()
+                    case .battleResult: BattleResultView()
                     case .playing: EmptyView()
                     }
                 }
@@ -79,6 +81,9 @@ struct GameCanvas: View {
                         session.tick(tl.date.timeIntervalSinceReferenceDate)
                         var r = GameRenderer(s: session, now: tl.date.timeIntervalSinceReferenceDate, dyingStart: session.dyingStart)
                         if session.multiplayer { r.ghosts = Multiplayer.shared.ghostsForDrawing(mySkinFamily: Skins.all[Store.shared.skin].family) }
+                        else if session.isBattle {
+                            r.ghosts = Battle.shared.drawable(at: session.battleClock, x0: Double(session.cam.x), x1: Double(session.cam.x) + session.vw)
+                        }
                         r.draw(&ctx, size: size)
                     }
                 }
@@ -126,7 +131,10 @@ struct HUDView: View {
                     .scaleEffect(x: 1 + (pop - 1) * 0.05 / 0.9, y: pop, anchor: .center)
                 }
                 .allowsHitTesting(false)
-                if case .endless = session.mode {
+                if session.isBattle {
+                    Text("あと \(session.metersLeft) m").font(Theme.font(16)).monospacedDigit().foregroundStyle(Theme.pencil)
+                        .frame(minWidth: 70, alignment: .trailing)
+                } else if session.showsMeters {
                     Text("\(session.meters) m").font(Theme.font(16)).monospacedDigit().foregroundStyle(Theme.pencil)
                         .frame(minWidth: 70, alignment: .trailing)
                 }
@@ -149,6 +157,7 @@ struct HUDView: View {
     }
 
     private var chip: String {
+        if session.isBattle { return String(localized: "\(Battle.shared.rank(clock: session.battleClock, myX: session.g.R.x))位 / \(Battle.seats)人") }
         if let n = session.stageIndex {
             return n < Stages.normalCount ? String(localized: "ステージ\(n + 1)") : String(localized: "EX\(n - Stages.normalCount + 1)")
         }

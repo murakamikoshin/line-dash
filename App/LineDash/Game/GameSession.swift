@@ -7,7 +7,7 @@ import LineDashCore
 /// A port of the prototype's start / loop / handleEvents / finish (src.html) and the effects and revive in add.js.
 @MainActor
 final class GameSession {
-    enum Mode: Equatable { case course(Int), endless(seed: Int) }
+    enum Mode: Equatable { case course(Int), endless(seed: Int), battle(seed: Int) }
     enum Phase { case demo, ready, run, dying, fx, over }
 
     struct Pop { var x: Double, y: Double, t: Int, text: String, big: Bool }
@@ -66,6 +66,18 @@ final class GameSession {
     private(set) var touchLocked = false          // countdown / waiting to respawn
     var onMultiplayerEnd: ((Bool) -> Void)?       // true = reached the goal
     var onFrame: ((Game) -> Void)?                // after every display frame of a play
+    // 100人バトル: one clock for everyone = engine frames + the time spent waiting after falls
+    enum BattleEvent { case fell, goal, timeUp }
+    var onBattleEvent: ((BattleEvent) -> Void)?
+    private var battleExtra = 0.0
+    /// fallen (or back on the road but not yet touched): the clock keeps going while the runner stands still
+    private(set) var battleWaiting = false
+    private(set) var battleOver = false
+    private(set) var battleFalls = 0
+    var battleClock: Int { g.frame + Int(battleExtra) }
+    var isBattle: Bool { if case .battle = mode { return true }; return false }
+    /// endless and 100人バトル show the distance
+    var showsMeters: Bool { if case .course = mode { return false }; return true }
     /// replay export: no sound / vibration, and the pen comes from a recording instead of the finger
     var silent = false
     /// replay export: the sounds go to this log instead of the speaker (they become the video's audio track)
@@ -122,16 +134,18 @@ final class GameSession {
     func start(_ m: Mode) {
         mode = m
         g2 = nil; bot2 = nil; rivalAcc = 0; revived = false
+        battleExtra = 0; battleWaiting = false; battleOver = false; battleFalls = 0
         recording = []; recording.reserveCapacity(60 * 120)
         switch m {
         case .course(let n):
             g = Game(.stage(n))
             if !multiplayer, let rv = g.c.secs[0].rival { g2 = Game(.stage(n)); bot2 = Bot(rival: rv) }
             audio?.bgm(n >= Stages.normalCount ? .ex : n >= 30 ? .stage2 : .stage1)
-        case .endless(let seed):
+        case .endless(let seed), .battle(let seed):
             if endlessCourse?.seed != seed { endlessCourse = (seed, Builder.buildCourse(.endless(seed: Double(seed)))) }
             var cfg = GameConfig.endless(seed: Double(seed))
             cfg.course = endlessCourse!.course
+            if case .battle = m { cfg.course!.goal = BattleRules.goalMeters * 10 }
             g = Game(cfg)
             audio?.bgm(.endless)
         }
@@ -155,13 +169,31 @@ final class GameSession {
 
     /// multiplayer: hold the start until the countdown ends, then everyone runs at once
     func lockForCountdown() { touchLocked = true; showHint = false }
-    func startRunning() { touchLocked = false; showHint = false; if phase == .ready { phase = .run } }
+    func startRunning() { touchLocked = false; showHint = false; battleWaiting = false; if phase == .ready { phase = .run } }
     /// multiplayer: back on the road a little before the death, waiting for the next touch
     func multiplayerRespawn() {
         runnerHidden = false
         g.respawn()
         pen = nil; penTouch = nil; touchLocked = false
         phase = .ready; showHint = true
+    }
+
+    /// 100人バトル: back on the road a little before the fall, with room to get past it; the clock runs until the next touch
+    func battleRespawn() {
+        guard isBattle, !battleOver else { return }
+        BattleRules.respawn(g)
+        runnerHidden = false
+        pen = nil; penTouch = nil; touchLocked = false
+        phase = .ready; showHint = true
+    }
+    /// the 3 minutes are up (also while waiting after a fall)
+    private func battleTimeUp() {
+        battleOver = true
+        if g.over == nil { g.over = Over(win: false, why: .timeout, x: g.R.x, zone: g.zoneAt(g.R.x), t: g.t) }
+        audio?.draw(false)
+        pen = nil; penTouch = nil; touchLocked = true
+        phase = .over
+        DispatchQueue.main.async { [weak self] in self?.onBattleEvent?(.timeUp) }
     }
 
     /// Replay export: play `pens` from the start of stage `n` with no sound; drive it with tick(t0 + k / fps).
@@ -186,7 +218,7 @@ final class GameSession {
     func touchBegan(_ id: ObjectIdentifier, _ p: CGPoint) {
         guard phase == .ready || phase == .run, penTouch == nil, !touchLocked else { return }
         penTouch = id; pen = p; penOk = true
-        if phase == .ready { phase = .run; showHint = false; audio?.se(.start, vol: 0.45) }
+        if phase == .ready { phase = .run; showHint = false; battleWaiting = false; audio?.se(.start, vol: 0.45) }
     }
     func touchMoved(_ id: ObjectIdentifier, _ p: CGPoint) { if id == penTouch { pen = p } }
     func touchEnded(_ id: ObjectIdentifier) { if id == penTouch { penTouch = nil; pen = nil } }
@@ -216,6 +248,10 @@ final class GameSession {
         if let p = prev, t <= p { return }   // the same display frame drawn twice: don't advance anything
         now = t
         let dt = min(0.05, t - (prev ?? t)); prev = t
+        if isBattle && phase != .demo && !battleOver {
+            if battleWaiting && phase != .run { battleExtra += dt * 60 }
+            if battleClock >= BattleRules.limit && g.over?.win != true { battleTimeUp() }
+        }
         if phase == .run {
             acc += dt
             while acc >= 1.0 / 60 - 0.001 && phase == .run {   // 1 ms slack: frame times jitter around 1/60
@@ -231,6 +267,7 @@ final class GameSession {
                     audio?.se(.hopping, vol: 0.35, rate: 0.94 + Double.random(in: 0..<0.12), gap: 0.08)
                 }
                 audio?.draw(p != nil && ok && g.over == nil)
+                if isBattle, g.over?.win == false { battleWaiting = true }   // the clock goes on from the moment of the fall
                 if let g2 = g2, let bot2 = bot2, g2.over == nil {
                     rivalAcc += 1 / (g.c.secs[0].rival?.slow ?? 1.05)
                     if rivalAcc >= 1 {
@@ -313,6 +350,13 @@ final class GameSession {
         guard phase != .over else { return }
         phase = .over
         audio?.draw(false)
+        if isBattle {
+            guard !battleOver else { return }
+            let win = g.over?.win == true
+            if win { battleOver = true } else { battleFalls += 1; touchLocked = true }
+            DispatchQueue.main.async { [weak self] in self?.onBattleEvent?(win ? .goal : .fell) }
+            return
+        }
         if multiplayer {
             let win = g.over?.win == true
             if !win { touchLocked = true }

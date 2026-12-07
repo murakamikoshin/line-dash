@@ -113,7 +113,7 @@ final class Battle {
         }
     }
 
-    func cancel() { gen += 1; phase = .off }
+    func cancel() { gen += 1; phase = .off; ghosts = []; track = [] }
     func began() { phase = .race; track = [] }
 
     // MARK: during the race

@@ -75,7 +75,8 @@ final class GameSession {
     private(set) var battleOver = false
     private(set) var battleFalls = 0
     var battleClock: Int { g.frame + Int(battleExtra) }
-    var isBattle: Bool { if case .battle = mode { return true }; return false }
+    /// false on the title / menu demo even right after a battle (the demo keeps the last `mode`)
+    var isBattle: Bool { if case .battle = mode, phase != .demo { return true }; return false }
     /// endless and 100人バトル show the distance
     var showsMeters: Bool { if case .course = mode { return false }; return true }
     /// replay export: no sound / vibration, and the pen comes from a recording instead of the finger
@@ -414,8 +415,12 @@ final class GameSession {
 
     // MARK: - values for the HUD and result
 
-    var meters: Int { max(0, Int(JS.round(g.R.x / 10))) }
-    var metersLeft: Int { max(0, Int(JS.round((g.c.goal - g.R.x) / 10))) }
+    var meters: Int { let d = JS.round(g.R.x / 10); return d.isFinite ? max(0, Int(d)) : 0 }
+    /// the demo's goal is infinite: never turn that into an Int (it traps)
+    var metersLeft: Int {
+        let d = JS.round((g.c.goal - g.R.x) / 10)
+        return d.isFinite ? max(0, Int(d)) : 0
+    }
     var dyingStart: TimeInterval? { phase == .dying ? phaseT0 : nil }
     var stageIndex: Int? { if case .course(let n) = mode { return n }; return nil }
     var shakeOffset: CGSize {

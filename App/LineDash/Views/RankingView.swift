@@ -3,7 +3,7 @@ import SwiftUI
 /// "世界ランキング" with 今日 / 歴代 tabs (Game Center), used in the endless lobby and on the endless result card.
 @MainActor
 struct RankingView: View {
-    @State private var tab: GameCenter.Tab = .today
+    @State private var tab: GameCenter.Tab = .allTime   // 今日 is thin while there are few players: 歴代 first
     var reloadKey: Int = 0
     @State private var naming = false
     @State private var picked: GameCenter.Row? = nil
@@ -15,8 +15,8 @@ struct RankingView: View {
         VStack(alignment: .leading, spacing: 0) {
             Text("世界ランキング").font(Theme.font(14, black: false)).foregroundStyle(Theme.sub).padding(.top, 12)
             HStack(spacing: 8) {
-                tabButton(.today, "今日")
                 tabButton(.allTime, "歴代")
+                tabButton(.today, "今日")
             }
             .padding(.top, 6)
             Text(message).font(Theme.font(14, black: false)).foregroundStyle(Theme.sub).padding(.top, 6)

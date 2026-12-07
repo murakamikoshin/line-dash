@@ -54,7 +54,7 @@ https://github.com/murakamikoshin/line-dash/pull/2 の「Merge pull request」�
 ## 100人バトル（1.0.3）：ほかの人の走りを置く場所を作る（約10分）
 
 100人バトルは「ほかの人の走り（録画）」と「CPU」で100人をそろえる。ほかの人の走りは iCloud（CloudKit）の公開データベースに置く。
-**1 と 2 をやってからビルドすること**（アプリに iCloud の権限を足したので、App ID 側が対応していないと署名で止まる）。
+今の 1.0.3 はこの部分を切って出している（全員 CPU）。1〜3 をやったら、`project.yml` の iCloud の2行と `Battle.swift` の `BattleCloud.enabled` を戻してビルドする。
 3 をやらなくてもバトル自体は遊べる（全員 CPU になるだけ）。
 
 1. https://developer.apple.com/account/resources/identifiers/list/cloudContainer を開き「＋」→ iCloud Containers →

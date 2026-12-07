@@ -29,9 +29,10 @@ targets:
       path: App/LineDash/LineDash.entitlements
       properties:
         com.apple.developer.game-center: true
-        # 100人バトル: ほかの人の走りを置いておく場所(CloudKit の公開データベース)
-        com.apple.developer.icloud-container-identifiers: [iCloud.com.koshin.nazotterun]
-        com.apple.developer.icloud-services: [CloudKit]
+        # 100人バトルでほかの人の走りを使うときは、iCloud の準備(docs/OWNER_TASKS.md)のあと次の2行を戻し、
+        # Battle.swift の BattleCloud.enabled を true にする
+        # com.apple.developer.icloud-container-identifiers: [iCloud.com.koshin.nazotterun]
+        # com.apple.developer.icloud-services: [CloudKit]
     dependencies:
       - package: LineDashCore
       - package: GoogleMobileAds

@@ -313,12 +313,16 @@ enum BattleBots {
 /// Record type "BattleRun": seed (Int64, queryable), name (String), pts (Bytes), end (Int64), fin (Int64, 1 = reached the goal), dist (Int64).
 /// Anything that fails (no iCloud, no network, schema not deployed yet) just means more CPU runs.
 enum BattleCloud {
+    /// off until the iCloud container is set up (docs/OWNER_TASKS.md) and the iCloud entitlement is back in project.yml:
+    /// without the entitlement, touching CloudKit would crash. Off = every seat but mine is CPU.
+    static let enabled = false
     static let containerID = "iCloud.com.koshin.nazotterun"
     static let recordType = "BattleRun"
     private static var db: CKDatabase { CKContainer(identifier: containerID).publicCloudDatabase }
 
     /// whichever comes first: the answer, or 5 s
     static func fetch(seed: Int, limit: Int) async -> [BattleGhost] {
+        guard enabled else { return [] }
         await withCheckedContinuation { (cont: CheckedContinuation<[BattleGhost], Never>) in
             let once = Once()
             Task { let r = (try? await query(seed: seed, limit: limit)) ?? []; if once.take() { cont.resume(returning: r) } }
@@ -368,6 +372,7 @@ enum BattleCloud {
     }
 
     static func save(_ gh: BattleGhost, seed: Int) async {
+        guard enabled else { return }
         let r = CKRecord(recordType: recordType)
         r["seed"] = NSNumber(value: seed)
         r["name"] = gh.name as NSString

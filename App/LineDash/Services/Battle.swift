@@ -73,8 +73,10 @@ final class Battle {
     private(set) var ghosts: [BattleGhost] = []
     private(set) var humans = 0
     private(set) var botsReady = 0
-    /// seats filled so far (the lobby counter)
-    var count: Int { phase == .gathering ? min(Self.seats, 1 + humans + botsReady) : ghosts.count + 1 }
+    /// seats filled so far (the lobby counter): people drop in one by one / a few at once, not all in a flash
+    var count: Int { phase == .gathering ? min(Self.seats, shown) : ghosts.count + 1 }
+    /// the lobby counter as shown; it never reaches 100 before the runs are really ready
+    private(set) var shown = 1
 
     /// my run, for the others' future battles
     @ObservationIgnored private var track: [Int32] = []
@@ -87,9 +89,25 @@ final class Battle {
         gen += 1
         let g = gen
         phase = .gathering
-        ghosts = []; humans = 0; botsReady = 0; track = []
+        ghosts = []; humans = 0; botsReady = 0; track = []; shown = 1
         seed = Self.seed(Int.random(in: 0..<Self.poolSize))
         let s = seed
+        let arrivals = Self.arrivals()
+        // the counter: follows the made-up arrival times, but holds at 99 until the runs are worked out
+        let counter = Task { @MainActor in
+            let t0 = Date()
+            for (k, t) in arrivals.enumerated() {
+                let wait = t - Date().timeIntervalSince(t0)
+                if wait > 0 { try? await Task.sleep(nanoseconds: UInt64(wait * 1e9)) }
+                guard g == self.gen, self.phase == .gathering else { return }
+                let n = k + 2   // me + the k+1 who came
+                while n >= Self.seats && self.ghosts.count < Self.seats - 1 {
+                    try? await Task.sleep(nanoseconds: 100_000_000)
+                    guard g == self.gen, self.phase == .gathering else { return }
+                }
+                self.shown = n
+            }
+        }
         Task { @MainActor in
             // the others' runs and the CPU runs are fetched / worked out at the same time; CPU fills what the others leave
             let peopleTask = Task { await BattleCloud.fetch(seed: s, limit: Self.seats - 1) }
@@ -106,11 +124,31 @@ final class Battle {
             humans = people.count
             ghosts = people + bots.prefix(max(0, Self.seats - 1 - people.count))
             botsReady = Self.seats
-            try? await Task.sleep(nanoseconds: 700_000_000)   // let "100 / 100" show for a moment
+            await counter.value
+            try? await Task.sleep(nanoseconds: 900_000_000)   // let "100 / 100" show for a moment
             guard g == gen else { return }
             phase = .ready
             onReady?()
         }
+    }
+
+    /// when each of the 99 others turns up (seconds from opening the lobby): a few are already waiting,
+    /// the rest come at uneven gaps (some together, some pauses), a little slower toward the end; 7–12 s in all
+    static func arrivals() -> [Double] {
+        let others = seats - 1
+        let already = Int.random(in: 4...14)
+        let total = Double.random(in: 7...12)
+        var gaps: [Double] = []
+        for k in 0..<(others - already) {
+            var gap = -log(Double.random(in: 0.0001..<1))          // random, uneven gaps
+            if Double.random(in: 0..<1) < 0.15 { gap *= 0.05 }        // a few at once
+            if k >= others - already - 8 { gap *= 1.7 }               // the last ones take a bit longer
+            gaps.append(gap)
+        }
+        let sum = gaps.reduce(0, +)
+        var t = 0.35, out = [Double](repeating: 0.35, count: already)
+        for gap in gaps { t += gap / sum * total; out.append(t) }
+        return out
     }
 
     func cancel() { gen += 1; phase = .off; ghosts = []; track = [] }

@@ -323,7 +323,7 @@ enum BattleCloud {
     /// whichever comes first: the answer, or 5 s
     static func fetch(seed: Int, limit: Int) async -> [BattleGhost] {
         guard enabled else { return [] }
-        await withCheckedContinuation { (cont: CheckedContinuation<[BattleGhost], Never>) in
+        return await withCheckedContinuation { (cont: CheckedContinuation<[BattleGhost], Never>) in
             let once = Once()
             Task { let r = (try? await query(seed: seed, limit: limit)) ?? []; if once.take() { cont.resume(returning: r) } }
             Task { try? await Task.sleep(nanoseconds: 5_000_000_000); if once.take() { cont.resume(returning: []) } }

@@ -1,5 +1,6 @@
 // 審査まわり(Mac なしで提出まで)。ci/asc_submit_request.json を submit-review ブランチに push すると GitHub Actions「Review」が動く。
 //   {"version": "1.0.2", "build": 10, "submit": true}
+//   "replace": true を足すと、そのバージョンが審査待ち・審査中なら取り下げてから新しいビルドで出し直す
 // 1. バージョンが無ければ作る(リリースの仕方は配信中のものと同じ)  2. 新機能の文を store/whats_new/<version>.json から全言語に入れる
 // 3. ビルドの処理が終わるのを待って(最大60分)そのバージョンに選ぶ  4. submit が true なら審査に出す
 // version を空にすると状態の表示だけ。説明文・スクショ・課金商品はここでは触らない(Store ワークフロー)。
@@ -52,6 +53,21 @@ if (!req.version) process.exit(0);
 
 // 1. version
 let v = versions.find(x => x.attributes.versionString === req.version);
+// "replace": true — that version is already waiting for / in review: pull it back first, then go on with the new build
+if (req.replace && v && ["WAITING_FOR_REVIEW", "IN_REVIEW"].includes(v.attributes.appStoreState)) {
+  const open = (await api("GET", `/v1/reviewSubmissions?filter[app]=${app.id}&filter[platform]=IOS&limit=10`)).data
+    .filter(s => ["WAITING_FOR_REVIEW", "IN_REVIEW", "UNRESOLVED_ISSUES"].includes(s.attributes.state));
+  for (const s of open) {
+    await api("PATCH", `/v1/reviewSubmissions/${s.id}`, { data: { type: "reviewSubmissions", id: s.id, attributes: { canceled: true } } });
+    console.log("review canceled", s.id);
+  }
+  for (let i = 0; i < 30; i++) {
+    v = (await listVersions()).find(x => x.attributes.versionString === req.version);
+    if (EDITABLE.includes(v.attributes.appStoreState)) break;
+    console.log(`waiting for ${req.version} to come back: ${v.attributes.appStoreState}`);
+    await sleep(20e3);
+  }
+}
 if (v && !EDITABLE.includes(v.attributes.appStoreState)) { console.log(`${req.version} is ${v.attributes.appStoreState}: nothing to do`); process.exit(0); }
 if (!v) {
   v = versions.find(x => EDITABLE.includes(x.attributes.appStoreState));

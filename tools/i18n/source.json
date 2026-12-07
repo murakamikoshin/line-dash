@@ -190,11 +190,6 @@
   "note": "hint before a run: draw (trace) to start; you may lift your finger"
  },
  {
-  "key": "ほかの人 %lld人・CPU %lld人",
-  "en": "Players %lld · CPU %lld",
-  "note": "who is in the room: other players' recorded runs and computer players"
- },
- {
   "key": "ほかの人を傷つける名前、個人情報、なりすましは禁止です。違反した名前は表示されなくなります。",
   "en": "No offensive names, personal information or impersonation. Names that break the rules will be hidden.",
   "note": "rules"

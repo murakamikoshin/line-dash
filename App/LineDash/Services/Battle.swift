@@ -7,6 +7,7 @@ import LineDashCore
 /// the spot (with room to get past it). Fastest to the goal wins; whoever has not arrived after 3 minutes is ranked by distance.
 /// There are not enough players yet to fill 100 seats at the same moment, so the others are recordings:
 /// runs other players made on the same course (CloudKit public database), and CPU runs (the human-like bots) for the empty seats.
+/// On screen everyone is shown the same way (a nickname, no "CPU" mark) — Koshin's call.
 /// Everything runs on one clock: the engine frames of the run plus the time spent waiting after falls.
 struct BattleGhost {
     var name: String
@@ -137,7 +138,7 @@ final class Battle {
         var out: [GameRenderer.Ghost] = []
         for gh in ghosts {
             guard let p = gh.at(frame), p.x > x0 - 60, p.x < x1 + 60 else { continue }
-            out.append(GameRenderer.Ghost(x: p.x, y: p.y, color: gh.cpu ? 0x6b7280 : 0x0d9488, name: "", line: [], alpha: gh.cpu ? 0.22 : 0.4))
+            out.append(GameRenderer.Ghost(x: p.x, y: p.y, color: 0x6b7280, name: "", line: [], alpha: 0.25))
             if out.count >= 40 { break }
         }
         return out
@@ -184,7 +185,7 @@ final class Battle {
             default: return a.x != b.x ? a.x > b.x : a.me
             }
         }
-        var rows = ghosts.map { Row(name: $0.cpu ? "CPU" : $0.name, cpu: $0.cpu, me: false, end: $0.finished ? $0.end : nil, x: $0.finalX) }
+        var rows = ghosts.map { Row(name: $0.name, cpu: $0.cpu, me: false, end: $0.finished ? $0.end : nil, x: $0.finalX) }
         rows.append(Row(name: name, cpu: false, me: true, end: finished ? clock : nil, x: myX))
         rows.sort(by: before)
         let rank = (rows.firstIndex { $0.me } ?? 0) + 1
@@ -213,6 +214,19 @@ final class Battle {
 // MARK: - CPU runs
 
 enum BattleBots {
+    /// nicknames for the CPU runners (the same course and seat always gets the same one)
+    static let names: [String] = [
+        "たける", "ゆうき", "Sora", "kei_23", "みかん", "Ryo", "はると", "まこ", "Yuna", "そうた", "Hina", "りく", "あおい", "Kaito",
+        "ねこまる", "Mio", "たっくん", "Leo", "さくら", "Ren", "こはる", "Taiga", "ゆず", "nao", "しゅん", "Aki", "もち", "Haru",
+        "かな", "Jin", "ひなた", "Riku_7", "つばさ", "Emma", "ぽんず", "Yuto", "りん", "Kai", "ちひろ", "Noa", "そら豆", "Shun",
+        "あやか", "Ken", "わたる", "Rina", "こうき", "Max", "なぎさ", "Tomo", "いちご", "Ash", "だいち", "Saki", "ゆい", "Ray",
+        "けんた", "Mei", "ほのか", "Toma", "しおん", "Alex", "まさと", "Yui", "らいと", "Nana", "えま", "Sho", "ゆうと", "Lily",
+        "たいち", "Mana", "こころ", "Sam", "はやと", "Ami", "きなこ", "Dan", "みずき", "Kou", "あんず", "Mika", "れお", "Tsubasa",
+        "せな", "Hiro", "わかな", "Yusei", "ふうか", "Ryu", "しんじ", "Eri", "くるみ", "Gin", "たくみ", "Nao_x", "みゆ", "Kyo",
+        "ゆうま", "Rui", "あかり", "Teru", "そうま", "Moe", "おもち", "Jun", "かいと", "Ema", "ひろき", "Yu",
+    ]
+    static func name(seed: Int, index i: Int) -> String { names[(i * 41 + seed * 7) % names.count] }
+
     /// a mix that reads like a crowd: mostly ordinary players, a few strong ones
     static let mix: [(String, Int)] = [("beginner", 30), ("sloppy", 20), ("careful", 16), ("thrifty", 14), ("speedy", 12), ("expert", 8)]
 
@@ -252,7 +266,7 @@ enum BattleBots {
         }
         let won = g.over?.win == true
         pts.append(Int32(clamping: Int(g.R.x.rounded()))); pts.append(Int32(clamping: Int(g.R.y.rounded())))
-        return BattleGhost(name: "CPU", cpu: true, pts: pts, end: clock, finished: won, finalX: won ? g.c.goal : g.R.x)
+        return BattleGhost(name: name(seed: seed, index: i), cpu: true, pts: pts, end: clock, finished: won, finalX: won ? g.c.goal : g.R.x)
     }
 
     /// `count` CPU runs on all cores; each finished one is reported to `progress` on the main actor. Cached on disk per course.
@@ -298,7 +312,7 @@ enum BattleBots {
         struct Entry: Codable { var pts: Data; var end: Int; var finished: Bool; var finalX: Double }
         static func load(seed: Int) -> [BattleGhost] {
             guard let u = url(seed), let d = try? Data(contentsOf: u), let es = try? PropertyListDecoder().decode([Entry].self, from: d) else { return [] }
-            return es.map { BattleGhost(name: "CPU", cpu: true, pts: BattleGhost.pts(from: $0.pts), end: $0.end, finished: $0.finished, finalX: $0.finalX) }
+            return es.enumerated().map { i, e in BattleGhost(name: name(seed: seed, index: i), cpu: true, pts: BattleGhost.pts(from: e.pts), end: e.end, finished: e.finished, finalX: e.finalX) }
         }
         static func save(seed: Int, _ gs: [BattleGhost]) {
             guard let u = url(seed) else { return }

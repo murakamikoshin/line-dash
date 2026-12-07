@@ -24,7 +24,6 @@ N = {
     "100人バトル": "mode name / button: a race of 100 runners (others' recorded runs + CPU), last one running wins",
     "そろった！": "the 100 seats are filled, the race is about to start",
     "集まっています…": "waiting while the 100 seats fill up",
-    "ほかの人 %lld人・CPU %lld人": "who is in the room: other players' recorded runs and computer players",
     "自分": "the player's own name in the battle top-3 list when no ranking name is set (short)",
     "広告を見て次のステージへ": "result button after several deaths on one stage: watch a rewarded ad to open the next stage",
     "EX1をおためし（1回）": "shop button: play the first EX stage once for free",

@@ -148,9 +148,6 @@ struct BattleLobbyView: View {
                 .animation(.easeOut(duration: 0.2), value: b.count)
                 Text(b.count >= Battle.seats ? String(localized: "そろった！") : String(localized: "集まっています…"))
                     .font(Theme.font(16)).foregroundStyle(Theme.pencil).padding(.top, 10)
-                // honest about who is in the room: other players' runs (recorded) and CPU
-                Text("ほかの人 \(b.humans)人・CPU \(max(0, b.count - 1 - b.humans))人")
-                    .font(Theme.font(14, black: false)).foregroundStyle(Theme.sub).padding(.top, 4)
             }
             .padding(20)
         }
@@ -266,10 +263,6 @@ struct BattleResultView: View {
                 .background(Capsule().fill(e.rank == 1 ? Theme.red : e.rank <= 3 ? Theme.pencil : .clear))
             Text(e.me ? String(localized: "\(e.name)（自分）") : e.name)
                 .font(Theme.font(15, black: e.me)).foregroundStyle(e.me ? Theme.red : Theme.pencil).lineLimit(1)
-            if e.cpu {
-                Text(verbatim: "CPU").font(Theme.font(10)).foregroundStyle(Theme.sub)
-                    .padding(.horizontal, 4).overlay(RoundedRectangle(cornerRadius: 4).stroke(Theme.sub, lineWidth: 1))
-            }
             Spacer(minLength: 4)
             Text(verbatim: e.time.map(Self.clock) ?? "\(e.meters) m").font(Theme.font(15)).monospacedDigit()
                 .foregroundStyle(e.me ? Theme.red : e.time == nil ? Theme.sub : Theme.pencil)

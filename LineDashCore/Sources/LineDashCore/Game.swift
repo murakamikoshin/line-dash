@@ -93,7 +93,7 @@ public final class Game {
         if z > 0 && c.secs[z - 1].tight { return 1 }
         return JS.clamp((x - f.x0) / 420, 0, 1)
     }
-    @inline(__always) func abyssAt(_ x: Double) -> Double {
+    @inline(__always) public func abyssAt(_ x: Double) -> Double {
         let i = (x - c.abyssX0) / c.abyssStep
         let i0 = Int(JS.clamp(i.rounded(.down), 0, Double(c.abyss.count - 1)))
         let i1 = min(i0 + 1, c.abyss.count - 1)

@@ -8,6 +8,9 @@ public struct Arch {
     let inkW: Double, upW: Double, downW: Double, coinW: Double, fadeAware: Double, mistake: Double
     let gapSkill: Double, react: Double, landErr: Double
     var gapP = 0.0
+    /// 100人バトル only: the height this person likes to draw at (offset from the middle of the course, + = lower)
+    /// and how much they stick to it (0 = no habit, the stages and rivals)
+    public var alt = 0.0, altW = 0.0
 }
 
 public enum Bots {
@@ -34,18 +37,29 @@ public enum Bots {
         let b = arch[key]!
         let s = r.next() * 2 - 1, bad = Swift.max(0, -s) * 0.7, good = Swift.max(0, s)
         func j() -> Double { 0.85 + r.next() * 0.3 }
-        return Arch(name: b.name,
+        func w() -> Double { 0.6 + r.next() * 0.8 }   // habits differ more than skill
+        // where this person likes to draw: some hug the bottom, some keep to the middle, some go up high, some just follow the course
+        let h = r.next()
+        let alt = h < 0.22 ? 240 + r.next() * 150        // low
+            : h < 0.5 ? -90 + r.next() * 180              // middle
+            : h < 0.72 ? -300 + r.next() * 120            // high
+            : 0
+        let altW = h < 0.72 ? 0.03 + r.next() * 0.07 : 0
+        var p = Arch(name: b.name,
                     vision: b.vision * (1 + 0.25 * good - 0.3 * bad) * j(), replan: b.replan,
                     lead: b.lead * (1 + 0.2 * good - 0.25 * bad) * j(),
                     finger: b.finger * (1 + 0.1 * good - 0.15 * bad) * j(),
                     wob: b.wob * (1 - 0.4 * good + 0.4 * bad) * j(), wobF: b.wobF,
                     liftP: b.liftP * (1 + 1.5 * bad) * j(), liftDur: b.liftDur,
-                    margin: b.margin * j(), marginSd: b.marginSd, slopeUse: b.slopeUse,
-                    inkW: b.inkW, upW: b.upW, downW: b.downW, coinW: b.coinW, fadeAware: b.fadeAware,
+                    margin: b.margin * j(), marginSd: b.marginSd, slopeUse: Swift.min(0.85, b.slopeUse * (0.8 + r.next() * 0.4)),
+                    inkW: b.inkW * w(), upW: b.upW * w(), downW: b.downW * w() + (r.next() < 0.15 ? 0.3 : 0),
+                    coinW: b.coinW * w(), fadeAware: b.fadeAware,
                     mistake: b.mistake * (1 - 0.5 * good + 1.5 * bad) * j(),
                     gapSkill: Swift.min(0.98, Swift.max(0.05, b.gapSkill * (1 + 0.15 * good - 0.5 * bad))),
                     react: b.react * (1 - 0.3 * good + 0.8 * bad) * j(),
                     landErr: b.landErr * (1 - 0.4 * good + 1 * bad) * j())
+        p.alt = alt; p.altW = altW
+        return p
     }
 
     static func gauss(_ r: RNG) -> Double {
@@ -83,6 +97,8 @@ public enum Bots {
             nc.removeAll(keepingCapacity: true)
             for (jj, cn) in coins.enumerated() where !g.coinsTaken.contains(jj) && Swift.abs(cn.x - x) < 20 { nc.append(cn) }
             let ceil = g.ceilAt(x)
+            // settles into the habit after the start; forgets it while a pit is coming (the run-up matters more)
+            let altW = nextPit != nil ? 0 : a.altW * JS.clamp((x - 500) / 900, 0, 1)
             for b in 0..<NL {
                 let y = ay + Double(b - L) * dy, cy = y - Game.BODY
                 var c = 0.0
@@ -94,6 +110,7 @@ public enum Bots {
                 if y > fl - 60 { c += 1e6 }
                 if let np = nextPit, y > np.y + 10 { c += (y - np.y - 10) * 0.6 }   // a pit is coming: get up to its level so there is room for the run-up
                 if y - 50 - H < ceil + 30 { c += 1e6 }
+                if altW > 0 { c += altW * Swift.abs(y - JS.clamp(g.abyssAt(x) + a.alt, ceil + 170 + H, fl - 150)) }   // a person's favourite height
                 for cn in nc where DMath.hypot(cn.x - x, cn.y - cy) < 28 { c -= a.coinW * (lowInk ? 3 : 1) }
                 cell[b] = c
             }

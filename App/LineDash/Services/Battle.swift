@@ -301,7 +301,7 @@ enum BattleBots {
             BattleRules.respawn(g)
             let better = here >= 4 ? "expert" : here >= 2 ? "careful" : nil
             // getting better at the spot, but still drawing at their own favourite height
-            bot = Bot(better.map { var b = Bots.person($0, r); b.alt = me.alt; b.altW = here >= 3 ? 0 : me.altW; return b } ?? me, r)
+            bot = Bot(better.map { var b = Bots.person($0, r); b.alt = me.alt; b.altW = here >= 3 ? 0 : me.altW; b.altAmp = me.altAmp; b.altLen = me.altLen; b.altPh = me.altPh; return b } ?? me, r)
         }
         let won = g.over?.win == true
         pts.append(Int32(clamping: Int(g.R.x.rounded()))); pts.append(Int32(clamping: Int(g.R.y.rounded())))
@@ -346,7 +346,7 @@ enum BattleBots {
             let b = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "0"
             guard let dir = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first?.appendingPathComponent("battle", isDirectory: true) else { return nil }
             try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-            return dir.appendingPathComponent("\(seed)-\(b)-v3.bin")
+            return dir.appendingPathComponent("\(seed)-\(b)-v4.bin")
         }
         struct Entry: Codable { var pts: Data; var end: Int; var finished: Bool; var finalX: Double }
         static func load(seed: Int) -> [BattleGhost] {

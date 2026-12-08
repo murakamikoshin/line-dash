@@ -77,8 +77,10 @@ final class AdsService: NSObject, FullScreenContentDelegate {
         await waitUntilNotPlaying()
         await requestConsent()
         await requestTracking()
-        // Google: only start / load ads when consent allows it (retried on the next foreground otherwise)
-        guard UMPConsentInformation.sharedInstance.canRequestAds else { return }
+        // Start the SDK whatever the consent lookup returned (same as 弾幕メーカー since 2026-10-31).
+        // Gating on canRequestAds kept it false for every player (0 ad requests in AdMob from 1.0.0 to 1.0.5):
+        // when the lookup fails or times out, the status stays "unknown" even in Japan, where no consent is needed.
+        // The SDK reads the stored consent itself (players who decline in Europe get non-personalised ads).
         // up to PG: G only left too few advertisers (rewarded often had nothing to show)
         MobileAds.shared.requestConfiguration.maxAdContentRating = .parentalGuidance
         await withCheckedContinuation { (c: CheckedContinuation<Void, Never>) in MobileAds.shared.start { _ in c.resume() } }

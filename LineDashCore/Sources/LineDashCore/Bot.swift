@@ -12,7 +12,7 @@ public struct Arch {
     /// and how much they stick to it (0 = no habit, the stages and rivals)
     public var alt = 0.0, altW = 0.0
     /// …and how that height drifts along the way (amplitude, wavelength in x, phase)
-    public var altAmp = 0.0, altLen = 1.0, altPh = 0.0
+    public var altAmp = 0.0, altLen = 1.0, altPh = 0.0, altAmp2 = 0.0
 }
 
 public enum Bots {
@@ -45,7 +45,11 @@ public enum Bots {
         let h = r.next()
         let alt = -320 + r.next() * 720
         let altW = h < 0.8 ? 0.03 + r.next() * 0.07 : 0
-        let altAmp = r.next() * 130, altLen = 1200 + r.next() * 2800, altPh = r.next() * 6.283
+        // some keep roughly to their height; others roam the whole course, top to bottom and back, unevenly
+        let roam = r.next() < 0.3
+        let altAmp = roam ? 200 + r.next() * 180 : r.next() * 130
+        let altLen = roam ? 900 + r.next() * 1500 : 1200 + r.next() * 2800, altPh = r.next() * 6.283
+        let altAmp2 = altAmp * r.next() * 0.5
         var p = Arch(name: b.name,
                     vision: b.vision * (1 + 0.25 * good - 0.3 * bad) * j(), replan: b.replan,
                     lead: b.lead * (1 + 0.2 * good - 0.25 * bad) * j(),
@@ -59,7 +63,7 @@ public enum Bots {
                     gapSkill: Swift.min(0.98, Swift.max(0.05, b.gapSkill * (1 + 0.15 * good - 0.5 * bad))),
                     react: b.react * (1 - 0.3 * good + 0.8 * bad) * j(),
                     landErr: b.landErr * (1 - 0.4 * good + 1 * bad) * j())
-        p.alt = alt; p.altW = altW; p.altAmp = altAmp; p.altLen = altLen; p.altPh = altPh
+        p.alt = alt; p.altW = altW; p.altAmp = altAmp; p.altLen = altLen; p.altPh = altPh; p.altAmp2 = altAmp2
         return p
     }
 
@@ -111,7 +115,7 @@ public enum Bots {
                 if y > fl - 60 { c += 1e6 }
                 if let np = nextPit, y > np.y + 10 { c += (y - np.y - 10) * 0.6 }   // a pit is coming: get up to its level so there is room for the run-up
                 if y - 50 - H < ceil + 30 { c += 1e6 }
-                if altW > 0 { c += altW * Swift.abs(y - JS.clamp(g.abyssAt(x) + a.alt + a.altAmp * DMath.sin(x / a.altLen * 6.283 + a.altPh), ceil + 170 + H, fl - 150)) }   // a person's favourite height
+                if altW > 0 { c += altW * Swift.abs(y - JS.clamp(g.abyssAt(x) + a.alt + a.altAmp * DMath.sin(x / a.altLen * 6.283 + a.altPh) + a.altAmp2 * DMath.sin(x / a.altLen * 17.1 + a.altPh * 1.7), ceil + 170 + H, fl - 150)) }   // a person's favourite height
                 for cn in nc where DMath.hypot(cn.x - x, cn.y - cy) < 28 { c -= a.coinW * (lowInk ? 3 : 1) }
                 cell[b] = c
             }

@@ -11,7 +11,7 @@ enum ReplayExporter {
     static let size = CGSize(width: 360, height: 640)   // points; rendered at 2x = 720x1280
 
     /// Returns the file URL of the video. `progress` gets 0...1.
-    static func export(stage: Int, label: String, pens: [Pt?], skinHex: UInt32?, progress: @escaping (Double) -> Void) async throws -> URL {
+    static func export(stage: Int, label: String, pens: [Pt?], skinHex: UInt32?, rainbow: Bool = false, progress: @escaping (Double) -> Void) async throws -> URL {
         // a folder of its own: an export left behind by a cancel can never touch this one's files
         let fm = FileManager.default
         let dir = fm.temporaryDirectory.appendingPathComponent("replay-" + UUID().uuidString, isDirectory: true)
@@ -42,6 +42,7 @@ enum ReplayExporter {
         let log = ReplaySoundLog()
         s.soundLog = log
         s.skinHex = skinHex
+        s.rainbow = rainbow
         s.resize(size)
         s.startReplay(stage: stage, pens: pens)
         let total = pens.count / 2 + fps * 2          // two engine steps per video frame, plus the confetti

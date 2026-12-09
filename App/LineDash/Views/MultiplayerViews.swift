@@ -104,6 +104,9 @@ struct MPResultsView: View {
                     }
                     .font(Theme.font(16, black: false)).foregroundStyle(r.me ? Theme.red : Theme.pencil).padding(.top, 6)
                 }
+                if model.rainbowNew {
+                    Text("虹色のキャラをゲット！ 設定で選べる").font(Theme.font(15)).foregroundStyle(AngularGradient(colors: [.red, .orange, .yellow, .green, .blue, .purple, .red], center: .center)).padding(.top, 10)
+                }
                 if model.goldNew {
                     Text("金色のキャラをゲット！ 設定で選べる").font(Theme.font(15)).foregroundStyle(Color(hex: 0xa8841a)).padding(.top, 10)
                 }

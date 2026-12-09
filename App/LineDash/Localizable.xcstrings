@@ -49932,6 +49932,1174 @@
           }
         }
       }
+    },
+    "にじ": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قوس قزح"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "রংধনু"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arc de Sant Martí"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duha"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regnbue"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regenbogen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ουράνιο τόξο"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rainbow"
+          }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rainbow"
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rainbow"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arcoíris"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arcoíris"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sateenkaari"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arc-en-ciel"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arc-en-ciel"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "મેઘધનુષ"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קשת"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इंद्रधनुष"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duga"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szivárvány"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pelangi"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arcobaleno"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಕಾಮನಬಿಲ್ಲು"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "무지개"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "മഴവില്ല്"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इंद्रधनुष्य"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pelangi"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regnbue"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regenboog"
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଇନ୍ଦ୍ରଧନୁ"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਸਤਰੰਗੀ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tęcza"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arco-íris"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arco-íris"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Curcubeu"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Радуга"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dúha"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mavrica"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regnbåge"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "வானவில்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఇంద్రధనుస్సు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สีรุ้ง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gökkuşağı"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Веселка"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قوس قزح"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cầu vồng"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "彩虹"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "彩虹"
+          }
+        }
+      }
+    },
+    "虹色のキャラをゲット！ 設定で選べる": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حصلت على عدّاء قوس قزح! اختره من الإعدادات"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "রংধনু দৌড়বিদ পেয়েছ! সেটিংসে বেছে নাও"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has aconseguit el corredor arc de Sant Martí! Tria'l a Configuració"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máš duhového běžce! Vyber ho v Nastavení"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du fik regnbueløberen! Vælg den i Indstillinger"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regenbogen-Läufer freigeschaltet! In den Einstellungen wählbar"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Πήρες τον δρομέα ουράνιο τόξο! Διάλεξέ τον στις Ρυθμίσεις"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You got the rainbow runner! Pick it in Settings"
+          }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You got the rainbow runner! Pick it in Settings"
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You got the rainbow runner! Pick it in Settings"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Has conseguido el corredor arcoíris! Elígelo en Ajustes"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Conseguiste el corredor arcoíris! Elígelo en Ajustes"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sait sateenkaarijuoksijan! Valitse se asetuksista"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coureur arc-en-ciel obtenu ! Choisis-le dans les réglages"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coureur arc-en-ciel obtenu! Choisis-le dans les réglages"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "મેઘધનુષી દોડવીર મળ્યો! સેટિંગ્સમાં પસંદ કરો"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קיבלת את רץ הקשת! אפשר לבחור בהגדרות"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इंद्रधनुषी धावक मिल गया! सेटिंग्स में चुनें"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dobio si trkača u bojama duge! Odaberi ga u Postavkama"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Megkaptad a szivárványos futót! A Beállításokban választhatod"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dapat pelari pelangi! Pilih di Pengaturan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hai ottenuto il corridore arcobaleno! Sceglilo nelle Impostazioni"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಕಾಮನಬಿಲ್ಲು ಓಟಗಾರ ಸಿಕ್ಕಿತು! ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ಆರಿಸಿ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "무지개 캐릭터 획득! 설정에서 고를 수 있어요"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "മഴവിൽ ഓട്ടക്കാരനെ കിട്ടി! സെറ്റിംഗ്സിൽ തിരഞ്ഞെടുക്കാം"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इंद्रधनुषी धावपटू मिळाला! सेटिंग्जमध्ये निवडा"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dapat pelari pelangi! Pilih dalam Tetapan"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du fikk regnbueløperen! Velg den i Innstillinger"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regenboogloper ontgrendeld! Kies hem bij Instellingen"
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଇନ୍ଦ୍ରଧନୁ ଦୌଡ଼ାଳି ମିଳିଲା! ସେଟିଂସରେ ବାଛନ୍ତୁ"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਸਤਰੰਗੀ ਦੌੜਾਕ ਮਿਲ ਗਿਆ! ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਚੁਣੋ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masz tęczowego biegacza! Wybierz go w Ustawieniach"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você ganhou o corredor arco-íris! Escolha nos Ajustes"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ganhaste o corredor arco-íris! Escolhe-o nas Definições"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ai primit alergătorul curcubeu! Alege-l în Setări"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Радужный бегун получен! Выберите его в настройках"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máš dúhového bežca! Vyber ho v Nastaveniach"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dobil si mavričnega tekača! Izberi ga v Nastavitvah"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du fick regnbågslöparen! Välj den i Inställningar"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "வானவில் ஓட்டக்காரர் கிடைத்தார்! அமைப்புகளில் தேர்வு செய்யவும்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఇంద్రధనుస్సు రన్నర్ దొరికింది! సెట్టింగ్స్‌లో ఎంచుకోండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ได้ตัวละครสีรุ้งแล้ว! เลือกได้ในการตั้งค่า"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gökkuşağı koşucuyu kazandın! Ayarlardan seçebilirsin"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Райдужного бігуна отримано! Виберіть його в налаштуваннях"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قوس قزح دوڑاک مل گیا! سیٹنگز میں منتخب کریں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bạn đã nhận nhân vật cầu vồng! Chọn trong Cài đặt"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "获得彩虹角色！可在设置中选择"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "獲得彩虹角色！可在設定中選擇"
+          }
+        }
+      }
+    },
+    "ちがう友達5人と「みんなで遊ぶ」の部屋でいっしょに走るともらえる（%lld/5）": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "احصل عليه بالركض مع 5 أصدقاء مختلفين في غرف العب مع الآخرين (%lld/5)"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "একসাথে খেলোর রুমে ৫ জন আলাদা বন্ধুর সাথে দৌড়ালে পাবে (%lld/5)"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aconsegueix-lo corrent amb 5 amics diferents en sales de Jugar junts (%lld/5)"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Získáš ho, když si zaběháš s 5 různými kamarády v místnostech Hrát společně (%lld/5)"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Løb med 5 forskellige venner i Spil sammen-rum for at få den (%lld/5)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lauf mit 5 verschiedenen Freunden in Zusammen-spielen-Räumen, um sie zu bekommen (%lld/5)"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Τρέξε με 5 διαφορετικούς φίλους σε δωμάτια Παίξτε μαζί για να το πάρεις (%lld/5)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run with 5 different friends in Play Together rooms to get it (%lld/5)"
+          }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run with 5 different friends in Play Together rooms to get it (%lld/5)"
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run with 5 different friends in Play Together rooms to get it (%lld/5)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corre con 5 amigos distintos en salas de Jugar juntos para conseguirlo (%lld/5)"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corre con 5 amigos distintos en salas de Jugar juntos para conseguirlo (%lld/5)"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juokse 5 eri kaverin kanssa Pelaa yhdessä -huoneissa saadaksesi sen (%lld/5)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cours avec 5 amis différents dans des salons Jouer ensemble pour l'obtenir (%lld/5)"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cours avec 5 amis différents dans des salles Jouer ensemble pour l'obtenir (%lld/5)"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "સાથે રમો રૂમમાં 5 અલગ મિત્રો સાથે દોડો અને મેળવો (%lld/5)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רוצו עם 5 חברים שונים בחדרי משחק משותף כדי לקבל (%lld/5)"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "साथ में खेलें के रूम में 5 अलग दोस्तों के साथ दौड़ो और पाओ (%lld/5)"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trči s 5 različitih prijatelja u sobama Igraj zajedno i dobij je (%lld/5)"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuss 5 különböző baráttal Közös játék szobákban, hogy megkapd (%lld/5)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lari bareng 5 teman berbeda di ruang Main bareng untuk mendapatkannya (%lld/5)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corri con 5 amici diversi nelle stanze Gioca insieme per ottenerlo (%lld/5)"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಒಟ್ಟಿಗೆ ಆಡಿ ರೂಮ್‌ಗಳಲ್ಲಿ 5 ಬೇರೆ ಸ್ನೇಹಿತರ ಜೊತೆ ಓಡಿ ಪಡೆಯಿರಿ (%lld/5)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "같이 하기 방에서 서로 다른 친구 5명과 달리면 받을 수 있어요 (%lld/5)"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ഒരുമിച്ച് കളിക്കാം റൂമുകളിൽ 5 വ്യത്യസ്ത സുഹൃത്തുക്കൾക്കൊപ്പം ഓടിയാൽ കിട്ടും (%lld/5)"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सोबत खेळा रूममध्ये 5 वेगवेगळ्या मित्रांसोबत धावा आणि मिळवा (%lld/5)"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lari bersama 5 rakan berbeza dalam bilik Main bersama untuk mendapatkannya (%lld/5)"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Løp med 5 forskjellige venner i Spill sammen-rom for å få den (%lld/5)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ren met 5 verschillende vrienden in Samen spelen-kamers om hem te krijgen (%lld/5)"
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଏକାଠି ଖେଳନ୍ତୁ ରୁମରେ 5 ଜଣ ଭିନ୍ନ ସାଙ୍ଗ ସହ ଦୌଡ଼ି ପାଆନ୍ତୁ (%lld/5)"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਇਕੱਠੇ ਖੇਡੋ ਰੂਮਾਂ ਵਿੱਚ 5 ਵੱਖਰੇ ਦੋਸਤਾਂ ਨਾਲ ਦੌੜੋ ਤੇ ਪਾਓ (%lld/5)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pobiegnij z 5 różnymi znajomymi w pokojach Graj razem, aby go zdobyć (%lld/5)"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corra com 5 amigos diferentes em salas de Jogar juntos para ganhar (%lld/5)"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corre com 5 amigos diferentes em salas de Jogar em conjunto para o obter (%lld/5)"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aleargă cu 5 prieteni diferiți în camere Joacă împreună ca să-l primești (%lld/5)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пробегите с 5 разными друзьями в комнатах «Играть вместе», чтобы получить (%lld/5)"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Získaš ju, keď si zabeháš s 5 rôznymi kamarátmi v miestnostiach Hrať spolu (%lld/5)"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teci s 5 različnimi prijatelji v sobah Igraj skupaj in jo dobi (%lld/5)"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spring med 5 olika vänner i Spela tillsammans-rum för att få den (%lld/5)"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "சேர்ந்து விளையாடு அறைகளில் 5 வெவ்வேறு நண்பர்களுடன் ஓடினால் கிடைக்கும் (%lld/5)"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "కలిసి ఆడండి రూమ్‌లలో 5 వేర్వేరు స్నేహితులతో పరిగెడితే వస్తుంది (%lld/5)"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "วิ่งกับเพื่อน 5 คนที่ไม่ซ้ำกันในห้องเล่นด้วยกันเพื่อรับ (%lld/5)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Almak için Birlikte Oyna odalarında 5 farklı arkadaşınla koş (%lld/5)"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пробіжіть із 5 різними друзями в кімнатах «Грати разом», щоб отримати (%lld/5)"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ساتھ کھیلیں رومز میں 5 مختلف دوستوں کے ساتھ دوڑیں اور حاصل کریں (%lld/5)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chạy cùng 5 người bạn khác nhau trong phòng Chơi cùng để nhận (%lld/5)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "和5位不同的好友在“一起玩”的房间里跑一局即可获得 (%lld/5)"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "和5位不同的好友在「一起玩」的房間裡跑一局即可獲得 (%lld/5)"
+          }
+        }
+      }
+    },
+    "友達を招待して金・虹色のキャラをもらおう": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ادعُ أصدقاءك واحصل على العدّاء الذهبي وعدّاء قوس قزح"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "বন্ধুদের ডেকে সোনালি ও রংধনু দৌড়বিদ পাও"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Convida amics i aconsegueix corredors daurat i arc de Sant Martí"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pozvi kamarády a získej zlatého a duhového běžce"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inviter venner og få guld- og regnbueløbere"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lade Freunde ein: goldener & Regenbogen-Läufer"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Κάλεσε φίλους για χρυσό & ουράνιο τόξο δρομέα"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invite friends to get gold & rainbow runners"
+          }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invite friends to get gold & rainbow runners"
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invite friends to get gold & rainbow runners"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invita amigos y consigue corredores dorado y arcoíris"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invita amigos y consigue corredores dorado y arcoíris"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kutsu kavereita ja saat kulta- ja sateenkaarijuoksijan"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invite des amis : coureurs doré et arc-en-ciel"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invite des amis : coureurs doré et arc-en-ciel"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "મિત્રોને બોલાવો અને સોનેરી-મેઘધનુષી દોડવીર મેળવો"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הזמינו חברים וקבלו רץ זהוב ורץ קשת"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दोस्तों को बुलाओ, सुनहरा और इंद्रधनुषी धावक पाओ"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pozovi prijatelje i dobij zlatnog i dugina trkača"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hívd meg barátaidat: arany és szivárványos futó"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undang teman, dapatkan pelari emas & pelangi"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invita amici e ottieni i corridori d'oro e arcobaleno"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಸ್ನೇಹಿತರನ್ನು ಕರೆದು ಚಿನ್ನ ಮತ್ತು ಕಾಮನಬಿಲ್ಲು ಓಟಗಾರರನ್ನು ಪಡೆಯಿರಿ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "친구를 초대하고 금색·무지개 캐릭터를 받자"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "സുഹൃത്തുക്കളെ ക്ഷണിച്ച് സ്വർണ, മഴവിൽ ഓട്ടക്കാരെ നേടൂ"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मित्रांना बोलवा आणि सोनेरी व इंद्रधनुषी धावपटू मिळवा"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jemput rakan, dapatkan pelari emas & pelangi"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inviter venner og få gull- og regnbueløpere"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nodig vrienden uit voor de gouden en regenboogloper"
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ସାଙ୍ଗମାନଙ୍କୁ ଡାକି ସୁନାଲି ଓ ଇନ୍ଦ୍ରଧନୁ ଦୌଡ଼ାଳି ପାଆନ୍ତୁ"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਦੋਸਤਾਂ ਨੂੰ ਸੱਦੋ, ਸੁਨਹਿਰੀ ਤੇ ਸਤਰੰਗੀ ਦੌੜਾਕ ਪਾਓ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaproś znajomych i zdobądź złotego i tęczowego biegacza"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Convide amigos e ganhe corredores dourado e arco-íris"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Convida amigos e ganha corredores dourado e arco-íris"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invită prieteni și primești alergători auriu și curcubeu"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пригласите друзей — золотой и радужный бегуны"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pozvi kamarátov a získaj zlatého a dúhového bežca"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Povabi prijatelje in dobi zlatega in mavričnega tekača"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bjud in vänner och få guld- och regnbågslöpare"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "நண்பர்களை அழைத்து தங்கம், வானவில் ஓட்டக்காரர்களைப் பெறுங்கள்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "స్నేహితులను పిలిచి బంగారు, ఇంద్రధనుస్సు రన్నర్లను పొందండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ชวนเพื่อนเพื่อรับตัวละครสีทองและสีรุ้ง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arkadaşlarını davet et, altın ve gökkuşağı koşucuları kazan"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запросіть друзів — золотий і райдужний бігуни"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دوستوں کو بلائیں، سنہرا اور قوس قزح دوڑاک پائیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mời bạn bè để nhận nhân vật vàng và cầu vồng"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "邀请好友，领取金色和彩虹角色"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "邀請好友，領取金色和彩虹角色"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

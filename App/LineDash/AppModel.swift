@@ -39,7 +39,7 @@ final class AppModel {
         replayGen += 1
         let gen = replayGen
         replayTask = Task { @MainActor in
-            let url = try? await ReplayExporter.export(stage: st, label: stageName(st), pens: pens, skinHex: Skins.all[skin].hex) { [weak self] p in
+            let url = try? await ReplayExporter.export(stage: st, label: stageName(st), pens: pens, skinHex: Skins.all[skin].hex, rainbow: Skins.all[skin].rainbow) { [weak self] p in
                 if self?.replayGen == gen { self?.replayProgress = p }
             }
             guard gen == replayGen else { return }   // a newer export owns the progress now
@@ -50,7 +50,14 @@ final class AppModel {
     private var mpT0 = Date()
     /// the gold skin was just earned in a room race: the results card says so once
     var goldNew = false
-    var skin = Store.shared.skin { didSet { Store.shared.skin = skin; session.skinHex = Skins.all[skin].hex } }
+    var rainbowNew = false
+    /// the title's invite button opens settings with the next locked invite skin's explanation showing
+    var settingsInvite: Int? = nil
+    func openInvite() {
+        settingsInvite = Skins.all.indices.first { Skins.all[$0].invite && !Skins.unlocked($0) }
+        showSettings()
+    }
+    var skin = Store.shared.skin { didSet { Store.shared.skin = skin; session.skinHex = Skins.all[skin].hex; session.rainbow = Skins.all[skin].rainbow } }
     var vibration = Store.shared.vibration { didSet { Store.shared.vibration = vibration } }
     var soundOn: Bool = true
 
@@ -77,6 +84,7 @@ final class AppModel {
         let db = Store.shared.dayBest
         dayBest = db.day == Daily.key() ? db.m : 0
         session.skinHex = Skins.all[skin].hex
+        session.rainbow = Skins.all[skin].rainbow
         session.onFinish = { [weak self] s in self?.runEnded(s) }
         session.onMultiplayerEnd = { [weak self] win in self?.mpRunEnded(win) }
         session.onFrame = { [weak self] g in
@@ -96,7 +104,7 @@ final class AppModel {
     func showTitle() {
         if Multiplayer.shared.phase != .off { Multiplayer.shared.leave() }
         Battle.shared.cancel()
-        session.multiplayer = false; mpBanner = nil; goldNew = false
+        session.multiplayer = false; mpBanner = nil; goldNew = false; rainbowNew = false
         if !session.isDemo { session.startDemo() }
         AudioEngine.shared.bgm(.title); AudioEngine.shared.duck(false); AudioEngine.shared.draw(false)
         screen = .title
@@ -220,6 +228,11 @@ final class AppModel {
     private func mpBeginRace() {
         result = nil
         if !Store.shared.goldSkin && Multiplayer.shared.playerCount >= 2 { Store.shared.goldSkin = true; goldNew = true }
+        let hadRainbow = Store.shared.rainbowSkin
+        var ids = Store.shared.friendIDs
+        for id in Multiplayer.shared.peers.keys where !ids.contains(id) { ids.append(id) }
+        if ids.count != Store.shared.friendIDs.count { Store.shared.friendIDs = Array(ids.prefix(50)) }
+        if !hadRainbow && Store.shared.rainbowSkin { rainbowNew = true }
         session.multiplayer = true
         session.start(.course(Multiplayer.shared.stage))
         session.lockForCountdown()

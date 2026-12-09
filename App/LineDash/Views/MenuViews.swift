@@ -65,6 +65,18 @@ struct TitleView: View {
                 .frame(maxWidth: .infinity)
                 .background(RoundedRectangle(cornerRadius: 8).fill(.white))
                 .padding(.top, landscape ? 6 : 12)
+            if !Store.shared.rainbowSkin {
+                Button { tap(); model.openInvite() } label: {
+                    HStack(spacing: 6) {
+                        Circle().fill(Color(hex: 0xc9a227)).frame(width: 12, height: 12).overlay(Circle().stroke(Theme.pencil, lineWidth: 1.5))
+                        Circle().fill(AngularGradient(colors: [.red, .orange, .yellow, .green, .blue, .purple, .red], center: .center))
+                            .frame(width: 12, height: 12).overlay(Circle().stroke(Theme.pencil, lineWidth: 1.5))
+                        Text("友達を招待して金・虹色のキャラをもらおう").lineLimit(1).minimumScaleFactor(0.6)
+                    }
+                }
+                .pencil(.plain, height: landscape ? 34 : 40, font: landscape ? 12 : 14, shadow: 3)
+                .padding(.top, landscape ? 6 : 10)
+            }
         }
     }
     private func tap() { AudioEngine.shared.se(.button, vol: 0.45) }
@@ -298,7 +310,7 @@ struct EndlessView: View {
 @MainActor
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
-    @State private var showInvite = false
+    @State private var invite: Int? = nil
     var body: some View {
         @Bindable var m = model
         CenteredScroll {
@@ -307,14 +319,21 @@ struct SettingsView: View {
                 Text("キャラの色").font(Theme.font(14, black: false)).foregroundStyle(Theme.sub).padding(.top, 10)
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 8) {
                     ForEach(Skins.all.indices, id: \.self) { i in
-                        let locked = Skins.all[i].invite && !Store.shared.goldSkin
+                        let locked = !Skins.unlocked(i)
                         Button {
                             AudioEngine.shared.se(.button, vol: 0.45)
-                            if locked { showInvite.toggle() } else { m.skin = i }
+                            if locked { invite = invite == i ? nil : i } else { m.skin = i }
                         } label: {
                             HStack(spacing: 6) {
-                                Circle().fill(Skins.all[i].hex.map { Color(hex: $0) } ?? Theme.pencil).frame(width: 14, height: 14)
-                                    .overlay(Circle().stroke(Theme.pencil, lineWidth: 2))
+                                Group {
+                                    if Skins.all[i].rainbow {
+                                        Circle().fill(AngularGradient(colors: [.red, .orange, .yellow, .green, .blue, .purple, .red], center: .center))
+                                    } else {
+                                        Circle().fill(Skins.all[i].hex.map { Color(hex: $0) } ?? Theme.pencil)
+                                    }
+                                }
+                                .frame(width: 14, height: 14)
+                                .overlay(Circle().stroke(Theme.pencil, lineWidth: 2))
                                 Text(LocalizedStringKey(Skins.all[i].name))
                                 if locked { LockIcon().frame(width: 12, height: 14) }
                             }
@@ -324,9 +343,15 @@ struct SettingsView: View {
                     }
                 }
                 .padding(.top, 6)
-                if showInvite && !Store.shared.goldSkin {
-                    Text("友達と「みんなで遊ぶ」の部屋でいっしょに走るともらえる")
-                        .font(Theme.font(14, black: false)).foregroundStyle(Theme.sub).padding(.top, 8)
+                if let i = invite, !Skins.unlocked(i) {
+                    Group {
+                        if Skins.all[i].rainbow {
+                            Text("ちがう友達5人と「みんなで遊ぶ」の部屋でいっしょに走るともらえる（\(Store.shared.friendIDs.count)/5）")
+                        } else {
+                            Text("友達と「みんなで遊ぶ」の部屋でいっしょに走るともらえる")
+                        }
+                    }
+                    .font(Theme.font(14, black: false)).foregroundStyle(Theme.sub).padding(.top, 8)
                     ShareLink(item: Skins.appURL, message: Text("なぞってランでいっしょに遊ぼう！")) { Text("友達を招待") }
                         .pencil(.yellow, height: 44, font: 15).padding(.top, 6)
                     Button("みんなで遊ぶへ") { AudioEngine.shared.se(.button, vol: 0.45); model.openMultiplayer() }
@@ -347,6 +372,7 @@ struct SettingsView: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .safeAreaPadding(.vertical, 20)
+        .onAppear { if let k = model.settingsInvite { invite = k; model.settingsInvite = nil } }
     }
 }
 

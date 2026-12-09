@@ -35,7 +35,7 @@ final class Store {
         set { d.set(newValue.day, forKey: "ld3-day-k"); d.set(newValue.m, forKey: "ld3-day-m") }
     }
     var skin: Int {
-        get { let v = d.integer(forKey: "ld3-skin"); return Skins.all.indices.contains(v) && (!Skins.all[v].invite || goldSkin) ? v : 0 }
+        get { let v = d.integer(forKey: "ld3-skin"); return Skins.all.indices.contains(v) && Skins.unlocked(v) ? v : 0 }
         set { d.set(newValue, forKey: "ld3-skin") }
     }
     /// the invite reward: got by running one race in a "みんなで遊ぶ" room with someone else
@@ -43,6 +43,12 @@ final class Store {
         get { d.bool(forKey: "ld3-gold") }
         set { d.set(newValue, forKey: "ld3-gold") }
     }
+    /// Game Center players I've run a room race with (5 different ones unlock the rainbow skin)
+    var friendIDs: [String] {
+        get { d.stringArray(forKey: "ld3-friends") ?? [] }
+        set { d.set(newValue, forKey: "ld3-friends") }
+    }
+    var rainbowSkin: Bool { friendIDs.count >= Skins.rainbowFriends }
     /// first-time clears at which we ask for an App Store rating (Apple shows it at most 3 times a year)
     var reviewAsked: [Int] {
         get { d.array(forKey: "ld3-review") as? [Int] ?? [] }
@@ -60,13 +66,27 @@ final class Store {
 
 /// Runner colours (settings). `family` is used to skip the same colour family for other players in multiplayer.
 enum Skins {
-    struct Skin { let name: String; let hex: UInt32?; let family: String; var invite = false }
+    struct Skin { let name: String; let hex: UInt32?; let family: String; var invite = false; var rainbow = false }
     static let all: [Skin] = [
         Skin(name: "くろ", hex: nil, family: "black"), Skin(name: "あお", hex: 0x2563eb, family: "blue"),
         Skin(name: "みどり", hex: 0x15803d, family: "green"), Skin(name: "むらさき", hex: 0x7c3aed, family: "purple"),
         Skin(name: "オレンジ", hex: 0xea580c, family: "orange"), Skin(name: "ピンク", hex: 0xdb2777, family: "pink"),
         Skin(name: "きん", hex: 0xc9a227, family: "orange", invite: true),
+        Skin(name: "にじ", hex: 0xe3342f, family: "rainbow", invite: true, rainbow: true),
     ]
+    static let rainbowFriends = 5
+    static func unlocked(_ i: Int) -> Bool {
+        let k = all[i]
+        if k.rainbow { return Store.shared.rainbowSkin }
+        return !k.invite || Store.shared.goldSkin
+    }
+    /// the rainbow skin's colour at time t (one lap of the hues every 2.5 s)
+    static func rainbowHex(_ t: Double) -> UInt32 {
+        let h = (t / 2.5).truncatingRemainder(dividingBy: 1) * 6, s = 0.85, v = 0.92
+        let i = Int(h) % 6, f = h - Double(Int(h)), p = v * (1 - s), q = v * (1 - s * f), u = v * (1 - s * (1 - f))
+        let (r, g, b): (Double, Double, Double) = [(v, u, p), (q, v, p), (p, v, u), (p, q, v), (u, p, v), (v, p, q)][i]
+        return UInt32(r * 255) << 16 | UInt32(g * 255) << 8 | UInt32(b * 255)
+    }
     static let appURL = URL(string: "https://apps.apple.com/app/id6840343445")!
 }
 

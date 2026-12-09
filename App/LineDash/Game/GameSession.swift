@@ -92,6 +92,8 @@ final class GameSession {
     var replayable: Bool { if case .course = mode { return !revived && !multiplayer && g.over?.win == true }; return false }
     var calm: Bool { UIAccessibility.isReduceMotionEnabled }
     var skinHex: UInt32? = nil
+    /// the rainbow skin: skinHex follows the hue wheel every frame
+    var rainbow = false
 
     init() {
         g = Game(.stage(0))
@@ -248,6 +250,7 @@ final class GameSession {
     func tick(_ t: TimeInterval) {
         if let p = prev, t <= p { return }   // the same display frame drawn twice: don't advance anything
         now = t
+        if rainbow { skinHex = Skins.rainbowHex(t) }
         let dt = min(0.05, t - (prev ?? t)); prev = t
         if isBattle && phase != .demo && !battleOver {
             if battleWaiting && phase != .run { battleExtra += dt * 60 }

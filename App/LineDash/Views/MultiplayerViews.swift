@@ -47,6 +47,10 @@ struct MPLobbyView: View {
                 CardHeader(title: String(localized: "部屋")) { model.showTitle() }
                 Text("部屋コード").font(Theme.font(14, black: false)).foregroundStyle(Theme.sub).padding(.top, 6)
                 Text(mp.code).font(Theme.font(44)).kerning(8).monospacedDigit().foregroundStyle(Theme.pencil)
+                if mp.phase != .off {
+                    ShareLink(item: Skins.appURL, message: Text("なぞってランでいっしょに遊ぼう！ 部屋コード \(mp.code)")) { Text("友達を招待") }
+                        .pencil(.plain, height: 44, font: 15).padding(.top, 4)
+                }
                 if mp.phase == .off {
                     Text(mp.message ?? String(localized: "つながらなかった。もう一度ためしてください"))
                         .font(Theme.font(15, black: false)).foregroundStyle(Theme.red).padding(.top, 6)
@@ -99,6 +103,9 @@ struct MPResultsView: View {
                             .font(Theme.font(16)).monospacedDigit()
                     }
                     .font(Theme.font(16, black: false)).foregroundStyle(r.me ? Theme.red : Theme.pencil).padding(.top, 6)
+                }
+                if model.goldNew {
+                    Text("金色のキャラをゲット！ 設定で選べる").font(Theme.font(15)).foregroundStyle(Color(hex: 0xa8841a)).padding(.top, 10)
                 }
                 if mp.isHost {
                     Button("もう一回") { AudioEngine.shared.se(.button, vol: 0.45); mp.hostStart() }.pencil(.yellow).padding(.top, 12)

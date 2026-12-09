@@ -35,8 +35,18 @@ final class Store {
         set { d.set(newValue.day, forKey: "ld3-day-k"); d.set(newValue.m, forKey: "ld3-day-m") }
     }
     var skin: Int {
-        get { let v = d.integer(forKey: "ld3-skin"); return Skins.all.indices.contains(v) ? v : 0 }
+        get { let v = d.integer(forKey: "ld3-skin"); return Skins.all.indices.contains(v) && (!Skins.all[v].invite || goldSkin) ? v : 0 }
         set { d.set(newValue, forKey: "ld3-skin") }
+    }
+    /// the invite reward: got by running one race in a "みんなで遊ぶ" room with someone else
+    var goldSkin: Bool {
+        get { d.bool(forKey: "ld3-gold") }
+        set { d.set(newValue, forKey: "ld3-gold") }
+    }
+    /// first-time clears at which we ask for an App Store rating (Apple shows it at most 3 times a year)
+    var reviewAsked: [Int] {
+        get { d.array(forKey: "ld3-review") as? [Int] ?? [] }
+        set { d.set(newValue, forKey: "ld3-review") }
     }
     var vibration: Bool {
         get { d.object(forKey: "ld3-vib") as? Bool ?? true }
@@ -50,12 +60,14 @@ final class Store {
 
 /// Runner colours (settings). `family` is used to skip the same colour family for other players in multiplayer.
 enum Skins {
-    struct Skin { let name: String; let hex: UInt32?; let family: String }
+    struct Skin { let name: String; let hex: UInt32?; let family: String; var invite = false }
     static let all: [Skin] = [
         Skin(name: "くろ", hex: nil, family: "black"), Skin(name: "あお", hex: 0x2563eb, family: "blue"),
         Skin(name: "みどり", hex: 0x15803d, family: "green"), Skin(name: "むらさき", hex: 0x7c3aed, family: "purple"),
         Skin(name: "オレンジ", hex: 0xea580c, family: "orange"), Skin(name: "ピンク", hex: 0xdb2777, family: "pink"),
+        Skin(name: "きん", hex: 0xc9a227, family: "orange", invite: true),
     ]
+    static let appURL = URL(string: "https://apps.apple.com/app/id6840343445")!
 }
 
 /// The endless course changes every day at 5:00 JST (= 20:00 UTC): yyyymmdd of (now + 4 h) in UTC.

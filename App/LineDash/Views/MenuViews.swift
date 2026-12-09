@@ -298,6 +298,7 @@ struct EndlessView: View {
 @MainActor
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
+    @State private var showInvite = false
     var body: some View {
         @Bindable var m = model
         CenteredScroll {
@@ -306,19 +307,31 @@ struct SettingsView: View {
                 Text("キャラの色").font(Theme.font(14, black: false)).foregroundStyle(Theme.sub).padding(.top, 10)
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 8) {
                     ForEach(Skins.all.indices, id: \.self) { i in
+                        let locked = Skins.all[i].invite && !Store.shared.goldSkin
                         Button {
-                            AudioEngine.shared.se(.button, vol: 0.45); m.skin = i
+                            AudioEngine.shared.se(.button, vol: 0.45)
+                            if locked { showInvite.toggle() } else { m.skin = i }
                         } label: {
                             HStack(spacing: 6) {
                                 Circle().fill(Skins.all[i].hex.map { Color(hex: $0) } ?? Theme.pencil).frame(width: 14, height: 14)
                                     .overlay(Circle().stroke(Theme.pencil, lineWidth: 2))
                                 Text(LocalizedStringKey(Skins.all[i].name))
+                                if locked { LockIcon().frame(width: 12, height: 14) }
                             }
+                            .opacity(locked ? 0.5 : 1)
                         }
                         .pencil(i == model.skin ? .yellow : .plain, height: 44, font: 13)
                     }
                 }
                 .padding(.top, 6)
+                if showInvite && !Store.shared.goldSkin {
+                    Text("友達と「みんなで遊ぶ」の部屋でいっしょに走るともらえる")
+                        .font(Theme.font(14, black: false)).foregroundStyle(Theme.sub).padding(.top, 8)
+                    ShareLink(item: Skins.appURL, message: Text("なぞってランでいっしょに遊ぼう！")) { Text("友達を招待") }
+                        .pencil(.yellow, height: 44, font: 15).padding(.top, 6)
+                    Button("みんなで遊ぶへ") { AudioEngine.shared.se(.button, vol: 0.45); model.openMultiplayer() }
+                        .pencil(.plain, height: 44, font: 15).padding(.top, 4)
+                }
                 Text("振動").font(Theme.font(14, black: false)).foregroundStyle(Theme.sub).padding(.top, 14)
                 HStack(spacing: 8) {
                     Button("オン") { AudioEngine.shared.se(.button, vol: 0.45); m.vibration = true; Haptics.play(.test) }.pencil(model.vibration ? .yellow : .plain, height: 44, font: 13)
@@ -334,5 +347,21 @@ struct SettingsView: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .safeAreaPadding(.vertical, 20)
+    }
+}
+
+/// A small padlock drawn with lines (the locked gold skin).
+struct LockIcon: View {
+    var body: some View {
+        Canvas { ctx, size in
+            let w = size.width, h = size.height
+            var shackle = Path()
+            shackle.move(to: CGPoint(x: w * 0.22, y: h * 0.5))
+            shackle.addLine(to: CGPoint(x: w * 0.22, y: h * 0.32))
+            shackle.addArc(center: CGPoint(x: w / 2, y: h * 0.32), radius: w * 0.28, startAngle: .degrees(180), endAngle: .degrees(0), clockwise: false)
+            shackle.addLine(to: CGPoint(x: w * 0.78, y: h * 0.5))
+            ctx.stroke(shackle, with: .color(Theme.pencil), lineWidth: 1.8)
+            ctx.fill(Path(roundedRect: CGRect(x: 0, y: h * 0.48, width: w, height: h * 0.52), cornerRadius: 2), with: .color(Theme.pencil))
+        }
     }
 }

@@ -1,5 +1,6 @@
 import SwiftUI
 import Observation
+import StoreKit
 import LineDashCore
 
 /// Which card is on top of the game canvas, plus progress bookkeeping (cleared / assist / bests) after a run.
@@ -47,6 +48,8 @@ final class AppModel {
         }
     }
     private var mpT0 = Date()
+    /// the gold skin was just earned in a room race: the results card says so once
+    var goldNew = false
     var skin = Store.shared.skin { didSet { Store.shared.skin = skin; session.skinHex = Skins.all[skin].hex } }
     var vibration = Store.shared.vibration { didSet { Store.shared.vibration = vibration } }
     var soundOn: Bool = true
@@ -93,7 +96,7 @@ final class AppModel {
     func showTitle() {
         if Multiplayer.shared.phase != .off { Multiplayer.shared.leave() }
         Battle.shared.cancel()
-        session.multiplayer = false; mpBanner = nil
+        session.multiplayer = false; mpBanner = nil; goldNew = false
         if !session.isDemo { session.startDemo() }
         AudioEngine.shared.bgm(.title); AudioEngine.shared.duck(false); AudioEngine.shared.draw(false)
         screen = .title
@@ -216,6 +219,7 @@ final class AppModel {
     }
     private func mpBeginRace() {
         result = nil
+        if !Store.shared.goldSkin && Multiplayer.shared.playerCount >= 2 { Store.shared.goldSkin = true; goldNew = true }
         session.multiplayer = true
         session.start(.course(Multiplayer.shared.stage))
         session.lockForCountdown()
@@ -336,6 +340,18 @@ final class AppModel {
     }
     var clearedCount: Int { cleared.keys.filter { $0 < Self.NC }.count }
 
+    /// Asks for an App Store rating the first time 5 / 15 / 30 main stages are cleared (no reward attached, per the guidelines).
+    private func askReviewIfMilestone() {
+        let n = clearedCount
+        guard [5, 15, 30].contains(n), !Store.shared.reviewAsked.contains(n) else { return }
+        Store.shared.reviewAsked.append(n)
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 1_200_000_000)
+            guard let scene = UIApplication.shared.connectedScenes.first(where: { $0.activationState == .foregroundActive }) as? UIWindowScene else { return }
+            AppStore.requestReview(in: scene)
+        }
+    }
+
     private func runEnded(_ s: GameSession) {
         guard let o = s.g.over else { return }
         if let st = s.stageIndex {
@@ -362,6 +378,7 @@ final class AppModel {
                 Store.shared.cleared = cleared; Store.shared.assist = assist
                 if fails[st] != nil { fails[st] = nil; Store.shared.fails = fails }
                 if skipped.remove(st) != nil { Store.shared.skipped = skipped }
+                if !s.revived { askReviewIfMilestone() }
                 if st + 1 < Self.NALL && unlocked(st + 1) {
                     if st + 1 != Self.NC { hasNext = true } else { sub += "\n" + String(localized: "全ステージクリア！") }
                 } else if st + 1 >= Self.NALL { sub += "\n" + String(localized: "EX全部クリア！") }

@@ -50517,298 +50517,6 @@
         }
       }
     },
-    "ちがう友達5人と「みんなで遊ぶ」の部屋でいっしょに走るともらえる（%lld/5）": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "احصل عليه بالركض مع 5 أصدقاء مختلفين في غرف العب مع الآخرين (%lld/5)"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "একসাথে খেলোর রুমে ৫ জন আলাদা বন্ধুর সাথে দৌড়ালে পাবে (%lld/5)"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aconsegueix-lo corrent amb 5 amics diferents en sales de Jugar junts (%lld/5)"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Získáš ho, když si zaběháš s 5 různými kamarády v místnostech Hrát společně (%lld/5)"
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Løb med 5 forskellige venner i Spil sammen-rum for at få den (%lld/5)"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lauf mit 5 verschiedenen Freunden in Zusammen-spielen-Räumen, um sie zu bekommen (%lld/5)"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Τρέξε με 5 διαφορετικούς φίλους σε δωμάτια Παίξτε μαζί για να το πάρεις (%lld/5)"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Run with 5 different friends in Play Together rooms to get it (%lld/5)"
-          }
-        },
-        "en-AU": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Run with 5 different friends in Play Together rooms to get it (%lld/5)"
-          }
-        },
-        "en-GB": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Run with 5 different friends in Play Together rooms to get it (%lld/5)"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Corre con 5 amigos distintos en salas de Jugar juntos para conseguirlo (%lld/5)"
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Corre con 5 amigos distintos en salas de Jugar juntos para conseguirlo (%lld/5)"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Juokse 5 eri kaverin kanssa Pelaa yhdessä -huoneissa saadaksesi sen (%lld/5)"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cours avec 5 amis différents dans des salons Jouer ensemble pour l'obtenir (%lld/5)"
-          }
-        },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cours avec 5 amis différents dans des salles Jouer ensemble pour l'obtenir (%lld/5)"
-          }
-        },
-        "gu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "સાથે રમો રૂમમાં 5 અલગ મિત્રો સાથે દોડો અને મેળવો (%lld/5)"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "רוצו עם 5 חברים שונים בחדרי משחק משותף כדי לקבל (%lld/5)"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "साथ में खेलें के रूम में 5 अलग दोस्तों के साथ दौड़ो और पाओ (%lld/5)"
-          }
-        },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trči s 5 različitih prijatelja u sobama Igraj zajedno i dobij je (%lld/5)"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fuss 5 különböző baráttal Közös játék szobákban, hogy megkapd (%lld/5)"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lari bareng 5 teman berbeda di ruang Main bareng untuk mendapatkannya (%lld/5)"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Corri con 5 amici diversi nelle stanze Gioca insieme per ottenerlo (%lld/5)"
-          }
-        },
-        "kn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ಒಟ್ಟಿಗೆ ಆಡಿ ರೂಮ್‌ಗಳಲ್ಲಿ 5 ಬೇರೆ ಸ್ನೇಹಿತರ ಜೊತೆ ಓಡಿ ಪಡೆಯಿರಿ (%lld/5)"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "같이 하기 방에서 서로 다른 친구 5명과 달리면 받을 수 있어요 (%lld/5)"
-          }
-        },
-        "ml": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ഒരുമിച്ച് കളിക്കാം റൂമുകളിൽ 5 വ്യത്യസ്ത സുഹൃത്തുക്കൾക്കൊപ്പം ഓടിയാൽ കിട്ടും (%lld/5)"
-          }
-        },
-        "mr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "सोबत खेळा रूममध्ये 5 वेगवेगळ्या मित्रांसोबत धावा आणि मिळवा (%lld/5)"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lari bersama 5 rakan berbeza dalam bilik Main bersama untuk mendapatkannya (%lld/5)"
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Løp med 5 forskjellige venner i Spill sammen-rom for å få den (%lld/5)"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ren met 5 verschillende vrienden in Samen spelen-kamers om hem te krijgen (%lld/5)"
-          }
-        },
-        "or": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ଏକାଠି ଖେଳନ୍ତୁ ରୁମରେ 5 ଜଣ ଭିନ୍ନ ସାଙ୍ଗ ସହ ଦୌଡ଼ି ପାଆନ୍ତୁ (%lld/5)"
-          }
-        },
-        "pa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ਇਕੱਠੇ ਖੇਡੋ ਰੂਮਾਂ ਵਿੱਚ 5 ਵੱਖਰੇ ਦੋਸਤਾਂ ਨਾਲ ਦੌੜੋ ਤੇ ਪਾਓ (%lld/5)"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pobiegnij z 5 różnymi znajomymi w pokojach Graj razem, aby go zdobyć (%lld/5)"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Corra com 5 amigos diferentes em salas de Jogar juntos para ganhar (%lld/5)"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Corre com 5 amigos diferentes em salas de Jogar em conjunto para o obter (%lld/5)"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aleargă cu 5 prieteni diferiți în camere Joacă împreună ca să-l primești (%lld/5)"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Пробегите с 5 разными друзьями в комнатах «Играть вместе», чтобы получить (%lld/5)"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Získaš ju, keď si zabeháš s 5 rôznymi kamarátmi v miestnostiach Hrať spolu (%lld/5)"
-          }
-        },
-        "sl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Teci s 5 različnimi prijatelji v sobah Igraj skupaj in jo dobi (%lld/5)"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spring med 5 olika vänner i Spela tillsammans-rum för att få den (%lld/5)"
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "சேர்ந்து விளையாடு அறைகளில் 5 வெவ்வேறு நண்பர்களுடன் ஓடினால் கிடைக்கும் (%lld/5)"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "కలిసి ఆడండి రూమ్‌లలో 5 వేర్వేరు స్నేహితులతో పరిగెడితే వస్తుంది (%lld/5)"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "วิ่งกับเพื่อน 5 คนที่ไม่ซ้ำกันในห้องเล่นด้วยกันเพื่อรับ (%lld/5)"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Almak için Birlikte Oyna odalarında 5 farklı arkadaşınla koş (%lld/5)"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Пробіжіть із 5 різними друзями в кімнатах «Грати разом», щоб отримати (%lld/5)"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ساتھ کھیلیں رومز میں 5 مختلف دوستوں کے ساتھ دوڑیں اور حاصل کریں (%lld/5)"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chạy cùng 5 người bạn khác nhau trong phòng Chơi cùng để nhận (%lld/5)"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "和5位不同的好友在“一起玩”的房间里跑一局即可获得 (%lld/5)"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "和5位不同的好友在「一起玩」的房間裡跑一局即可獲得 (%lld/5)"
-          }
-        }
-      }
-    },
     "友達を招待して金・虹色のキャラをもらおう": {
       "localizations": {
         "ar": {
@@ -51097,6 +50805,298 @@
           "stringUnit": {
             "state": "translated",
             "value": "邀請好友，領取金色和彩虹角色"
+          }
+        }
+      }
+    },
+    "友達5人と「みんなで遊ぶ」の部屋でいっしょに走るともらえる（%lld/5）": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "احصل عليه بالركض مع 5 أصدقاء في غرف العب مع الآخرين (%lld/5)"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "একসাথে খেলোর রুমে ৫ জন বন্ধুর সাথে দৌড়ালে পাবে (%lld/5)"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aconsegueix-lo corrent amb 5 amics en sales de Jugar junts (%lld/5)"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Získáš ho, když si zaběháš s 5 kamarády v místnostech Hrát společně (%lld/5)"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Løb med 5 venner i Spil sammen-rum for at få den (%lld/5)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lauf mit 5 Freunden in Zusammen-spielen-Räumen, um sie zu bekommen (%lld/5)"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Τρέξε με 5 φίλους σε δωμάτια Παίξτε μαζί για να το πάρεις (%lld/5)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run with 5 friends in Play Together rooms to get it (%lld/5)"
+          }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run with 5 friends in Play Together rooms to get it (%lld/5)"
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run with 5 friends in Play Together rooms to get it (%lld/5)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corre con 5 amigos en salas de Jugar juntos para conseguirlo (%lld/5)"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corre con 5 amigos en salas de Jugar juntos para conseguirlo (%lld/5)"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juokse 5 kaverin kanssa Pelaa yhdessä -huoneissa saadaksesi sen (%lld/5)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cours avec 5 amis dans des salons Jouer ensemble pour l'obtenir (%lld/5)"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cours avec 5 amis dans des salles Jouer ensemble pour l'obtenir (%lld/5)"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "સાથે રમો રૂમમાં 5 મિત્રો સાથે દોડો અને મેળવો (%lld/5)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רוצו עם 5 חברים בחדרי משחק משותף כדי לקבל (%lld/5)"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "साथ में खेलें के रूम में 5 दोस्तों के साथ दौड़ो और पाओ (%lld/5)"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trči s 5 prijatelja u sobama Igraj zajedno i dobij je (%lld/5)"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuss 5 baráttal Közös játék szobákban, hogy megkapd (%lld/5)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lari bareng 5 teman di ruang Main bareng untuk mendapatkannya (%lld/5)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corri con 5 amici nelle stanze Gioca insieme per ottenerlo (%lld/5)"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಒಟ್ಟಿಗೆ ಆಡಿ ರೂಮ್‌ಗಳಲ್ಲಿ 5 ಸ್ನೇಹಿತರ ಜೊತೆ ಓಡಿ ಪಡೆಯಿರಿ (%lld/5)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "같이 하기 방에서 친구 5명과 달리면 받을 수 있어요 (%lld/5)"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ഒരുമിച്ച് കളിക്കാം റൂമുകളിൽ 5 സുഹൃത്തുക്കൾക്കൊപ്പം ഓടിയാൽ കിട്ടും (%lld/5)"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सोबत खेळा रूममध्ये 5 मित्रांसोबत धावा आणि मिळवा (%lld/5)"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lari bersama 5 rakan dalam bilik Main bersama untuk mendapatkannya (%lld/5)"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Løp med 5 venner i Spill sammen-rom for å få den (%lld/5)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ren met 5 vrienden in Samen spelen-kamers om hem te krijgen (%lld/5)"
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଏକାଠି ଖେଳନ୍ତୁ ରୁମରେ 5 ଜଣ ସାଙ୍ଗ ସହ ଦୌଡ଼ି ପାଆନ୍ତୁ (%lld/5)"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਇਕੱਠੇ ਖੇਡੋ ਰੂਮਾਂ ਵਿੱਚ 5 ਦੋਸਤਾਂ ਨਾਲ ਦੌੜੋ ਤੇ ਪਾਓ (%lld/5)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pobiegnij z 5 znajomymi w pokojach Graj razem, aby go zdobyć (%lld/5)"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corra com 5 amigos em salas de Jogar juntos para ganhar (%lld/5)"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corre com 5 amigos em salas de Jogar em conjunto para o obter (%lld/5)"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aleargă cu 5 prieteni în camere Joacă împreună ca să-l primești (%lld/5)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пробегите с 5 друзьями в комнатах «Играть вместе», чтобы получить (%lld/5)"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Získaš ju, keď si zabeháš s 5 kamarátmi v miestnostiach Hrať spolu (%lld/5)"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teci s 5 prijatelji v sobah Igraj skupaj in jo dobi (%lld/5)"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spring med 5 vänner i Spela tillsammans-rum för att få den (%lld/5)"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "சேர்ந்து விளையாடு அறைகளில் 5 நண்பர்களுடன் ஓடினால் கிடைக்கும் (%lld/5)"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "కలిసి ఆడండి రూమ్‌లలో 5 స్నేహితులతో పరిగెడితే వస్తుంది (%lld/5)"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "วิ่งกับเพื่อน 5 คนในห้องเล่นด้วยกันเพื่อรับ (%lld/5)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Almak için Birlikte Oyna odalarında 5 arkadaşınla koş (%lld/5)"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пробіжіть із 5 друзями в кімнатах «Грати разом», щоб отримати (%lld/5)"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ساتھ کھیلیں رومز میں 5 دوستوں کے ساتھ دوڑیں اور حاصل کریں (%lld/5)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chạy cùng 5 người bạn trong phòng Chơi cùng để nhận (%lld/5)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "和5位好友在“一起玩”的房间里跑一局即可获得 (%lld/5)"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "和5位好友在「一起玩」的房間裡跑一局即可獲得 (%lld/5)"
           }
         }
       }

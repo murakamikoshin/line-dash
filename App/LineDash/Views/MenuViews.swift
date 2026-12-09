@@ -346,7 +346,7 @@ struct SettingsView: View {
                 if let i = invite, !Skins.unlocked(i) {
                     Group {
                         if Skins.all[i].rainbow {
-                            Text("ちがう友達5人と「みんなで遊ぶ」の部屋でいっしょに走るともらえる（\(Store.shared.friendIDs.count)/5）")
+                            Text("友達5人と「みんなで遊ぶ」の部屋でいっしょに走るともらえる（\(Store.shared.friendIDs.count)/5）")
                         } else {
                             Text("友達と「みんなで遊ぶ」の部屋でいっしょに走るともらえる")
                         }

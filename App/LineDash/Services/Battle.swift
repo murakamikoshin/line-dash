@@ -253,15 +253,25 @@ final class Battle {
 
 enum BattleBots {
     /// nicknames for the CPU runners (the same course and seat always gets the same one)
+    /// a mixed crowd: plain names, game handles, jokes, food, people from abroad. Keep the count >= 100 and not a multiple of 41.
     static let names: [String] = [
-        "たける", "ゆうき", "Sora", "kei_23", "みかん", "Ryo", "はると", "まこ", "Yuna", "そうた", "Hina", "りく", "あおい", "Kaito",
-        "ねこまる", "Mio", "たっくん", "Leo", "さくら", "Ren", "こはる", "Taiga", "ゆず", "nao", "しゅん", "Aki", "もち", "Haru",
-        "かな", "Jin", "ひなた", "Riku_7", "つばさ", "Emma", "ぽんず", "Yuto", "りん", "Kai", "ちひろ", "Noa", "そら豆", "Shun",
-        "あやか", "Ken", "わたる", "Rina", "こうき", "Max", "なぎさ", "Tomo", "いちご", "Ash", "だいち", "Saki", "ゆい", "Ray",
-        "けんた", "Mei", "ほのか", "Toma", "しおん", "Alex", "まさと", "Yui", "らいと", "Nana", "えま", "Sho", "ゆうと", "Lily",
-        "たいち", "Mana", "こころ", "Sam", "はやと", "Ami", "きなこ", "Dan", "みずき", "Kou", "あんず", "Mika", "れお", "Tsubasa",
-        "せな", "Hiro", "わかな", "Yusei", "ふうか", "Ryu", "しんじ", "Eri", "くるみ", "Gin", "たくみ", "Nao_x", "みゆ", "Kyo",
-        "ゆうま", "Rui", "あかり", "Teru", "そうま", "Moe", "おもち", "Jun", "かいと", "Ema", "ひろき", "Yu",
+        "たける", "ゆうき", "Sora", "kei_23", "みかん", "はると", "Yuna", "そうた", "りく", "あおい", "ねこまる", "さくら", "こはる", "ゆず", "しゅん", "もち", "ひなた",
+        "つばさ", "ぽんず", "りん", "ちひろ", "そら豆", "いちご", "だいち", "ほのか", "しおん", "きなこ", "あんず", "くるみ", "おもち", "かいと", "みゆ", "線引き職人",
+        "インク切れ常習犯", "ゴール前で死ぬ人", "棒人間の母", "なぞり屋さん", "指が太い", "画伯", "消える線きらい", "黄緑のインク", "坂道マスター", "トゲ恐怖症", "落下のプロ", "今日も谷へ",
+        "自転車通勤", "ホッピング民", "重力に負けた", "低重力おじさん", "暗闇でも見える", "氷の上で滑る人", "一筆書き勢", "初見です", "練習中", "あと1mだった", "3位以内目標", "本気出す",
+        "寝る前に1回", "通勤中プレイ", "授業中ではない", "昼休み勢", "深夜テンション", "おにぎり大臣", "からあげ定食", "ねぎま", "塩むすび", "プリン食べたい", "たこさん", "茶碗蒸し", "冷やし中華",
+        "味噌汁係", "メロンパン部", "ぴえん", "ちくわぶ", "もちもち", "ぬるぽ", "ふわふわ", "ねむい", "うどん県民", "ぽてと", "しゃけ", "ネコの手", "犬派", "カピバラ", "ペンギン走者",
+        "ハムスター号", "ひよこ隊長", "くまさん", "カメより速い", "うさぎ跳び", "たぬき寝入り", "あ", "ん", "...", "？？？", "ななし", "名無しさん", "ゲスト123", "user4821",
+        "プレイヤー2", "未設定", "xX_Draw_Xx", "Pencil_King", "LineRunner", "ink_addict", "NoBrakes", "stickman99", "SpeedyLine",
+        "Draw4Life", "GoalOrBust", "wobbly_legs", "DrDoodle", "Mr_Scribble", "lil_runner", "ZigZag", "CaptainInk", "BouncyBob",
+        "neverstop", "RunLineRun", "Squiggle", "ghost_pen", "noob123", "tryhard_07", "afk_soon", "lagkid", "RespawnPls",
+        "oops_fell", "just1more", "NotABot", "Lukas", "María", "Ahmet", "Olga", "Pedro_BR", "Chloé", "Marco", "Anika", "Ivan",
+        "Sofía", "Mateo", "Elif", "Noah", "Freya", "Luca", "Zoe", "Omar", "Nina", "Tomás", "Hana", "김민준", "지우", "서연", "小明", "阿杰",
+        "小雨", "Nguyen_V", "Somchai", "Budi", "Arjun", "Priya", "Ayşe", "Jakub", "Lena", "Viktor", "Ines", "Diego", "Mia_DE",
+        "Yuki_JP", "Nils", "ふでばこ", "鉛筆HB", "消しゴム派", "定規いらない", "方眼ノート", "らくがき帳", "シャーペン芯", "ボールペン族", "マーカー", "走るだけの人", "止まれない",
+        "前しか見ない", "右へ右へ", "道は自分で作る", "線は友達", "ゴールはどこ", "まっすぐ行く", "曲がりくねり", "寄り道しない", "晴れ男", "雨女", "夏が好き", "冬眠中", "春眠", "秋の夜長",
+        "雪だるま", "台風一過", "にわか雨", "夕焼け", "ラーメン食べたい", "餃子の王", "カレーは飲み物", "焼きそば", "ピザ一切れ", "たい焼き", "牛丼並", "チャーハン", "回転寿司", "アイス2個",
+        "課長", "新人です", "主任", "部長の息子", "バイト帰り", "受験生(仮)", "浪人生", "定時退社", "有給中", "リモート勤務", "群馬県民", "丸つけ係", "gg_wp",
     ]
     static func name(seed: Int, index i: Int) -> String { names[(i * 41 + seed * 7) % names.count] }
 

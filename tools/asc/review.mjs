@@ -82,6 +82,12 @@ if (!v) {
   console.log("version ready", req.version, v.id);
 }
 
+// "release": "AFTER_APPROVAL" (or "MANUAL") sets how the approved version goes live
+if (req.release) {
+  await api("PATCH", `/v1/appStoreVersions/${v.id}`, { data: { type: "appStoreVersions", id: v.id, attributes: { releaseType: req.release } } });
+  console.log("release type", req.release);
+} else console.log("release type", v.attributes.releaseType);
+
 // 2. what's new
 const wnPath = `store/whats_new/${req.version}.json`;
 if (!existsSync(wnPath)) throw new Error(`${wnPath} missing`);
